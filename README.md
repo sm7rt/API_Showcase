@@ -1,0 +1,32 @@
+# API Showcase
+
+Pick a platform, enter its API keys, browse every action those keys allow, run one and see the result. Finix is supported today; more platforms plug in as provider modules (see `specs/`).
+
+## Run it
+
+Requires Node 22.22.2 or later.
+
+```bash
+npm install
+cp .env.example .env.local
+# put a random 32+ character value in SESSION_SECRET, e.g. from: openssl rand -base64 32
+npm run dev
+```
+
+Open http://localhost:3000, choose **Finix**, and connect with Sandbox keys.
+
+If you don't have Finix keys yet, Finix's API reference (https://docs.finix.com/api, "Authentication") publishes a public Sandbox username and password for testing.
+
+Your keys are checked against Finix, then kept only in an encrypted, HttpOnly session cookie. They are never stored or logged. The session ends after 30 minutes without activity or when you close the browser.
+
+## Tests
+
+| Command | What it runs |
+|---|---|
+| `npm test` | Unit, server and UI tests |
+| `npm run test:e2e` | Browser tests (Playwright) |
+| `FINIX_SANDBOX_USERNAME=… FINIX_SANDBOX_PASSWORD=… npm run test:smoke` | Read-only checks against the real Finix Sandbox |
+
+## How it's built
+
+Spec-driven: `specs/` holds the requirements, design and task list for the core app and for each provider. Start with [specs/README.md](specs/README.md).
