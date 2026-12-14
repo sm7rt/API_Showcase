@@ -29,7 +29,7 @@ Each task is done when its tests pass. Tests name the requirement IDs they cover
 - [x] 3.1 Layout and header: provider, environment badge (LIVE as text and colour), masked identity, Disconnect. Redirect to `/` without a session. (CORE-2.6, 2.7, NFR-3)
 - [x] 3.2 Platform list page, with the "Coming soon" state. (CORE-1)
 - [x] 3.3 Credential form, built from `credentialFields`: reveal toggle, error states, secret fields cleared on failure. (CORE-2.1–2.5)
-- [ ] 3.4 Action catalog: categories, text filter, kind filter, badges, method and path, unavailable state. Performance check with 200 fake actions. (CORE-4, NFR-4)
+- [x] 3.4 Action catalog: categories, text filter, kind filter, badges, method and path, unavailable state. Performance check with 200 fake actions. (CORE-4, NFR-4)
 - [ ] 3.5 `SchemaForm`: every field type in design §6, Ajv validation, server errors mapped to fields. (CORE-5.1–5.3)
 - [ ] 3.6 Live request preview. (CORE-5.4)
 - [ ] 3.7 Confirm dialog for write and destructive actions, with the type-to-confirm step on Live. (CORE-5.5, 5.6)
