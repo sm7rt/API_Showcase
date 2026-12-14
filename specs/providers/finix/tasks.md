@@ -5,7 +5,7 @@ Implements: [requirements.md](requirements.md) · [design.md](design.md)
 Needs: core tasks M1 and M2 (M3 for manual testing in the UI)
 
 ## F1 Provider foundation
-- [ ] F1.1 Credential fields and schema, environments (Live is production), username masking. (FINIX-1.1–1.3, FINIX-2.5)
+- [x] F1.1 Credential fields and schema, environments (Live is production), username masking. (FINIX-1.1–1.3, FINIX-2.5)
 - [ ] F1.2 `client.send`: base URL by environment, Basic auth, `Finix-Version: 2022-02-01`, JSON headers, request ID and role headers. MSW tests for both environments. (FINIX-1.3, 1.4, FINIX-4.3)
 - [ ] F1.3 `verify` through `GET /identities?limit=1`, covering the 200, 401 (with the Live hint), 403 (warning) and network-error cases. (FINIX-2)
 - [ ] F1.4 `normalizeError` and the status → category table, including the 403 access-denied message with and without a known role. (FINIX-5)
