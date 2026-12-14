@@ -20,7 +20,7 @@ Each task is done when its tests pass. Tests name the requirement IDs they cover
 ## M2 Server
 - [x] 2.1 Session module on `iron-session`: seal, unseal, 30-minute idle expiry, refresh on use. (CORE-3.2, 3.3)
 - [x] 2.2 Origin check for `POST` and `DELETE`. (CORE-3.6)
-- [ ] 2.3 `GET /api/providers`. (CORE-1.1, 1.3)
+- [x] 2.3 `GET /api/providers`. (CORE-1.1, 1.3)
 - [ ] 2.4 `POST`, `GET` and `DELETE /api/session`, with verify and a 15 s timeout. Test that credentials never appear in any response body or log line. (CORE-2.3–2.7, CORE-3.1)
 - [ ] 2.5 `GET /api/providers/:id/actions`: Zod → JSON Schema, plus availability. (CORE-4.1, 4.2, 4.4)
 - [ ] 2.6 The execute pipeline: session/provider match → availability → Zod validation (422 with field errors) → `buildRequest` → `applyCursor` → `send` with a 60 s timeout → extract list items and cursor → redact → log → `ActionResult`. (CORE-5.3, 5.8, CORE-6.1, 6.4, 6.5, NFR-5)
