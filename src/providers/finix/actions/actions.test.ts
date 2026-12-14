@@ -104,6 +104,21 @@ describe.each<[string, Case[]]>([
 });
 
 describe("Finix catalog rules", () => {
+  it("FINIX-4.4 links ID fields in every result to their Get actions", () => {
+    for (const a of finixActions) {
+      const links = new Map(a.result?.links?.map((l) => [l.field, l]));
+      expect(links.get("merchant"), a.id).toEqual({ field: "merchant", actionId: "merchants.get", param: "merchant_id" });
+      expect(links.get("source")?.actionId, a.id).toBe("payment_instruments.get");
+      expect(links.get("parent_transfer_id")?.actionId, a.id).toBe("transfers.get");
+      expect(links.get("dispute")?.actionId, a.id).toBe("disputes.get");
+    }
+  });
+
+  it("has 31 Phase A actions with unique ids", () => {
+    expect(finixActions).toHaveLength(31);
+    expect(new Set(finixActions.map((a) => a.id)).size).toBe(31);
+  });
+
   it("FINIX-3.1 Phase A actions are all read-only GETs", () => {
     for (const a of finixActions) {
       expect(a.kind, a.id).toBe("read");
