@@ -93,6 +93,13 @@ export interface ProviderRequest {
   body?: unknown;
 }
 
+export interface RawResponse {  // what send() returns
+  status: number;              // HTTP status; network failures and timeouts throw instead
+  headers: Record<string, string>; // lower-cased header names
+  body: unknown;               // parsed JSON, or null when the body is empty or not JSON
+  requestId?: string;          // provider's request id, if it sends one (CORE-6.1)
+}
+
 export interface Provider<C = Record<string, string>> {
   id: string;                  // URL-safe: 'finix'
   name: string;
@@ -106,7 +113,7 @@ export interface Provider<C = Record<string, string>> {
   verify(creds: C, signal: AbortSignal): Promise<VerifyResult>;
   actions: ActionDef[];
   send(req: ProviderRequest, creds: C, signal: AbortSignal): Promise<RawResponse>;
-  normalizeError(res: RawResponse): NormalizedError;
+  normalizeError(res: RawResponse, session: SessionInfo): NormalizedError; // session gives e.g. the role for 403 messages
   nextCursor?(res: RawResponse): { next?: string; prev?: string }; // CORE-6.4
   applyCursor?(req: ProviderRequest, cursor: { after?: string; before?: string }): ProviderRequest;
   secretsOf(creds: C): string[];  // values to redact, CORE-3.4
