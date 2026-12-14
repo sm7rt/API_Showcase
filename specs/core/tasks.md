@@ -15,7 +15,7 @@ Each task is done when its tests pass. Tests name the requirement IDs they cover
 - [x] 1.2 `buildRequest(action, params)`: fill the path template (URL-encode values), serialize the query (skip empty values, repeat array keys), attach the body. Tests: placeholders, encoding, missing params. (CORE-5.4)
 - [x] 1.3 `redact(value, secrets)` over strings and nested JSON, including the Base64 `user:pass` form. (CORE-3.4)
 - [x] 1.4 `NormalizedError` helpers, plus network and timeout errors. (CORE-5.8, CORE-6.5)
-- [ ] 1.5 Registry and the registry check test, run against a fake provider. (CORE-7.3, 7.4)
+- [x] 1.5 Registry and the registry check test, run against a fake provider. (CORE-7.3, 7.4)
 
 ## M2 Server
 - [ ] 2.1 Session module on `iron-session`: seal, unseal, 30-minute idle expiry, refresh on use. (CORE-3.2, 3.3)
