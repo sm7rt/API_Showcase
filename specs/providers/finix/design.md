@@ -1,0 +1,148 @@
+# Finix provider: Design
+
+Status: Approved
+Meets: [requirements.md](requirements.md)
+
+## 1. Module layout
+
+```
+src/providers/finix/
+  index.ts          # the Provider object
+  client.ts         # send(): base URL, Basic auth, headers, timeout
+  errors.ts         # normalizeError(), status → category
+  schemas.ts        # shared Zod pieces: ids, amount, currency, tags, list query
+  actions/
+    transfers.ts    # one file per category, each exports ActionDef[]
+    authorizations.ts
+    …
+  fixtures/         # recorded sandbox responses for tests
+```
+
+## 2. Client
+
+```ts
+const BASE = {
+  sandbox: 'https://finix.sandbox-payments-api.com',
+  live:    'https://finix.live-payments-api.com',
+} as const;
+
+async function send(req, creds, signal) {
+  const url = new URL(req.path, BASE[creds.environment]);
+  for (const [k, v] of Object.entries(req.query)) {
+    for (const item of [v].flat()) url.searchParams.append(k, item);
+  }
+  const res = await fetch(url, {
+    method: req.method,
+    signal,
+    headers: {
+      Authorization: 'Basic ' + btoa(`${creds.username}:${creds.password}`),
+      'Finix-Version': '2022-02-01',
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: req.body === undefined ? undefined : JSON.stringify(req.body),
+  });
+  return {
+    status: res.status,
+    headers: { requestId: res.headers.get('x-request-id'), role: res.headers.get('finix-apiuser-role') },
+    body: await res.json().catch(() => null),
+  };
+}
+```
+
+- `secretsOf(creds)` returns `[creds.password, btoa(username:password)]` for redaction. The username is not secret, but it shows only masked in the UI.
+- `nextCursor(res)` returns `{ next: res.body?.page?.next_cursor ?? undefined }`. Finix's `before_cursor` needs the first item's cursor. Previous-page support uses a stack of cursors in the UI, so `prev` comes from history and not from the response.
+- `applyCursor` sets `after_cursor` (or `before_cursor`) on the query.
+
+## 3. Action catalog
+
+Shared schemas (`schemas.ts`):
+
+- `id(prefix)`: a string. Finix IDs start with a type prefix: `TR` transfer, `AU` authorization, `ID` identity, `MU` merchant, `PI` payment instrument, `ST` settlement, `DI` dispute, `WH` webhook, `FE` fee, `SU` subscription, `US` user. The schema checks the prefix and states it in the field help.
+- `amount`: integer ≥ 1, `x-unit: 'cents'`.
+- `currency`: enum, default `USD`.
+- `tags`: `Record<string, string>`, rendered as the key–value editor.
+- `listQuery`: `limit` (1–100, default 20), `created_at.gte`, `created_at.lte` (date-time), plus per-resource filters. `after_cursor` and `before_cursor` are set by the pager, not shown in the form.
+
+### Phase A: read (kind `read`)
+
+| id | Name | Method & path | List key / filters |
+|---|---|---|---|
+| `transfers.list` | List transfers | GET /transfers | `transfers`; `state`, `type`, `amount`, `merchant`, `idempotency_id` |
+| `transfers.get` | Get a transfer | GET /transfers/{transfer_id} | |
+| `transfers.reversals.list` | List refunds of a transfer | GET /transfers/{transfer_id}/reversals | `transfers` |
+| `authorizations.list` | List authorizations | GET /authorizations | `authorizations`; `state`, `is_void`, `merchant` |
+| `authorizations.get` | Get an authorization | GET /authorizations/{authorization_id} | |
+| `identities.list` | List identities | GET /identities | `identities` |
+| `identities.get` | Get an identity | GET /identities/{identity_id} | |
+| `identities.merchants.list` | List an identity's merchants | GET /identities/{identity_id}/merchants | `merchants` |
+| `merchants.list` | List merchants | GET /merchants | `merchants` |
+| `merchants.get` | Get a merchant | GET /merchants/{merchant_id} | |
+| `merchants.verifications.list` | List a merchant's verifications | GET /merchants/{merchant_id}/verifications | `verifications` |
+| `payment_instruments.list` | List payment instruments | GET /payment_instruments | `payment_instruments`; `owner_identity_id`, `type` |
+| `payment_instruments.get` | Get a payment instrument | GET /payment_instruments/{payment_instrument_id} | |
+| `settlements.list` | List settlements | GET /settlements | `settlements`; `status` |
+| `settlements.get` | Get a settlement | GET /settlements/{settlement_id} | |
+| `settlements.funding_transfers.list` | List a settlement's funding transfers | GET /settlements/{settlement_id}/funding_transfers | `transfers` |
+| `disputes.list` | List disputes | GET /disputes | `disputes`; `state`, `response_state` |
+| `disputes.get` | Get a dispute | GET /disputes/{dispute_id} | |
+| `webhooks.list` | List webhooks | GET /webhooks | `webhooks` |
+| `webhooks.get` | Get a webhook | GET /webhooks/{webhook_id} | |
+| `fees.list` | List fees | GET /fees | `fees`; `linked_to` |
+| `fees.get` | Get a fee | GET /fees/{fee_id} | |
+| `subscriptions.list` | List subscriptions | GET /subscriptions | `subscriptions` |
+| `subscriptions.get` | Get a subscription | GET /subscriptions/{subscription_id} | |
+| `subscription_plans.list` | List subscription plans | GET /subscription_plans | `subscription_plans` |
+| `balances.list` | List balances | GET /balances | `balances` |
+| `balances.entries.list` | List a balance's entries | GET /balances/{balance_id}/balance_entries | `balance_entries` |
+| `users.list` | List API users | GET /users | `users` |
+| `verifications.list` | List verifications | GET /verifications | `verifications` |
+| `split_transfers.list` | List split transfers | GET /split_transfers | `split_transfers` |
+| `transfer_attempts.list` | List transfer attempts | GET /transfer_attempts | `transfer_attempts` |
+
+Default table columns for transfer-like lists: `id`, `state`, `type`, `amount`, `currency`, `created_at`. Other lists use `id`, `created_at`, plus 2–3 fields specific to the resource, recorded with each action.
+
+### Phase B: write
+
+| id | Name | Method & path | Kind | Body (main fields) |
+|---|---|---|---|---|
+| `transfers.create` | Create a payment (sale) | POST /transfers | destructive | `merchant`, `source` (PI), `amount`, `currency`, `tags`, `idempotency_id` |
+| `transfers.refund` | Refund a transfer | POST /transfers/{transfer_id}/reversals | destructive | `refund_amount`, `tags` |
+| `transfers.update_tags` | Update a transfer's tags | PUT /transfers/{transfer_id} | write | `tags` |
+| `authorizations.create` | Create an authorization (hold) | POST /authorizations | write | `merchant`, `source`, `amount`, `currency`, `tags` |
+| `authorizations.capture` | Capture an authorization | PUT /authorizations/{authorization_id} | destructive | `capture_amount` (required, cents, ≤ the authorized `amount`); `fee` (optional, cents, < `capture_amount`) |
+| `authorizations.void` | Void an authorization | PUT /authorizations/{authorization_id} | destructive | `{ "void_me": true }` (fixed, hidden) |
+| `identities.create` | Create a buyer identity | POST /identities | write | `entity` (name, email, phone, address), `tags` |
+| `identities.update` | Update an identity | PUT /identities/{identity_id} | write | `entity`, `tags` |
+| `webhooks.create` | Create a webhook | POST /webhooks | write | `url`, `enabled_events` (JSON editor), `authentication` |
+| `webhooks.set_enabled` | Enable or disable a webhook | PUT /webhooks/{webhook_id} | write | `enabled` |
+| `disputes.accept` | Accept a dispute | POST /disputes/{dispute_id}/accept | destructive | `note` |
+| `subscriptions.cancel` | Cancel a subscription | DELETE /subscriptions/{subscription_id} | destructive | — |
+| `merchants.verify` | Re-run merchant verification | POST /merchants/{merchant_id}/verifications | write | `processor` |
+
+- `idempotency_id` defaults to a new UUID that the form generates, so re-submitting cannot charge twice.
+- **Capture and void** (confirmed in the Finix auth-and-capture guide, https://docs.finix.com/guides/online-payments/payment-features/auth-and-captures):
+  - Both are `PUT /authorizations/{authorization_id}`. Only the body differs, so they are two actions.
+  - Capture body: `{ "capture_amount": 150 }`. A successful capture returns 200 with `state: SUCCEEDED` and the new Transfer's ID in `transfer`, which links to `transfers.get`.
+  - Void body: `{ "void_me": true }`, fixed and not shown in the form. A successful void returns 200 with `is_void: true` and `void_state: PENDING`, which becomes `SUCCEEDED`. A voided authorization can't be captured.
+  - `fee` on capture appears only in the API reference examples (`"fee": 0`, and the error "fee should be less than the capture_amount"), not in the guide. It stays optional, and it's left out of the body when empty.
+- **Permissions:** every action is listed for every key. Finix actions set no `availableTo` rule. When a key's role can't call an endpoint, Finix answers 403. The app returns that response as a `forbidden` result (FINIX-5.3). There is no role table to keep up to date.
+- The bodies of the refund, dispute-accept and webhook-update actions are checked against their API reference pages while each is built (F3.1, F3.4, F3.5).
+
+## 4. Errors
+
+```ts
+const STATUS_CATEGORY = {
+  400: 'validation', 401: 'invalid_credentials', 402: 'upstream', 403: 'forbidden',
+  404: 'not_found', 406: 'validation', 409: 'conflict', 422: 'validation', 429: 'rate_limited',
+};
+// 5xx → 'upstream'; anything else → 'unknown'
+messages = body?._embedded?.errors?.map(e => `${e.message} (${e.code}, logref ${e.logref})`)
+           ?? [`HTTP ${status}`];
+```
+
+## 5. Settled points
+
+1. ~~Void and capture bodies~~ Settled: see §3 Phase B. Source: Finix auth-and-capture guide.
+2. ~~Which roles can call which endpoints~~ Settled: no role gating. Every action is listed, and a 403 from Finix is shown as access denied (FINIX-5.3).
+3. Still open, low impact: rate limits. They change only how 429 errors are worded.
