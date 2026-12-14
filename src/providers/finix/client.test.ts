@@ -85,6 +85,18 @@ describe("Finix client", () => {
     expect(res.body).toEqual(transfersList);
   });
 
+  it("FINIX-4.3 keeps one request ID when Finix repeats the header", async () => {
+    server.use(
+      http.get(`https://finix.sandbox-payments-api.com/t`, () => {
+        const headers = new Headers();
+        headers.append("x-request-id", "req-1");
+        headers.append("x-request-id", "req-1");
+        return HttpResponse.json({}, { headers });
+      }),
+    );
+    expect((await send({ method: "GET", path: "/t", query: {} }, SANDBOX, signal())).requestId).toBe("req-1");
+  });
+
   it("returns null for an empty or non-JSON body", async () => {
     server.use(
       http.get("https://finix.sandbox-payments-api.com/a", () => new HttpResponse(null, { status: 204 })),

@@ -33,8 +33,13 @@ export async function send(req: ProviderRequest, creds: FinixCredentials, signal
     status: res.status,
     headers: Object.fromEntries(res.headers),
     body: await parseBody(res),
-    requestId: res.headers.get("x-request-id") ?? undefined,
+    requestId: firstValue(res.headers.get("x-request-id")),
   };
+}
+
+/** Finix sends x-request-id twice, which Headers.get joins as "id, id". */
+function firstValue(header: string | null): string | undefined {
+  return header?.split(",")[0].trim() || undefined;
 }
 
 /** FINIX-4.5: Finix answers with application/vnd.finix.1.0.0+json, so parse by content, not type. */
