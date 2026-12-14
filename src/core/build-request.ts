@@ -15,11 +15,14 @@ export function pathPlaceholders(template: string): string[] {
   return [...template.matchAll(PLACEHOLDER)].map((m) => m[1]);
 }
 
+/** What buildRequest needs from an action: an ActionDef on the server, or its summary in the browser. */
+export type RequestTemplate = Pick<ActionDef, "method" | "path"> & { params: { body?: unknown } };
+
 /**
  * Builds the provider request for an action from already-validated input (CORE-5.4).
  * The same function feeds the request preview and the real call, so they cannot differ.
  */
-export function buildRequest(action: ActionDef, input: ActionInput = {}): ProviderRequest {
+export function buildRequest(action: RequestTemplate, input: ActionInput = {}): ProviderRequest {
   const request: ProviderRequest = {
     method: action.method,
     path: fillPath(action.path, input.path ?? {}),
