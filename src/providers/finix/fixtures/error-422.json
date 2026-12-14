@@ -1,0 +1,17 @@
+{
+  "total": 1,
+  "_embedded": {
+    "errors": [
+      {
+        "logref": "a55ab5fd12e84753f6e65da2faa6e32f",
+        "message": "limit param must be between 0 and 100",
+        "code": "BAD_REQUEST",
+        "_links": {
+          "self": {
+            "href": "https://finix.sandbox-payments-api.com/transfers?limit=500"
+          }
+        }
+      }
+    ]
+  }
+}

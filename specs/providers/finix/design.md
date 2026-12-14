@@ -52,14 +52,14 @@ async function send(req, creds, signal) {
 ```
 
 - `secretsOf(creds)` returns `[creds.password, btoa(username:password)]` for redaction. The username is not secret, but it shows only masked in the UI.
-- `nextCursor(res)` returns `{ next: res.body?.page?.next_cursor ?? undefined }`. Finix's `before_cursor` needs the first item's cursor. Previous-page support uses a stack of cursors in the UI, so `prev` comes from history and not from the response.
+- `nextCursor(res)` returns `{ next: page.next_cursor }`, or nothing when `next_cursor` is `null` or the page holds fewer items than `page.limit`. In the Sandbox, Finix sends a cursor even on the last page (checked 2026-12-14). Previous-page support uses a stack of cursors in the UI, so `prev` comes from history and not from the response.
 - `applyCursor` sets `after_cursor` (or `before_cursor`) on the query.
 
 ## 3. Action catalog
 
 Shared schemas (`schemas.ts`):
 
-- `id(prefix)`: a string. Finix IDs start with a type prefix: `TR` transfer, `AU` authorization, `ID` identity, `MU` merchant, `PI` payment instrument, `ST` settlement, `DI` dispute, `WH` webhook, `FE` fee, `SU` subscription, `US` user. The schema checks the prefix and states it in the field help.
+- `finixId(label, example)`: a non-empty, trimmed string. The help text shows an example ID. Older resources use two-letter prefixes (`TR` transfer, `AU` authorization, `ID` identity, `MU` merchant, `PI` payment instrument, `ST` settlement, `DI` dispute, `FE` fee). Newer ones use long prefixes (`subscription_`, `subscription_plan_`, `balance_`, `split_transfer_`, `transfer_attempt_`). So the schema does **not** reject an ID by its prefix. A wrong ID simply comes back as Finix's 404.
 - `amount`: integer ≥ 1, `x-unit: 'cents'`.
 - `currency`: enum, default `USD`.
 - `tags`: `Record<string, string>`, rendered as the key–value editor.
@@ -76,7 +76,7 @@ Shared schemas (`schemas.ts`):
 | `authorizations.get` | Get an authorization | GET /authorizations/{authorization_id} | |
 | `identities.list` | List identities | GET /identities | `identities` |
 | `identities.get` | Get an identity | GET /identities/{identity_id} | |
-| `identities.merchants.list` | List an identity's merchants | GET /identities/{identity_id}/merchants | `merchants` |
+| `identities.merchants.list` | List an identity's merchants | GET /identities/{identity_id}/merchants | `merchants`; offset paging (`page.offset`, `page.count`), so `limit` only and no cursor pager |
 | `merchants.list` | List merchants | GET /merchants | `merchants` |
 | `merchants.get` | Get a merchant | GET /merchants/{merchant_id} | |
 | `merchants.verifications.list` | List a merchant's verifications | GET /merchants/{merchant_id}/verifications | `verifications` |
@@ -100,6 +100,8 @@ Shared schemas (`schemas.ts`):
 | `verifications.list` | List verifications | GET /verifications | `verifications` |
 | `split_transfers.list` | List split transfers | GET /split_transfers | `split_transfers` |
 | `transfer_attempts.list` | List transfer attempts | GET /transfer_attempts | `transfer_attempts` |
+
+All list keys and filters above were checked against the public Sandbox on 2026-12-14. With the public Sandbox key (role `ROLE_PARTNER`), `webhooks.*` and `users.list` return 403. That's a real case for FINIX-5.3.
 
 Default table columns for transfer-like lists: `id`, `state`, `type`, `amount`, `currency`, `created_at`. Other lists use `id`, `created_at`, plus 2–3 fields specific to the resource, recorded with each action.
 

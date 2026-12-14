@@ -1,0 +1,36 @@
+{
+  "_embedded": {
+    "balances": [
+      {
+        "id": "balance_arFkdywwGfyyZefsw3z2bV",
+        "created_at": "2026-11-28T00:11:46.08Z",
+        "updated_at": "2026-11-28T00:11:46.08Z",
+        "available_amount": 649,
+        "currency": "USD",
+        "linked_to": null,
+        "linked_type": "APPLICATION",
+        "pending_amount": 1249,
+        "posted_amount": 24230,
+        "tags": {
+          "created_via": "SYSTEM",
+          "description": "Finix Docs 2027"
+        },
+        "type": "DISBURSEMENT",
+        "_links": {
+          "self": {
+            "href": "https://finix.sandbox-payments-api.com/balances/balance_arFkdywwGfyyZefsw3z2bV"
+          }
+        }
+      }
+    ]
+  },
+  "_links": {
+    "self": {
+      "href": "https://finix.sandbox-payments-api.com/balances?limit=2"
+    }
+  },
+  "page": {
+    "limit": 2,
+    "next_cursor": "balance_arFkdywwGfyyZefsw3z2bV"
+  }
+}

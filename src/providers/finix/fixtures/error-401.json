@@ -1,0 +1,17 @@
+{
+  "_embedded": {
+    "errors": [
+      {
+        "logref": "edfb7bb66488f598",
+        "message": "Unauthorized",
+        "code": "UNKNOWN",
+        "_links": {
+          "self": {
+            "href": "https://finix.sandbox-payments-api.com/identities?limit=1"
+          }
+        }
+      }
+    ]
+  },
+  "total": 1
+}
