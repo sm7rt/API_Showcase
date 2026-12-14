@@ -33,6 +33,8 @@ This is Next.js 16.5. Its APIs differ from older versions: read the guides in `n
   - `feat/finix-<phase>-<slug>`, e.g. `feat/finix-f1-foundation`
   - `fix/<slug>` for bug fixes
 - When a milestone needs a branch that hasn't been merged yet, cut the new branch from it and open the PR against it (a stacked PR). Say so in the PR description.
+  - **When the base PR merges, immediately retarget the stacked PR to `main`** (`gh pr edit <n> --base main`). GitHub retargets on its own only if the base branch is deleted. Otherwise the stacked PR merges into the stale base branch and never reaches `main` (this happened with #2).
+  - Before starting work, check that `main` has every merged PR: `git fetch --prune && git log origin/main`.
 - **Conventional Commits**, with requirement or task IDs where they apply:
   - `feat(core): add buildRequest (CORE-5.4, task 1.2)`
   - `test(finix): cover 403 access-denied mapping (FINIX-5.3)`
