@@ -19,7 +19,7 @@ Needs: core tasks M1 and M2 (M3 for manual testing in the UI)
 - [x] F2.3 Payment instruments, settlements, disputes.
 - [x] F2.4 Webhooks, fees, subscriptions, subscription plans, balances, users, split transfers, transfer attempts.
 - [x] F2.5 Table columns and ID links for every list action. (FINIX-4.1, 4.4)
-- [ ] F2.6 Opt-in sandbox smoke test over every Phase A list action. It refuses to run against Live. (FINIX-6.2)
+- [x] F2.6 Opt-in sandbox smoke test over every Phase A list action. It refuses to run against Live. (FINIX-6.2)
 
 ## F3 Phase B: write actions
 - [x] F3.0 Settle the open points in design §5: capture and void bodies confirmed, no role gating.
