@@ -14,7 +14,7 @@ Needs: core tasks M1 and M2 (M3 for manual testing in the UI)
 - [x] F1.7 Register Finix in `src/providers/index.ts`. Add the logo. The registry check test passes. (CORE-7.3)
 
 ## F2 Phase A: read actions
-- [ ] F2.1 Transfers and authorizations actions, with fixtures and request-building tests. (FINIX-3.1)
+- [x] F2.1 Transfers and authorizations actions, with fixtures and request-building tests. (FINIX-3.1)
 - [ ] F2.2 Identities, merchants, verifications.
 - [ ] F2.3 Payment instruments, settlements, disputes.
 - [ ] F2.4 Webhooks, fees, subscriptions, subscription plans, balances, users, split transfers, transfer attempts.
