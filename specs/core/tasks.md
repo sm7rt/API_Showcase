@@ -7,7 +7,7 @@ Each task is done when its tests pass. Tests name the requirement IDs they cover
 
 ## M0 Project setup
 - [x] 0.1 Scaffold Next.js (App Router, TypeScript strict, ESLint), Tailwind, shadcn/ui. Add Vitest, MSW and Playwright. Scripts: `dev`, `build`, `test`, `test:e2e`, `test:smoke`. (NFR-1, NFR-6)
-- [ ] 0.2 `.env.example` with `SESSION_SECRET`. Fail at startup if it is missing or shorter than 32 characters. Update `.gitignore`. (NFR-6)
+- [x] 0.2 `.env.example` with `SESSION_SECRET`. Fail at startup if it is missing or shorter than 32 characters. Update `.gitignore`. (NFR-6)
 - [ ] 0.3 A logger that writes structured lines, and a lint rule banning `console.*` in `src/server/**`. (NFR-5)
 
 ## M1 Core model
