@@ -34,9 +34,10 @@ The provider declares the actions in the [catalog in design.md](design.md#3-acti
 ## FINIX-4 Results
 
 1. THE PROVIDER SHALL take list items from `_embedded.<resource plural>`.
-2. THE PROVIDER SHALL take the next cursor from `page.next_cursor`. A `null` value means there are no more pages.
+2. THE PROVIDER SHALL take the next cursor from `page.next_cursor`. Finix still sends a cursor on the last page, so THE PROVIDER SHALL report no next page when `next_cursor` is `null` or the page holds fewer items than `page.limit`.
 3. THE PROVIDER SHALL take the request ID from the `x-request-id` response header.
-4. THE PROVIDER SHALL link these ID fields to their Get actions: `merchant`, `merchant_identity`, `identity`, `source`, `destination`, `payment_instrument`, `transfer`, `authorization`, `settlement`, `dispute`.
+4. THE PROVIDER SHALL link these ID fields to their Get actions: `merchant`, `merchant_identity`, `identity`, `source`, `destination`, `payment_instrument`, `transfer`, `authorization`, `settlement`, `dispute`, and their `*_id` forms used by newer resources (`merchant_id`, `identity_id`, `payment_instrument_id`, `transfer_id`, `parent_transfer_id`, `authorization_id`).
+5. THE PROVIDER SHALL parse response bodies as JSON whatever their content type. Finix answers with `application/vnd.finix.1.0.0+json`.
 
 ## FINIX-5 Errors
 
