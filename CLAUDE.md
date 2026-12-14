@@ -2,6 +2,21 @@
 
 A web app where a user picks a platform (Finix first), enters API keys, browses the actions those keys allow, runs one, and sees the result.
 
+## Commands
+
+Node ≥ 22.22.2. Copy `.env.example` to `.env.local` and set `SESSION_SECRET`; the server exits at startup without it.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server |
+| `npm test` | Unit tests (node) and UI tests (jsdom) with Vitest |
+| `npm run test:e2e` | Playwright end-to-end tests (starts the dev server on port 3100) |
+| `npm run test:smoke` | Opt-in tests against real provider sandboxes |
+| `npm run typecheck` | `next typegen` + `tsc --noEmit` |
+| `npm run lint` | ESLint (`console.*` is banned in `src/server`; use `src/server/logger.ts`) |
+
+This is Next.js 16.5. Its APIs differ from older versions: read the guides in `node_modules/next/dist/docs/` before using a Next.js API (see `AGENTS.md`). Middleware is now `proxy.ts`.
+
 ## Spec-driven development
 
 - `specs/` is the source of truth. Read [specs/README.md](specs/README.md) first.
