@@ -44,8 +44,9 @@ async function send(req, creds, signal) {
   });
   return {
     status: res.status,
-    headers: { requestId: res.headers.get('x-request-id'), role: res.headers.get('finix-apiuser-role') },
+    headers: Object.fromEntries(res.headers),   // includes finix-apiuser-role
     body: await res.json().catch(() => null),
+    requestId: res.headers.get('x-request-id') ?? undefined,
   };
 }
 ```
