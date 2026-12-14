@@ -26,9 +26,9 @@ Each task is done when its tests pass. Tests name the requirement IDs they cover
 - [x] 2.6 The execute pipeline: session/provider match → availability → Zod validation (422 with field errors) → `buildRequest` → `applyCursor` → `send` with a 60 s timeout → extract list items and cursor → redact → log → `ActionResult`. (CORE-5.3, 5.8, CORE-6.1, 6.4, 6.5, NFR-5)
 
 ## M3 UI
-- [ ] 3.1 Layout and header: provider, environment badge (LIVE as text and colour), masked identity, Disconnect. Redirect to `/` without a session. (CORE-2.6, 2.7, NFR-3)
-- [ ] 3.2 Platform list page, with the "Coming soon" state. (CORE-1)
-- [ ] 3.3 Credential form, built from `credentialFields`: reveal toggle, error states, secret fields cleared on failure. (CORE-2.1–2.5)
+- [x] 3.1 Layout and header: provider, environment badge (LIVE as text and colour), masked identity, Disconnect. Redirect to `/` without a session. (CORE-2.6, 2.7, NFR-3)
+- [x] 3.2 Platform list page, with the "Coming soon" state. (CORE-1)
+- [x] 3.3 Credential form, built from `credentialFields`: reveal toggle, error states, secret fields cleared on failure. (CORE-2.1–2.5)
 - [ ] 3.4 Action catalog: categories, text filter, kind filter, badges, method and path, unavailable state. Performance check with 200 fake actions. (CORE-4, NFR-4)
 - [ ] 3.5 `SchemaForm`: every field type in design §6, Ajv validation, server errors mapped to fields. (CORE-5.1–5.3)
 - [ ] 3.6 Live request preview. (CORE-5.4)
