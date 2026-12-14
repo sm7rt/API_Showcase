@@ -1,5 +1,22 @@
 import type { ActionDef } from "@/core/provider";
+import { disputeActions, paymentInstrumentActions, settlementActions } from "./funds";
+import { identityActions, merchantActions, verificationActions } from "./onboarding";
 import { authorizationActions, transferActions } from "./payments";
+import { balanceActions, feeActions, otherActions, subscriptionActions, webhookActions } from "./platform";
 
 /** The Finix action catalog (FINIX-3). See specs/providers/finix/design.md §3. */
-export const finixActions: ActionDef[] = [...transferActions, ...authorizationActions];
+export const finixActions: ActionDef[] = [
+  ...transferActions,
+  ...authorizationActions,
+  ...identityActions,
+  ...merchantActions,
+  ...verificationActions,
+  ...paymentInstrumentActions,
+  ...settlementActions,
+  ...disputeActions,
+  ...webhookActions,
+  ...feeActions,
+  ...subscriptionActions,
+  ...balanceActions,
+  ...otherActions,
+];

@@ -15,9 +15,9 @@ Needs: core tasks M1 and M2 (M3 for manual testing in the UI)
 
 ## F2 Phase A: read actions
 - [x] F2.1 Transfers and authorizations actions, with fixtures and request-building tests. (FINIX-3.1)
-- [ ] F2.2 Identities, merchants, verifications.
-- [ ] F2.3 Payment instruments, settlements, disputes.
-- [ ] F2.4 Webhooks, fees, subscriptions, subscription plans, balances, users, split transfers, transfer attempts.
+- [x] F2.2 Identities, merchants, verifications.
+- [x] F2.3 Payment instruments, settlements, disputes.
+- [x] F2.4 Webhooks, fees, subscriptions, subscription plans, balances, users, split transfers, transfer attempts.
 - [ ] F2.5 Table columns and ID links for every list action. (FINIX-4.1, 4.4)
 - [ ] F2.6 Opt-in sandbox smoke test over every Phase A list action. It refuses to run against Live. (FINIX-6.2)
 

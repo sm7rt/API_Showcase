@@ -51,6 +51,58 @@ describe("Finix read actions: transfers and authorizations", () => {
   });
 });
 
+/** [action id, user input, expected path, expected query] */
+type Case = [string, ActionInput, string, Record<string, string>];
+const L = { limit: "20" };
+
+describe.each<[string, Case[]]>([
+  [
+    "identities, merchants, verifications (task F2.2)",
+    [
+      ["identities.list", {}, "/identities", L],
+      ["identities.get", { path: { identity_id: "ID1" } }, "/identities/ID1", {}],
+      ["identities.merchants.list", { path: { identity_id: "ID1" } }, "/identities/ID1/merchants", L],
+      ["merchants.list", { query: { limit: 3 } }, "/merchants", { limit: "3" }],
+      ["merchants.get", { path: { merchant_id: "MU1" } }, "/merchants/MU1", {}],
+      ["merchants.verifications.list", { path: { merchant_id: "MU1" } }, "/merchants/MU1/verifications", L],
+      ["verifications.list", {}, "/verifications", L],
+    ],
+  ],
+  [
+    "payment instruments, settlements, disputes (task F2.3)",
+    [
+      ["payment_instruments.list", { query: { type: "PAYMENT_CARD" } }, "/payment_instruments", { ...L, type: "PAYMENT_CARD" }],
+      ["payment_instruments.get", { path: { payment_instrument_id: "PI1" } }, "/payment_instruments/PI1", {}],
+      ["settlements.list", { query: { status: "APPROVED" } }, "/settlements", { ...L, status: "APPROVED" }],
+      ["settlements.get", { path: { settlement_id: "ST1" } }, "/settlements/ST1", {}],
+      ["settlements.funding_transfers.list", { path: { settlement_id: "ST1" } }, "/settlements/ST1/funding_transfers", L],
+      ["disputes.list", { query: { state: "PENDING" } }, "/disputes", { ...L, state: "PENDING" }],
+      ["disputes.get", { path: { dispute_id: "DI1" } }, "/disputes/DI1", {}],
+    ],
+  ],
+  [
+    "webhooks, fees, subscriptions, balances, users, split transfers, attempts (task F2.4)",
+    [
+      ["webhooks.list", {}, "/webhooks", L],
+      ["webhooks.get", { path: { webhook_id: "WH1" } }, "/webhooks/WH1", {}],
+      ["fees.list", { query: { linked_to: "TR1" } }, "/fees", { ...L, linked_to: "TR1" }],
+      ["fees.get", { path: { fee_id: "FE1" } }, "/fees/FE1", {}],
+      ["subscriptions.list", {}, "/subscriptions", L],
+      ["subscriptions.get", { path: { subscription_id: "subscription_1" } }, "/subscriptions/subscription_1", {}],
+      ["subscription_plans.list", {}, "/subscription_plans", L],
+      ["balances.list", {}, "/balances", L],
+      ["balances.entries.list", { path: { balance_id: "balance_1" } }, "/balances/balance_1/balance_entries", L],
+      ["users.list", {}, "/users", L],
+      ["split_transfers.list", {}, "/split_transfers", L],
+      ["transfer_attempts.list", {}, "/transfer_attempts", L],
+    ],
+  ],
+])("Finix read actions: %s", (_, cases) => {
+  it.each(cases)("FINIX-3.1 FINIX-6.1 %s builds the right request", (id, input, path, query) => {
+    expect(build(id, input)).toEqual({ method: "GET", path, query });
+  });
+});
+
 describe("Finix catalog rules", () => {
   it("FINIX-3.1 Phase A actions are all read-only GETs", () => {
     for (const a of finixActions) {
