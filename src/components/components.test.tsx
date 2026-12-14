@@ -1,0 +1,125 @@
+/** Rendering tests for the credential form and result view. */
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { ActionResult } from "@/core/result";
+import { createFakeProvider } from "@/core/testing/fake-provider";
+import { summarizeAction } from "@/server/handlers/actions";
+import { summarizeProvider } from "@/server/handlers/providers";
+import { CredentialForm } from "./credential-form";
+import { ResultView } from "./result-view";
+
+const push = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push, replace: vi.fn() }) }));
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  push.mockReset();
+});
+
+const provider = summarizeProvider(createFakeProvider());
+
+function respond(status: number, body: unknown) {
+  const fetchMock = vi.fn(async () => new Response(JSON.stringify(body), { status }));
+  vi.stubGlobal("fetch", fetchMock);
+  return fetchMock;
+}
+
+describe("CredentialForm", () => {
+  it("CORE-2.1 CORE-2.2 renders the declared fields with the secret masked", () => {
+    render(<CredentialForm provider={provider} />);
+    expect(screen.getByLabelText(/API key/, { selector: "input" })).toHaveAttribute("type", "password");
+    expect(screen.getByLabelText(/Environment/)).toHaveValue("test");
+    fireEvent.click(screen.getByRole("button", { name: "Show API key" }));
+    expect(screen.getByLabelText(/API key/, { selector: "input" })).toHaveAttribute("type", "text");
+  });
+
+  it("CORE-2.3 checks required fields locally before calling the server", () => {
+    const fetchMock = respond(200, {});
+    render(<CredentialForm provider={provider} />);
+    fireEvent.click(screen.getByRole("button", { name: "Connect" }));
+    expect(screen.getByText("API key is required")).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("CORE-2.5 shows the reason and clears the secret on failure", async () => {
+    respond(401, {
+      error: {
+        code: "verification_failed",
+        message: "Invalid API key",
+        detail: { category: "invalid_credentials", messages: ["Invalid API key"] },
+      },
+    });
+    render(<CredentialForm provider={provider} />);
+    fireEvent.change(screen.getByLabelText(/API key/, { selector: "input" }), { target: { value: "wrong" } });
+    fireEvent.click(screen.getByRole("button", { name: "Connect" }));
+    const alert = await screen.findByRole("alert");
+    expect(within(alert).getByText("Invalid credentials")).toBeInTheDocument();
+    expect(within(alert).getByText("Invalid API key")).toBeInTheDocument();
+    expect(screen.getByLabelText(/API key/, { selector: "input" })).toHaveValue("");
+    expect(screen.getByLabelText(/Environment/)).toHaveValue("test");
+  });
+
+  it("CORE-2.4 goes to the catalog on success, passing any warning", async () => {
+    const fetchMock = respond(200, { providerId: "fake", info: {}, warning: "Limited key" });
+    render(<CredentialForm provider={provider} />);
+    fireEvent.change(screen.getByLabelText(/API key/, { selector: "input" }), { target: { value: "fake-key-123" } });
+    fireEvent.click(screen.getByRole("button", { name: "Connect" }));
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/fake?warning=Limited%20key"));
+    expect(JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)).toEqual({
+      providerId: "fake",
+      credentials: { apiKey: "fake-key-123", environment: "test" },
+    });
+  });
+});
+
+describe("ResultView", () => {
+  const session = { environment: "test", label: "x", attributes: {} };
+  const list = summarizeAction(createFakeProvider().actions[0], session);
+  const base: ActionResult = {
+    ok: true,
+    status: 200,
+    durationMs: 12,
+    requestId: "req-1",
+    request: { method: "GET", path: "/things", query: { limit: "20" } },
+  };
+
+  it("CORE-6.1 CORE-6.3 CORE-6.6 shows the status line and a table with ID links", () => {
+    render(
+      <ResultView
+        result={{ ...base, data: {}, items: [{ id: "TH1", owner: "OW1" }, { id: "TH2", owner: null }] }}
+        action={list}
+        providerId="fake"
+      />,
+    );
+    expect(screen.getByText("HTTP 200")).toBeInTheDocument();
+    expect(screen.getByText("req-1")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Table (2)" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "OW1" })).toHaveAttribute("href", "/fake/owners.get?owner_id=OW1");
+    expect(screen.getAllByRole("row")).toHaveLength(3);
+  });
+
+  it("CORE-6.5 shows a failure's plain-language messages", () => {
+    render(
+      <ResultView
+        result={{ ...base, ok: false, status: 404, error: { category: "not_found", messages: ["TR9 was not found"], raw: { a: 1 } } }}
+        action={list}
+        providerId="fake"
+      />,
+    );
+    expect(screen.getByText("Failed")).toBeInTheDocument();
+    expect(screen.getByText("Not found")).toBeInTheDocument();
+    expect(screen.getByText("TR9 was not found")).toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: "JSON" })).toBeNull();
+  });
+
+  it("CORE-6.1 says when there was no response", () => {
+    render(
+      <ResultView
+        result={{ ...base, ok: false, status: 0, requestId: undefined, error: { category: "timeout", messages: ["Took too long"] } }}
+        action={list}
+        providerId="fake"
+      />,
+    );
+    expect(screen.getByText("No response")).toBeInTheDocument();
+  });
+});
