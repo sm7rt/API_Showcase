@@ -3,8 +3,9 @@
  * under src/providers/<name>/ and one entry here; nothing else changes.
  */
 import type { Provider } from "@/core/provider";
+import { finix } from "./finix";
 
-export const providers: readonly Provider[] = [];
+export const providers: readonly Provider[] = [finix];
 
 export function getProvider(id: string): Provider | undefined {
   return providers.find((p) => p.id === id);

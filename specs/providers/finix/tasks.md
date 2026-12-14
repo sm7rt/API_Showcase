@@ -11,7 +11,7 @@ Needs: core tasks M1 and M2 (M3 for manual testing in the UI)
 - [x] F1.4 `normalizeError` and the status → category table, including the 403 access-denied message with and without a known role. (FINIX-5)
 - [x] F1.5 `nextCursor` and `applyCursor`. (FINIX-3.3, FINIX-4.2)
 - [x] F1.6 Shared schemas: prefixed ids, amount in cents, currency, tags, list query. (FINIX-3.3, 3.5)
-- [ ] F1.7 Register Finix in `src/providers/index.ts`. Add the logo. The registry check test passes. (CORE-7.3)
+- [x] F1.7 Register Finix in `src/providers/index.ts`. Add the logo. The registry check test passes. (CORE-7.3)
 
 ## F2 Phase A: read actions
 - [ ] F2.1 Transfers and authorizations actions, with fixtures and request-building tests. (FINIX-3.1)
