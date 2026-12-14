@@ -1,0 +1,17 @@
+{
+  "total": 1,
+  "_embedded": {
+    "errors": [
+      {
+        "logref": "05fd33fc87387d7599e4f2e483889335",
+        "message": "Access is denied",
+        "code": "UNKNOWN",
+        "_links": {
+          "self": {
+            "href": "https://finix.sandbox-payments-api.com/notification/webhooks?limit=1"
+          }
+        }
+      }
+    ]
+  }
+}

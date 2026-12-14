@@ -1,0 +1,17 @@
+{
+  "_embedded": {
+    "errors": [
+      {
+        "logref": "e44cd5e0abff3a16",
+        "message": "TRdoesnotexist was not found",
+        "code": "NOT_FOUND",
+        "_links": {
+          "self": {
+            "href": "https://finix.sandbox-payments-api.com/transfers/TRdoesnotexist"
+          }
+        }
+      }
+    ]
+  },
+  "total": 1
+}

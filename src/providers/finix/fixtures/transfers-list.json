@@ -1,0 +1,56 @@
+{
+  "_embedded": {
+    "transfers": [
+      {
+        "id": "TRcs7abJunybhVn4UyEFDLJf",
+        "created_at": "2026-12-14T15:16:21.91Z",
+        "updated_at": "2026-12-14T15:16:21.93Z",
+        "amount": 1000,
+        "currency": "USD",
+        "state": "PENDING",
+        "type": "REVERSAL",
+        "merchant": "MUev2GpmhKihGketDc27kFiA",
+        "merchant_identity": "IDbzhsHSMFLZq4KxZrGcX7Ja",
+        "source": null,
+        "destination": "PItnoYaoKeW2u8k4bZzX4oYg",
+        "idempotency_id": null,
+        "tags": {},
+        "fee": 0,
+        "statement_descriptor": "FLX*FLEX GYM",
+        "failure_code": null,
+        "failure_message": null
+      },
+      {
+        "id": "TR5vC8e7b6mKvqyt8GGgBgik",
+        "created_at": "2026-12-14T14:14:59.32Z",
+        "updated_at": "2026-12-14T14:14:59.36Z",
+        "amount": 4,
+        "currency": "USD",
+        "state": "PENDING",
+        "type": "REVERSAL",
+        "merchant": "MUnxajSwypmHVRLsPDZpnenA",
+        "merchant_identity": "IDmSrZbp42jNmrhBJVJ93xJG",
+        "source": null,
+        "destination": "PImxsWnPu6mrzGE5wHCeDVvp",
+        "idempotency_id": null,
+        "tags": {},
+        "fee": 0,
+        "statement_descriptor": "FLX*FINIX FLOWERS",
+        "failure_code": null,
+        "failure_message": null
+      }
+    ]
+  },
+  "_links": {
+    "self": {
+      "href": "https://finix.sandbox-payments-api.com/transfers?limit=2"
+    },
+    "next": {
+      "href": "https://finix.sandbox-payments-api.com/transfers?limit=2&after_cursor=TR5vC8e7b6mKvqyt8GGgBgik"
+    }
+  },
+  "page": {
+    "limit": 2,
+    "next_cursor": "TR5vC8e7b6mKvqyt8GGgBgik"
+  }
+}
