@@ -246,6 +246,22 @@ download?: true;
 - **Sensitive fields (CORE-3.7).** After the call, the execute pipeline replaces each `sensitive` path in `result.request.body` with `••••` plus the value's last 4 characters. The log never includes bodies, as before.
 - **Downloads (CORE-6.8).** `RawResponse.file` carries `{ name, type, size, data }` (base64, the same shape as an upload) when the action sets `download`. The pipeline refuses files over 10 MB with an `upstream` error. `ActionResult.file` carries the same fields to the browser. The result view shows a **File** tab with name, type, size and a **Save** button that downloads from a Blob URL. History keeps the file without `data` (20 files of 10 MB would be too much memory), so it can show what came back but not save it.
 
+### Array bodies, array results and failures with a 2xx status (CORE-5.10, 6.3, 6.9)
+
+Status: Draft, for FizTrade. Three optional additions:
+
+```ts
+// ActionDef: the form field whose value is sent as the whole body, e.g. a list of codes.
+bodyField?: string;
+// ActionResultHints: '$' means the response body itself is the list.
+listPath?: string;
+// Provider: true when a 2xx response is really a failure, e.g. {"error": "…"}.
+isFailure?(res: RawResponse): boolean;
+```
+
+- **`bodyField`.** The body schema stays an object, so the form and validation work unchanged. `buildRequest` sends `body[bodyField]`, in the browser preview and on the server. It can't be combined with `fixedBody`, `extraBodyField`, `sensitive` or multipart; the registry check rejects that.
+- **`isFailure`.** The execute pipeline treats a result as ok when the status is 2xx and `isFailure` is absent or false. Otherwise it calls `normalizeError`. `ActionResult.status` keeps the real status, so a failure can show "HTTP 200".
+
 ## 7. Project layout
 
 ```

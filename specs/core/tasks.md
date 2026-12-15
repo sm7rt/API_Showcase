@@ -52,3 +52,10 @@ Status: Approved 2026-12-15. Design: [design.md](design.md) §6 "Files, extra fi
 - [x] 5.3 File field (`x-widget: 'file'`) and `bodyEncoding: 'multipart'`: picker, 10 MB limit in the browser and on the server, the preview leaves out `data`. (CORE-5.9)
 - [x] 5.4 Downloads: `RawResponse.file` and `ActionResult.file`, 10 MB limit, a File tab with Save. (CORE-6.8)
 
+## M6 Array bodies, array results and 2xx failures (for FizTrade)
+
+Status: Draft. Design: [design.md](design.md) §6. Branch `feat/core-m6-array-bodies`.
+
+- [ ] 6.1 `bodyField`: `buildRequest` sends that field's value as the body; the registry check rejects bad combinations. (CORE-5.10)
+- [ ] 6.2 `listPath: '$'` for array responses. (CORE-6.3)
+- [ ] 6.3 `Provider.isFailure`: a 2xx response can be a failure, shown with its real status. (CORE-6.9)

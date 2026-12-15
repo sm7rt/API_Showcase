@@ -54,6 +54,7 @@ There are no app accounts in v1. Anyone who can open the app can use it with the
 5. THE SYSTEM SHALL send credentials to the provider only over HTTPS.
 6. THE SYSTEM SHALL reject state-changing app requests that do not come from the app's own origin.
 7. WHEN an action declares body fields as sensitive (e.g. card numbers) THE SYSTEM SHALL mask them to their last 4 characters in the request returned with a result and kept in history, and SHALL NOT log them.
+8. WHERE a provider's API accepts its credential only in the URL THE SYSTEM MAY put it in the URL of the server's own HTTPS call to that provider, as an exception to item 1. The credential SHALL still not appear in any app URL, preview, result, history or log. *(Draft, for FizTrade)*
 
 ## CORE-4 Browse actions
 
@@ -77,6 +78,7 @@ There are no app accounts in v1. Anyone who can open the app can use it with the
 7. WHILE an action is running THE SYSTEM SHALL show progress and stop the user from submitting it twice.
 8. THE SYSTEM SHALL give up on a provider call after 60 seconds and report a timeout.
 9. THE SYSTEM SHALL support a file field: the user picks a file (at most 10 MB), and the action sends it as `multipart/form-data`.
+10. WHERE an API expects a JSON array as the whole body THE SYSTEM SHALL let an action send one form field's value as the body. *(Draft, for FizTrade)*
 
 ## CORE-6 See results
 
@@ -90,6 +92,7 @@ There are no app accounts in v1. Anyone who can open the app can use it with the
 6. WHEN a result contains the ID of another resource the provider can fetch (e.g. a merchant ID in a transfer) THE SYSTEM SHOULD link it to the matching "Get" action with the ID filled in.
 7. THE SYSTEM SHALL keep the results of the current session's last 20 runs in a history panel in browser memory only, and clear it on disconnect.
 8. WHEN a response is a file rather than JSON THE SYSTEM SHALL show its type and size and offer to save it (files up to 10 MB).
+9. WHERE a provider reports failures with a 2xx HTTP status THE SYSTEM SHALL let the provider mark such a response as failed, and SHALL show it as a failure with its real HTTP status. *(Draft, for FizTrade)*
 
 ## CORE-7 Add providers without changing the core
 

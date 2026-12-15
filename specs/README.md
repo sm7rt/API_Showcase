@@ -19,6 +19,7 @@ When the code and the spec disagree, the spec wins until someone changes it on p
 |---|---|
 | [core/](core/) | The provider-neutral app: choosing a platform, entering credentials, the action catalog, running an action, showing results, and the provider plugin interface. |
 | [providers/finix/](providers/finix/) | The Finix provider: authentication, environments, the action catalog, and error mapping. |
+| [providers/fiztrade/](providers/fiztrade/) | The FizTrade provider (Dillon Gage precious metals): token handling, prices, products and shipping status. |
 
 A new platform (Shopify, PayPal, …) gets its own `providers/<name>/` folder with the same three files. It must not need changes to `core/`. If it does, change the core spec first.
 
@@ -26,4 +27,5 @@ A new platform (Shopify, PayPal, …) gets its own `providers/<name>/` folder wi
 
 - `CORE-n.m`: core requirements
 - `FINIX-n.m`: Finix provider requirements
+- `FIZ-n.m`: FizTrade provider requirements
 - `NFR-n`: non-functional requirements (in core)
