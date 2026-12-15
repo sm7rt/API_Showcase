@@ -1,6 +1,6 @@
 # Mailgun provider: Requirements
 
-Status: Draft
+Status: Approved 2026-12-15
 Depends on: [core requirements](../../core/requirements.md), including the additions CORE-5.11 and CORE-6.10
 
 **Sources.** Mailgun's OpenAPI file and its documentation, read 2026-12-15 (listed in [design.md](design.md#1-sources)). Calls with an invalid key on the same day confirmed the US and EU hosts and the 401 body. No call has been made with a valid key yet.

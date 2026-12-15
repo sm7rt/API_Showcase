@@ -54,7 +54,7 @@ Status: Approved 2026-12-15. Design: [design.md](design.md) §6 "Files, extra fi
 
 ## M7 Query actions over POST, skip paging and form bodies (for Mailgun)
 
-Status: Draft. Design: [design.md](design.md) §6. M6 is taken by the FizTrade draft. Branch `feat/core-m7-queries`.
+Status: Approved 2026-12-15. Design: [design.md](design.md) §6. M6 is taken by the FizTrade draft. Branch `feat/core-m7-queries`.
 
 - [ ] 7.1 The registry check allows list hints on every `read` action. (CORE-6.10)
 - [ ] 7.2 `nextCursor` receives the request. (CORE-6.4)

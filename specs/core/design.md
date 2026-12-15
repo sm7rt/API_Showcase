@@ -132,7 +132,7 @@ The core, not each provider, builds the request from an `ActionDef` (`buildReque
 export const providers: Provider[] = [finix];
 ```
 
-A registry test (CORE-7.4) loops over every action and checks: unique ids; each `{placeholder}` in `path` has a matching key in `params.path` and the other way round; `z.toJSONSchema` succeeds on each schema; `listPath`, `columns` and `pagination` appear only together with `GET`.
+A registry test (CORE-7.4) loops over every action and checks: unique ids; each `{placeholder}` in `path` has a matching key in `params.path` and the other way round; `z.toJSONSchema` succeeds on each schema; `listPath`, `columns` and `pagination` appear only on `read` actions (CORE-6.10).
 
 ## 4. Sessions and credential safety (CORE-2, CORE-3)
 
@@ -248,7 +248,7 @@ download?: true;
 
 ### Query actions over POST, skip paging and form bodies (CORE-5.11, 6.4, 6.10)
 
-Status: Draft, for Mailgun. Three additions:
+Status: Approved 2026-12-15, for Mailgun. Three additions:
 
 ```ts
 // Provider: also receives the request, for APIs that page by offset. Existing providers ignore it.
@@ -257,7 +257,7 @@ nextCursor?(res: RawResponse, req: ProviderRequest): { next?: string; prev?: str
 bodyEncoding?: 'json' | 'multipart' | 'form';
 ```
 
-- **List hints.** The registry check allows `listPath`, `columns` and `pagination` on any action of kind `read`, instead of only on `GET` (§3).
+- **List hints.** The registry check allows `listPath`, `columns` and `pagination` on any action of kind `read`, so a query served over POST gets a table and paging too (§3).
 - **`nextCursor`.** The execute pipeline passes the request as sent, after `applyCursor`. `applyCursor` may change the path, query or body.
 - **`form`.** `buildRequest` sets `encoding: 'form'` and the provider's `send` encodes the body. The preview labels it, as it does multipart.
 

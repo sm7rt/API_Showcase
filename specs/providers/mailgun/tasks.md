@@ -1,6 +1,6 @@
 # Mailgun provider: Tasks
 
-Status: Draft. Starts after the requirements and design are approved.
+Status: Approved 2026-12-15
 
 ## M1 Phase A, read-only (branch `feat/mailgun-m1-read`, needs core 7.1 and 7.2)
 

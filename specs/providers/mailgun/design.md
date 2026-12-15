@@ -1,6 +1,6 @@
 # Mailgun provider: Design
 
-Status: Draft
+Status: Approved 2026-12-15
 Meets: [requirements.md](requirements.md)
 
 ## 1. Sources
