@@ -18,7 +18,7 @@ Status: Approved 2026-12-15
 
 ## M2 Phase B, writes (branch `feat/mailgun-m2-write`, needs core 7.3)
 
-- [ ] M2.1 Client: multipart and form bodies, repeated list fields. (MG-3.3)
+- [x] M2.1 Client: multipart and form bodies, repeated list fields. (MG-3.3)
 - [ ] M2.2 Messages: send, send MIME, resend, delete scheduled mail. (MG-3.4, 6.2)
 - [ ] M2.3 Domains, webhooks, tracking, domain keys, DKIM rotation.
 - [ ] M2.4 Suppressions, routes, mailing lists, forwards, with CSV imports.
