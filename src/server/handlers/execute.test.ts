@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { fileSchema } from "@/core/files";
 import { TimeoutError } from "@/core/errors";
-import type { ProviderRequest, RawResponse } from "@/core/provider";
+import type { Provider, ProviderRequest, RawResponse } from "@/core/provider";
 import { FAKE_GOOD_CREDENTIALS, createFakeProvider, fakeActions } from "@/core/testing/fake-provider";
 import { apiRequest, cookieFrom, testDeps } from "../testing";
 import { executeAction } from "./execute";
@@ -10,10 +10,15 @@ import { startSession } from "./session";
 
 const KEY = FAKE_GOOD_CREDENTIALS.apiKey;
 
-async function setup(respond?: (req: ProviderRequest) => RawResponse | Promise<RawResponse>, actions = fakeActions) {
+async function setup(
+  respond?: (req: ProviderRequest) => RawResponse | Promise<RawResponse>,
+  actions = fakeActions,
+  nextCursor?: Provider["nextCursor"],
+) {
   const sent: ProviderRequest[] = [];
   const provider = createFakeProvider({
     actions,
+    nextCursor,
     respond: async (req) => {
       sent.push(req);
       return respond ? respond(req) : { status: 200, headers: {}, body: {} };
@@ -81,6 +86,20 @@ describe("POST /api/providers/:id/actions/:actionId/execute", () => {
     const { run, sent } = await setup();
     await run("things.list", { params: {}, cursor: { after: "cur-2" } });
     expect(sent[0].query).toEqual({ limit: "20", after: "cur-2" });
+  });
+
+  it("CORE-6.4 gives nextCursor the request as sent, cursor included", async () => {
+    const { run } = await setup(undefined, fakeActions, (_res, req) => ({ next: `${req.query.after}+${req.query.limit}` }));
+    const result = await (await run("things.list", { params: {}, cursor: { after: "20" } })).json();
+    expect(result.cursor).toEqual({ next: "20+20" });
+  });
+
+  it("CORE-6.10 returns items and a cursor for a read-only query served over POST", async () => {
+    const query = { ...fakeActions[0], method: "POST" as const, params: { body: z.object({ limit: z.number().default(5) }) } };
+    const { run, sent } = await setup(() => ({ status: 200, headers: {}, body: { items: [{ id: "TH1" }], next: "c2" } }), [query]);
+    const result = await (await run("things.list", { params: { body: {} } })).json();
+    expect(sent[0]).toMatchObject({ method: "POST", body: { limit: 5 } });
+    expect(result).toMatchObject({ ok: true, items: [{ id: "TH1" }], cursor: { next: "c2" } });
   });
 
   it("ignores a cursor for actions without pagination", async () => {

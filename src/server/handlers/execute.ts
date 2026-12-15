@@ -81,7 +81,7 @@ export async function executeAction(
       provider.normalizeError(r, session.info),
     );
     if (result.ok && action.result?.pagination && provider.nextCursor) {
-      const next = provider.nextCursor(res);
+      const next = provider.nextCursor(res, providerRequest);
       if (next.next || next.prev) result.cursor = stripUndefined(next);
     }
   } catch (error) {
