@@ -81,6 +81,35 @@ describe("Finix end to end (mocked network)", () => {
     );
   });
 
+  it("FINIX-3.2 voids an authorization with the fixed body, even if the browser sends another", async () => {
+    const { run } = await connect();
+    let sent: { method: string; contentType: string | null; body: unknown } | undefined;
+    server.use(
+      http.put(`${SANDBOX_URL}/authorizations/AU1`, async ({ request }) => {
+        sent = { method: request.method, contentType: request.headers.get("content-type"), body: await request.json() };
+        return HttpResponse.json({ id: "AU1", is_void: true, void_state: "PENDING" });
+      }),
+    );
+    const res = await run("authorizations.void", {
+      params: { path: { authorization_id: "AU1" }, body: { capture_amount: 100 } },
+    });
+    expect(sent).toEqual({
+      method: "PUT",
+      contentType: "application/json",
+      body: { void_me: true },
+    });
+    expect(await res.json()).toMatchObject({ ok: true, status: 200, data: { is_void: true } });
+  });
+
+  it("FINIX-3.2 FINIX-3.5 a sale with a fractional amount never reaches Finix", async () => {
+    const { run } = await connect();
+    const res = await run("transfers.create", {
+      params: { body: { merchant: "MU1", source: "PI1", amount: 10.5 } },
+    });
+    expect(res.status).toBe(422);
+    expect((await res.json()).error.fields).toHaveProperty(["body.amount"]);
+  });
+
   it("CORE-3.4 never returns the password or Basic auth value", async () => {
     const { run, logLines } = await connect();
     const basic = Buffer.from(`${CREDS.username}:${CREDS.password}`).toString("base64");

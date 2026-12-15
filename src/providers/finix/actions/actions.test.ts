@@ -3,6 +3,7 @@
  * Each case is the input a user would enter and the exact request Finix gets.
  */
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import { buildRequest } from "@/core/build-request";
 import type { ActionDef, ActionInput } from "@/core/provider";
 import { finixActions } from ".";
@@ -19,7 +20,14 @@ function build(id: string, input: ActionInput = {}) {
   return buildRequest(a, {
     path: a.params.path?.parse(input.path ?? {}) as Record<string, unknown> | undefined,
     query: a.params.query?.parse(input.query ?? {}) as Record<string, unknown> | undefined,
+    body: a.params.body?.parse(input.body),
   });
+}
+
+/** The field errors the execute route would return for this body. */
+function bodyErrors(id: string, body: unknown) {
+  const parsed = action(id).params.body!.safeParse(body);
+  return parsed.success ? [] : parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`);
 }
 
 describe("Finix read actions: transfers and authorizations", () => {
@@ -114,15 +122,21 @@ describe("Finix catalog rules", () => {
     }
   });
 
-  it("has 31 Phase A actions with unique ids", () => {
-    expect(finixActions).toHaveLength(31);
-    expect(new Set(finixActions.map((a) => a.id)).size).toBe(31);
+  it("has unique ids, with 31 Phase A read actions", () => {
+    expect(new Set(finixActions.map((a) => a.id)).size).toBe(finixActions.length);
+    expect(finixActions.filter((a) => a.kind === "read")).toHaveLength(31);
   });
 
-  it("FINIX-3.1 Phase A actions are all read-only GETs", () => {
+  it("FINIX-3.1 FINIX-3.2 read actions are GETs and every GET is a read", () => {
     for (const a of finixActions) {
-      expect(a.kind, a.id).toBe("read");
-      expect(a.method, a.id).toBe("GET");
+      expect(a.kind === "read", a.id).toBe(a.method === "GET");
+    }
+  });
+
+  it("FINIX-3.4 actions that move money, reverse, void or cancel are destructive", () => {
+    const destructive = finixActions.filter((a) => a.kind === "destructive").map((a) => a.id);
+    for (const id of ["transfers.create", "transfers.refund", "authorizations.capture", "authorizations.void"]) {
+      if (finixActions.some((a) => a.id === id)) expect(destructive).toContain(id);
     }
   });
 
@@ -134,5 +148,81 @@ describe("Finix catalog rules", () => {
       expect(limit, a.id).toBeDefined();
       expect(a.params.query?.parse({}).limit, a.id).toBe(20);
     }
+  });
+});
+
+describe("Finix write actions: transfers (task F3.1)", () => {
+  const sale = { merchant: "MU1", source: "PI1", amount: 1050 };
+
+  it("FINIX-3.2 transfers.create sends the sale body with USD by default", () => {
+    expect(build("transfers.create", { body: { ...sale, idempotency_id: "idem-1", tags: { order: "42" } } })).toEqual({
+      method: "POST",
+      path: "/transfers",
+      query: {},
+      body: { ...sale, currency: "USD", idempotency_id: "idem-1", tags: { order: "42" } },
+    });
+  });
+
+  it("FINIX-3.2 the form prefills a generated idempotency_id, and the user may clear it", () => {
+    const schema = z.toJSONSchema(action("transfers.create").params.body!, { io: "input" }) as {
+      properties: Record<string, Record<string, unknown>>;
+      required: string[];
+    };
+    expect(schema.properties.idempotency_id).toMatchObject({ type: "string", "x-generate": "uuid" });
+    expect(schema.required).toEqual(["merchant", "source", "amount"]);
+  });
+
+  it("FINIX-3.5 rejects a non-integer or zero amount, and a long statement descriptor", () => {
+    expect(bodyErrors("transfers.create", { ...sale, amount: 10.5 })).toEqual([expect.stringMatching(/^amount:/)]);
+    expect(bodyErrors("transfers.create", { ...sale, amount: 0 })).toEqual([expect.stringMatching(/^amount:/)]);
+    expect(bodyErrors("transfers.create", { ...sale, statement_descriptor: "x".repeat(21) })).toEqual([
+      expect.stringMatching(/^statement_descriptor:/),
+    ]);
+  });
+
+  it("FINIX-3.2 transfers.refund posts refund_amount to the reversals path", () => {
+    expect(build("transfers.refund", { path: { transfer_id: "TR1" }, body: { refund_amount: 500 } })).toEqual({
+      method: "POST",
+      path: "/transfers/TR1/reversals",
+      query: {},
+      body: { refund_amount: 500 },
+    });
+  });
+
+  it("FINIX-3.2 transfers.update_tags puts the tags", () => {
+    expect(build("transfers.update_tags", { path: { transfer_id: "TR1" }, body: { tags: { a: "b" } } })).toEqual({
+      method: "PUT",
+      path: "/transfers/TR1",
+      query: {},
+      body: { tags: { a: "b" } },
+    });
+  });
+});
+
+describe("Finix write actions: authorizations (task F3.2)", () => {
+  it("FINIX-3.2 authorizations.create posts the same body as a sale", () => {
+    expect(build("authorizations.create", { body: { merchant: "MU1", source: "PI1", amount: 100, currency: "CAD" } })).toEqual({
+      method: "POST",
+      path: "/authorizations",
+      query: {},
+      body: { merchant: "MU1", source: "PI1", amount: 100, currency: "CAD" },
+    });
+  });
+
+  it("FINIX-3.2 capture and void share one path but send different bodies", () => {
+    const path = { authorization_id: "AU1" };
+    const capture = build("authorizations.capture", { path, body: { capture_amount: 150, fee: 10 } });
+    const voided = build("authorizations.void", { path, body: { capture_amount: 150 } });
+    expect(capture).toEqual({ method: "PUT", path: "/authorizations/AU1", query: {}, body: { capture_amount: 150, fee: 10 } });
+    expect(voided).toEqual({ method: "PUT", path: "/authorizations/AU1", query: {}, body: { void_me: true } });
+  });
+
+  it("FINIX-3.2 capture leaves fee out when empty and rejects a fee not below the amount", () => {
+    expect(build("authorizations.capture", { path: { authorization_id: "AU1" }, body: { capture_amount: 150 } }).body).toEqual({
+      capture_amount: 150,
+    });
+    expect(bodyErrors("authorizations.capture", { capture_amount: 150, fee: 150 })).toEqual([
+      "fee: Fee must be less than the capture amount",
+    ]);
   });
 });
