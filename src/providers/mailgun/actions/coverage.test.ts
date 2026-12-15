@@ -6,8 +6,7 @@ import { describe, expect, it } from "vitest";
 import snapshot from "../../../../specs/providers/mailgun/operations.json";
 import { mailgunActions } from ".";
 
-/** Add "B" when Phase B lands. */
-const DELIVERED = ["A"];
+const DELIVERED = ["A", "B"];
 
 /** Mailgun names the same path parameter differently across operations; compare shapes only. */
 const key = (method: string, path: string) => `${method} ${path.replace(/\{[^}]+\}/g, "{}")}`;
@@ -20,10 +19,10 @@ describe("Mailgun API coverage", () => {
   it("MG-3.1 has an action for every operation in a delivered phase", () => {
     const covered = new Set(mailgunActions.map((a) => key(a.method, a.path)));
     expect([...delivered.keys()].filter((k) => !covered.has(k))).toEqual([]);
-    expect(delivered.size).toBe(88);
+    expect(delivered.size).toBe(246);
   });
 
-  it("MG-3.1 MG-3.2 has no action outside the delivered phases, and kinds match the snapshot", () => {
+  it("MG-3.1 MG-3.2 MG-3.3 MG-3.4 has no action outside the delivered phases, and kinds match the snapshot", () => {
     const wrong = mailgunActions.filter((a) => delivered.get(key(a.method, a.path))?.kind !== a.kind);
     expect(wrong.map((a) => a.id)).toEqual([]);
   });

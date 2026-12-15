@@ -1,9 +1,11 @@
-/** Request building for every Mailgun action (MG-7.1), plus catalog-wide rules. */
+/** Request building for every Mailgun read action (MG-7.1), plus catalog-wide rules. Writes: write-actions.test.ts. */
 import { describe, expect, it } from "vitest";
 import { buildRequest } from "@/core/build-request";
 import type { ActionInput } from "@/core/provider";
 import { mailgunUrl } from "../client";
 import { mailgunActions } from ".";
+
+const reads = mailgunActions.filter((a) => a.kind === "read");
 
 /** Validates input with the action's schemas, as the execute route does, then builds. */
 function build(id: string, input: ActionInput = {}) {
@@ -129,13 +131,9 @@ describe("Mailgun read actions", () => {
     expect(build(id, { body })).toEqual({ method: "POST", path, query: {}, body: sent });
   });
 
-  it("MG-7.1 the cases above cover every action", () => {
+  it("MG-7.1 the cases above cover every read action", () => {
     const tested = [...GETS, ...QUERIES].map(([id]) => id).sort();
-    expect(tested).toEqual(mailgunActions.map((a) => a.id).sort());
-  });
-
-  it("MG-3.2 every Phase A action is a read, so none asks for confirmation", () => {
-    expect(new Set(mailgunActions.map((a) => a.kind))).toEqual(new Set(["read"]));
+    expect(tested).toEqual(reads.map((a) => a.id).sort());
   });
 
   it("MG-3.5 no action is marked unavailable in advance", () => {
@@ -143,7 +141,7 @@ describe("Mailgun read actions", () => {
   });
 
   it("MG-4.1 MG-4.2 every list has columns, and every action with a page size is paged", () => {
-    for (const a of mailgunActions) {
+    for (const a of reads) {
       if (a.result?.listPath) expect(a.result.columns?.length, a.id).toBeGreaterThan(0);
       const inputs = { ...a.params.query?.shape, ...(a.method === "POST" ? { limit: true } : {}) };
       if ("limit" in inputs || "Limit" in inputs) expect(a.result?.pagination, a.id).toBe("cursor");

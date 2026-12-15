@@ -19,10 +19,10 @@ Status: Approved 2026-12-15
 ## M2 Phase B, writes (branch `feat/mailgun-m2-write`, needs core 7.3)
 
 - [x] M2.1 Client: multipart and form bodies, repeated list fields. (MG-3.3)
-- [ ] M2.2 Messages: send, send MIME, resend, delete scheduled mail. (MG-3.4, 6.2)
-- [ ] M2.3 Domains, webhooks, tracking, domain keys, DKIM rotation.
-- [ ] M2.4 Suppressions, routes, mailing lists, forwards, with CSV imports.
-- [ ] M2.5 Domain and account templates.
-- [ ] M2.6 IPs, IP pools, dynamic pools, warmup.
-- [ ] M2.7 Tags, alerts, limits, account, subaccounts, keys, credentials, IP allowlist. (MG-6.1)
-- [ ] M2.8 The coverage test has no gaps left. (MG-3.1)
+- [x] M2.2 Messages: send, send MIME, resend, delete scheduled mail. (MG-3.4, 6.2)
+- [x] M2.3 Domains, webhooks, tracking, domain keys, DKIM rotation.
+- [x] M2.4 Suppressions, routes, mailing lists, forwards, with CSV imports.
+- [x] M2.5 Domain and account templates.
+- [x] M2.6 IPs, IP pools, dynamic pools, warmup.
+- [x] M2.7 Tags, alerts, limits, account, subaccounts, keys, credentials, IP allowlist. (MG-6.1)
+- [x] M2.8 The coverage test has no gaps left. (MG-3.1)
