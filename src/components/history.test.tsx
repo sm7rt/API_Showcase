@@ -1,0 +1,108 @@
+/** Run history (CORE-6.7). */
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { useEffect } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { ActionResult } from "@/core/result";
+import { createFakeProvider } from "@/core/testing/fake-provider";
+import { summarizeAction } from "@/server/handlers/actions";
+import { summarizeProvider } from "@/server/handlers/providers";
+import { HistoryDrawer } from "./history-drawer";
+import { HISTORY_SIZE, SessionGate, addRun, useSession, type HistoryEntry } from "./session-context";
+
+const router = vi.hoisted(() => ({ replace: vi.fn(), push: vi.fn() }));
+const replace = router.replace;
+// Stable like Next's own router, so SessionGate's effect runs once.
+vi.mock("next/navigation", () => ({ useRouter: () => router }));
+
+const fake = createFakeProvider();
+const provider = summarizeProvider(fake);
+const info = { environment: "test", label: "fake…123", attributes: {} };
+
+function result(status: number, data: unknown = { id: "TH1" }): ActionResult {
+  return { ok: status < 400, status, durationMs: 7, request: { method: "GET", path: "/things", query: {} }, data };
+}
+
+beforeEach(() => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string, init?: RequestInit) => {
+      if (url === "/api/session" && init?.method === "DELETE") return new Response(null, { status: 204 });
+      if (url === "/api/session") return Response.json({ connected: true, providerId: "fake", info });
+      return Response.json({ actions: fake.actions.map((a) => summarizeAction(a, info)) });
+    }),
+  );
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+  replace.mockReset();
+});
+
+/** Exposes the context so tests can record runs and disconnect. */
+let session: ReturnType<typeof useSession>;
+function Probe() {
+  const value = useSession();
+  useEffect(() => {
+    session = value;
+  });
+  return null;
+}
+
+async function renderGate() {
+  render(
+    <SessionGate provider={provider}>
+      <Probe />
+      <HistoryDrawer />
+    </SessionGate>,
+  );
+  await screen.findByRole("button", { name: /History/ });
+}
+
+describe("addRun", () => {
+  it(`CORE-6.7 keeps the newest ${HISTORY_SIZE} runs, newest first`, () => {
+    let history: HistoryEntry[] = [];
+    for (let id = 1; id <= HISTORY_SIZE + 5; id++) {
+      history = addRun(history, { id, actionId: "things.list", actionName: "List things", at: id, result: result(200) });
+    }
+    expect(history).toHaveLength(HISTORY_SIZE);
+    expect(history[0].id).toBe(HISTORY_SIZE + 5);
+    expect(history.at(-1)!.id).toBe(6);
+  });
+});
+
+describe("HistoryDrawer", () => {
+  it("CORE-6.7 lists recorded runs and shows the chosen run's result", async () => {
+    await renderGate();
+    act(() => {
+      session.recordRun({ actionId: "things.list", actionName: "List things", result: result(200, { items: [] }) });
+      session.recordRun({ actionId: "things.get", actionName: "Get a thing", result: result(404, { error: "nope" }) });
+    });
+    fireEvent.click(screen.getByRole("button", { name: "History (2)" }));
+
+    const runs = within(await screen.findByRole("list", { name: "Runs" })).getAllByRole("button");
+    expect(runs.map((r) => r.textContent)).toEqual([
+      expect.stringMatching(/^404Get a thing7 ms/),
+      expect.stringMatching(/^200List things7 ms/),
+    ]);
+    expect(runs[0]).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("tab", { name: "Error" })).toBeInTheDocument();
+
+    fireEvent.click(runs[1]);
+    expect(runs[1]).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("tab", { name: "JSON" })).toBeInTheDocument();
+  });
+
+  it("CORE-6.7 says so when there are no runs", async () => {
+    await renderGate();
+    fireEvent.click(screen.getByRole("button", { name: "History (0)" }));
+    expect(await screen.findByText("No runs yet.")).toBeInTheDocument();
+  });
+
+  it("CORE-6.7 clears the history on disconnect", async () => {
+    await renderGate();
+    act(() => session.recordRun({ actionId: "things.list", actionName: "List things", result: result(200) }));
+    expect(screen.getByRole("button", { name: "History (1)" })).toBeInTheDocument();
+    await act(() => session.disconnect());
+    await waitFor(() => expect(screen.getByRole("button", { name: "History (0)" })).toBeInTheDocument());
+    expect(replace).toHaveBeenCalledWith("/");
+  });
+});
