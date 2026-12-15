@@ -7,6 +7,7 @@ import { summarizeAction } from "@/server/handlers/actions";
 import { summarizeProvider } from "@/server/handlers/providers";
 import { CredentialForm } from "./credential-form";
 import { ResultView } from "./result-view";
+import { SchemaForm } from "./schema-form";
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push, replace: vi.fn() }) }));
@@ -123,3 +124,28 @@ describe("ResultView", () => {
     expect(screen.getByText("No response")).toBeInTheDocument();
   });
 });
+
+describe("SchemaForm file field", () => {
+  const fields = [{ name: "file", label: "File", kind: "file" as const, required: true }];
+
+  it("CORE-5.9 reads the picked file as base64 with its name, type and size", async () => {
+    const onChange = vi.fn();
+    render(<SchemaForm section="body" fields={fields} values={{}} errors={{}} onChange={onChange} />);
+    const file = new File(["abc"], "a.txt", { type: "text/plain" });
+    fireEvent.change(screen.getByLabelText(/File/), { target: { files: [file] } });
+    await waitFor(() =>
+      expect(onChange).toHaveBeenCalledWith({ file: { name: "a.txt", type: "text/plain", size: 3, data: "YWJj" } }),
+    );
+  });
+
+  it("CORE-5.9 refuses a file over 10 MB without reading it", async () => {
+    const onChange = vi.fn();
+    render(<SchemaForm section="body" fields={fields} values={{}} errors={{}} onChange={onChange} />);
+    const file = new File(["x"], "big.pdf", { type: "application/pdf" });
+    Object.defineProperty(file, "size", { value: 11 * 1024 * 1024 });
+    fireEvent.change(screen.getByLabelText(/File/), { target: { files: [file] } });
+    expect(await screen.findByRole("alert")).toHaveTextContent("big.pdf is 11.0 MB; files can be at most 10 MB.");
+    expect(onChange).toHaveBeenCalledWith({ file: undefined });
+  });
+});
+

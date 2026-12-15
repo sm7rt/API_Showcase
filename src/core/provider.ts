@@ -94,6 +94,8 @@ export interface ActionDef {
    * level, for endpoints with many rarely used fields. Named fields win.
    */
   extraBodyField?: string;
+  /** CORE-5.9: send the body as multipart/form-data; file fields use fileSchema(). */
+  bodyEncoding?: "json" | "multipart";
   /** Body paths (dot-separated) masked to their last 4 characters in results and history (CORE-3.7). */
   sensitive?: string[];
   result?: ActionResultHints;
@@ -114,6 +116,8 @@ export interface ProviderRequest {
   path: string;
   query: Record<string, string | string[]>;
   body?: unknown;
+  /** CORE-5.9: the provider sends the body as multipart/form-data. */
+  encoding?: "multipart";
 }
 
 export interface RawResponse {

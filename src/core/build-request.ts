@@ -16,7 +16,7 @@ export function pathPlaceholders(template: string): string[] {
 }
 
 /** What buildRequest needs from an action: an ActionDef on the server, or its summary in the browser. */
-export type RequestTemplate = Pick<ActionDef, "method" | "path" | "fixedBody" | "extraBodyField"> & {
+export type RequestTemplate = Pick<ActionDef, "method" | "path" | "fixedBody" | "extraBodyField" | "bodyEncoding"> & {
   params: { body?: unknown };
 };
 
@@ -36,6 +36,7 @@ export function buildRequest(action: RequestTemplate, input: ActionInput = {}): 
   } else if (own !== undefined) {
     request.body = own;
   }
+  if (action.bodyEncoding === "multipart" && request.body !== undefined) request.encoding = "multipart";
   return request;
 }
 

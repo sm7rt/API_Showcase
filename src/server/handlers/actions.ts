@@ -20,6 +20,7 @@ export interface ActionSummary {
   /** Shown in the request preview; never editable. */
   fixedBody?: Record<string, unknown>;
   extraBodyField?: string;
+  bodyEncoding?: "json" | "multipart";
   result?: ActionResultHints;
   availability: Availability;
 }
@@ -42,6 +43,7 @@ export function summarizeAction(action: ActionDef, session: SessionInfo): Action
     params,
     ...(action.fixedBody ? { fixedBody: action.fixedBody } : {}),
     ...(action.extraBodyField ? { extraBodyField: action.extraBodyField } : {}),
+    ...(action.bodyEncoding ? { bodyEncoding: action.bodyEncoding } : {}),
     ...(action.result ? { result: action.result } : {}),
     availability: action.availableTo ? action.availableTo(session) : { ok: true },
   };

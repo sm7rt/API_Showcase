@@ -8,6 +8,7 @@ import { z } from "zod";
 import { BuildRequestError, buildRequest } from "@/core/build-request";
 import { ACTION_TIMEOUT_MS, errorFromThrown, withTimeout } from "@/core/errors";
 import type { ActionDef, ActionInput, ProviderRequest, RawResponse } from "@/core/provider";
+import { withoutFileData } from "@/core/files";
 import { maskPaths, redact } from "@/core/redact";
 import { getAtPath, type ActionResult } from "@/core/result";
 import { authenticate } from "../auth";
@@ -92,8 +93,10 @@ export async function executeAction(
   }
 
   // CORE-3.7: card and account numbers don't go back to the browser or into history.
-  if (action.sensitive && result.request.body !== undefined) {
-    result.request = { ...result.request, body: maskPaths(result.request.body, action.sensitive) };
+  if (result.request.body !== undefined) {
+    // CORE-5.9: file bytes stay out of the result; name, type and size remain.
+    const body = withoutFileData(result.request.body);
+    result.request = { ...result.request, body: maskPaths(body, action.sensitive) };
   }
   const safe = redact(result, secrets);
   deps.logger.info("action.run", {

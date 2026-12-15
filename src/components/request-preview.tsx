@@ -1,4 +1,5 @@
 /** CORE-5.4: what will be (or was) sent. Never shows credentials: they are added server-side. */
+import { withoutFileData } from "@/core/files";
 import type { ProviderRequest } from "@/core/provider";
 import { MethodBadge } from "./badges";
 
@@ -18,9 +19,10 @@ export function RequestPreview({ request }: { request: ProviderRequest }) {
           {request.path}
           {queryString(request.query)}
         </code>
+        {request.encoding === "multipart" && <span className="text-xs text-muted-foreground">multipart/form-data</span>}
       </div>
       {request.body !== undefined && (
-        <pre className="overflow-x-auto font-mono text-xs">{JSON.stringify(request.body, null, 2)}</pre>
+        <pre className="overflow-x-auto font-mono text-xs">{JSON.stringify(withoutFileData(request.body), null, 2)}</pre>
       )}
     </div>
   );

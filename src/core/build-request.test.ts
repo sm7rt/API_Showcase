@@ -119,6 +119,15 @@ describe("buildRequest", () => {
     expect(buildRequest(a, { body: { fixed_fee: 30 } }).body).toEqual({ fixed_fee: 30 });
   });
 
+  it("CORE-5.9 marks multipart actions' requests, and only when there is a body", () => {
+    const a = action({ method: "POST", path: "/things/{thing_id}/files", bodyEncoding: "multipart", params: {
+      path: z.object({ thing_id: z.string() }),
+      body: z.object({ file: z.unknown() }),
+    } });
+    expect(buildRequest(a, { path: { thing_id: "T1" }, body: { file: { name: "a" } } }).encoding).toBe("multipart");
+    expect(buildRequest(a, { path: { thing_id: "T1" } })).not.toHaveProperty("encoding");
+  });
+
   it("does not mutate the input", () => {
     const input = Object.freeze({ path: Object.freeze({ thing_id: "TH1" }) });
     expect(() => buildRequest(action(), input)).not.toThrow();
