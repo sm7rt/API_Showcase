@@ -8,7 +8,7 @@ import { z } from "zod";
 import { BuildRequestError, buildRequest } from "@/core/build-request";
 import { ACTION_TIMEOUT_MS, errorFromThrown, withTimeout } from "@/core/errors";
 import type { ActionDef, ActionInput, ProviderRequest, RawResponse } from "@/core/provider";
-import { withoutFileData } from "@/core/files";
+import { MAX_FILE_BYTES, withoutFileData } from "@/core/files";
 import { maskPaths, redact } from "@/core/redact";
 import { getAtPath, type ActionResult } from "@/core/result";
 import { authenticate } from "../auth";
@@ -143,6 +143,17 @@ function toResult(
   if (res.requestId) result.requestId = res.requestId;
   if (!ok) {
     result.error = normalizeError(res);
+    return result;
+  }
+  if (action.download && res.file) {
+    if (res.file.size > MAX_FILE_BYTES) {
+      return {
+        ...result,
+        ok: false,
+        error: { category: "upstream", messages: ["The file is larger than 10 MB, which this app can't pass on."] },
+      };
+    }
+    result.file = res.file;
     return result;
   }
   result.data = res.body;

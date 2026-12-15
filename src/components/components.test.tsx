@@ -125,6 +125,40 @@ describe("ResultView", () => {
   });
 });
 
+describe("ResultView with a file", () => {
+  const session = { environment: "test", label: "x", attributes: {} };
+  const action = summarizeAction(createFakeProvider().actions[1], session);
+  const file = { name: "evidence.pdf", type: "application/pdf", size: 3, data: "YWJj" };
+  const result: ActionResult = {
+    ok: true,
+    status: 200,
+    durationMs: 5,
+    request: { method: "GET", path: "/things/TH1", query: {} },
+    file,
+  };
+
+  it("CORE-6.8 shows the file's name, type and size and saves it", () => {
+    const createObjectURL = vi.fn(() => "blob:x");
+    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() }));
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    render(<ResultView result={result} action={action} providerId="fake" />);
+    expect(screen.getByRole("tab", { name: "File" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.queryByRole("tab", { name: "JSON" })).not.toBeInTheDocument();
+    expect(screen.getByText("evidence.pdf")).toBeInTheDocument();
+    expect(screen.getByText("application/pdf · 3 B")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(createObjectURL).toHaveBeenCalledWith(expect.any(Blob));
+    expect(click).toHaveBeenCalled();
+    click.mockRestore();
+  });
+
+  it("CORE-6.8 explains that history keeps no file contents", () => {
+    render(<ResultView result={{ ...result, file: { ...file, data: "" } }} action={action} providerId="fake" />);
+    expect(screen.queryByRole("button", { name: "Save" })).not.toBeInTheDocument();
+    expect(screen.getByText(/Run the action again to save it/)).toBeInTheDocument();
+  });
+});
+
 describe("SchemaForm file field", () => {
   const fields = [{ name: "file", label: "File", kind: "file" as const, required: true }];
 

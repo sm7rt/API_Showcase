@@ -1,7 +1,7 @@
 "use client";
 
-/** CORE-6.1–6.3, 6.5, 6.6: status line, table, JSON tree, request and error tabs. */
-import { Check, Copy } from "lucide-react";
+/** CORE-6.1–6.3, 6.5, 6.6, 6.8: status line, file, table, JSON tree, request and error tabs. */
+import { Check, Copy, Download } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ERROR_TITLES } from "@/core/errors";
+import { formatBytes, type FileValue } from "@/core/files";
 import type { ResultColumn, ResultLink } from "@/core/provider";
 import { getAtPath, type ActionResult } from "@/core/result";
 import { formatCents } from "@/lib/schema-form";
@@ -31,15 +32,20 @@ export function linkFor(ctx: LinkContext, field: string, value: unknown): string
 export function ResultView({ result, action, providerId }: { result: ActionResult; action: ActionSummary; providerId: string }) {
   const ctx: LinkContext = { providerId, links: action.result?.links ?? [] };
   const hasTable = result.ok && Array.isArray(result.items) && !!action.result?.columns;
-  const tabs = [hasTable && "table", result.ok && "json", !result.ok && "error", "request"].filter(Boolean) as string[];
+  const hasFile = result.ok && !!result.file;
+  const hasJson = result.ok && !hasFile;
+  const tabs = [hasFile && "file", hasTable && "table", hasJson && "json", !result.ok && "error", "request"].filter(
+    Boolean,
+  ) as string[];
 
   return (
     <section aria-label="Result" className="flex flex-col gap-3">
       <StatusLine result={result} />
       <Tabs defaultValue={tabs[0]} key={tabs.join()}>
         <TabsList>
+          {hasFile && <TabsTrigger value="file">File</TabsTrigger>}
           {hasTable && <TabsTrigger value="table">Table ({result.items?.length})</TabsTrigger>}
-          {result.ok && <TabsTrigger value="json">JSON</TabsTrigger>}
+          {hasJson && <TabsTrigger value="json">JSON</TabsTrigger>}
           {!result.ok && <TabsTrigger value="error">Error</TabsTrigger>}
           <TabsTrigger value="request">Request</TabsTrigger>
         </TabsList>
@@ -48,7 +54,12 @@ export function ResultView({ result, action, providerId }: { result: ActionResul
             <ResultTable items={result.items!} columns={action.result!.columns!} ctx={ctx} />
           </TabsContent>
         )}
-        {result.ok && (
+        {hasFile && (
+          <TabsContent value="file">
+            <FilePanel file={result.file!} />
+          </TabsContent>
+        )}
+        {hasJson && (
           <TabsContent value="json">
             <JsonPanel value={result.data} ctx={ctx} />
           </TabsContent>
@@ -76,6 +87,36 @@ export function ResultView({ result, action, providerId }: { result: ActionResul
         </TabsContent>
       </Tabs>
     </section>
+  );
+}
+
+/** CORE-6.8: what came back, with a Save button while the bytes are still here. */
+function FilePanel({ file }: { file: FileValue }) {
+  function save() {
+    const bytes = Uint8Array.from(atob(file.data), (c) => c.charCodeAt(0));
+    const url = URL.createObjectURL(new Blob([bytes], { type: file.type || "application/octet-stream" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = file.name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+  return (
+    <div className="flex flex-wrap items-center gap-4 rounded-lg border p-4">
+      <div className="flex flex-col">
+        <span className="font-medium">{file.name}</span>
+        <span className="text-sm text-muted-foreground">
+          {file.type || "unknown type"} · {formatBytes(file.size)}
+        </span>
+      </div>
+      {file.data ? (
+        <Button onClick={save}>
+          <Download /> Save
+        </Button>
+      ) : (
+        <span className="text-sm text-muted-foreground">History keeps no file contents. Run the action again to save it.</span>
+      )}
+    </div>
   );
 }
 

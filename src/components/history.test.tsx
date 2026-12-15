@@ -101,6 +101,13 @@ describe("HistoryDrawer", () => {
     expect(await screen.findByText("No runs yet.")).toBeInTheDocument();
   });
 
+  it("CORE-6.8 keeps a downloaded file's description but not its bytes", async () => {
+    const ctx = await renderGate();
+    const file = { name: "a.pdf", type: "application/pdf", size: 3, data: "YWJj" };
+    act(() => ctx().recordRun({ actionId: "things.get", actionName: "Get a thing", result: { ...result(200), file } }));
+    await waitFor(() => expect(ctx().history[0].result.file).toEqual({ ...file, data: "" }));
+  });
+
   it("CORE-6.7 clears the history on disconnect", async () => {
     const ctx = await renderGate();
     act(() => ctx().recordRun({ actionId: "things.list", actionName: "List things", result: result(200) }));

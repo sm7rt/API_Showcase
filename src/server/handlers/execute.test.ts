@@ -162,6 +162,24 @@ describe("POST /api/providers/:id/actions/:actionId/execute", () => {
     expect(sent).toHaveLength(0);
   });
 
+  it("CORE-6.8 returns a downloaded file instead of JSON data", async () => {
+    const get = fakeActions.find((a) => a.id === "things.get")!;
+    const file = { name: "a.pdf", type: "application/pdf", size: 3, data: "YWJj" };
+    const { run } = await setup(() => ({ status: 200, headers: {}, body: null, file }), [{ ...get, download: true }]);
+    const result = await (await run("things.get", { params: { path: { thing_id: "TH1" } } })).json();
+    expect(result).toMatchObject({ ok: true, status: 200, file });
+    expect(result).not.toHaveProperty("data");
+  });
+
+  it("CORE-6.8 refuses a downloaded file over 10 MB", async () => {
+    const get = fakeActions.find((a) => a.id === "things.get")!;
+    const file = { name: "big.zip", type: "application/zip", size: 11 * 1024 * 1024, data: "" };
+    const { run } = await setup(() => ({ status: 200, headers: {}, body: null, file }), [{ ...get, download: true }]);
+    const result = await (await run("things.get", { params: { path: { thing_id: "TH1" } } })).json();
+    expect(result).toMatchObject({ ok: false, status: 200, error: { category: "upstream" } });
+    expect(result).not.toHaveProperty("file");
+  });
+
   it("NFR-5 logs provider, action, status, duration and request ID, never inputs", async () => {
     const { run, logLines } = await setup(() => ({ status: 201, headers: {}, body: {}, requestId: "req-9" }));
     await run("things.create", { params: { body: { name: "private-customer-name" } } });

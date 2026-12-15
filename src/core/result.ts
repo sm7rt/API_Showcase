@@ -1,4 +1,5 @@
 /** The outcome of running an action, as sent to the browser (CORE-6). See design §5. */
+import type { FileValue } from "./files";
 import type { NormalizedError } from "./errors";
 import type { ProviderRequest } from "./provider";
 
@@ -15,6 +16,8 @@ export interface ActionResult {
   /** The list items, when the action declares result.listPath. */
   items?: unknown[];
   cursor?: { next?: string; prev?: string };
+  /** CORE-6.8: a downloaded file. History keeps it without `data`. */
+  file?: FileValue;
   error?: NormalizedError;
 }
 
