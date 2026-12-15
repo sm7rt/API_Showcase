@@ -146,6 +146,26 @@ Each is optional, and Finix is unaffected. See core [design.md §6](../../core/d
 2. **Skip paging** (CORE-6.4): `nextCursor` also receives the request, because some Mailgun responses don't repeat the offset and limit.
 3. **Form-encoded bodies** (CORE-5.11, Phase B only): `bodyEncoding: 'form'`.
 
+### Multi-line fields and labels (MG-3.8)
+
+Status: Draft. Needs core M8.
+
+| Multi-line field | Actions |
+|---|---|
+| `text`, `html` | Send an email |
+| `template` (the content) | Create a template, create a version and update a version, for domain and account templates. Not the send actions' `template`, which is a template's name. |
+| `text_footer`, `html_footer` | Update unsubscribe tracking |
+
+| Parameter | Label |
+|---|---|
+| `t:variables` | Template variables |
+| `o:tag` | Tags |
+| `o:testmode` | Test mode |
+| `o:deliverytime` | Delivery time |
+| `o:tracking` | Tracking |
+
+Labels apply to both send actions. Test mode stays off by default (MG-6.2).
+
 ## 6. To confirm with a real key
 
 1. Whether a key whose role lacks access gets 401 or 403. MG-5.3 covers both.

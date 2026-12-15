@@ -262,6 +262,24 @@ bodyEncoding?: 'json' | 'multipart' | 'form';
 - **Path values.** `buildRequest` refuses `.` and `..` as a path value. URL parsers resolve them even when encoded, so "delete one item" could reach the "delete all" endpoint.
 - **`form`.** `buildRequest` sets `encoding: 'form'` and the provider's `send` encodes the body. The preview labels it, as it does multipart.
 
+### Multi-line text and field labels (CORE-5.12, 5.13)
+
+Status: Draft, for Mailgun. `ActionDef` and the provider interface don't change; both additions are metadata on a Zod field:
+
+```ts
+text: z.string().refine((s) => s.trim() !== "").optional()
+  .describe("Plain text content").meta({ "x-widget": "multiline" }),
+"o:testmode": z.enum(["yes"]).optional().meta({ title: "Test mode" }),
+```
+
+- **Multi-line field (CORE-5.12).** `x-widget: 'multiline'` on a `string` property becomes a new field kind, `multiline`: a full-width, resizable text box in a monospace font. Enter adds a line; it doesn't run the action.
+- **Text as typed.** `toInput` trims one-line text today. It leaves `multiline` text alone, and leaves the field out when it holds only blank space. The server sends what Zod returns, so these fields must not use `.trim()` in their schema; otherwise the preview and the sent request would differ. They refuse blank text with a check instead.
+- **Line breaks.** The browser gives `\n`. JSON and URL-encoded bodies send it unchanged. `multipart/form-data` encoding turns it into `\r\n`, which is also what email uses.
+- **Preview.** It stays JSON, so a line break shows as `\n`.
+- **Labels (CORE-5.13).** Zod's `title` becomes JSON Schema `title`, and the form uses it before `labelFor(name)`. The preview, the request and error keys keep the parameter's own name, so the user can still match a field to the provider's documentation.
+
+Existing fields don't change unless their action opts in. No Finix action does so here.
+
 ## 7. Project layout
 
 ```
