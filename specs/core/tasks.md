@@ -65,4 +65,4 @@ Status: Approved 2026-12-15. Design: [design.md](design.md) §6. M6 is taken by 
 Status: Approved 2026-12-15. Design: [design.md](design.md) §6 "Multi-line text and field labels". Branch `feat/core-m8-multiline`, which also carries Mailgun M3.
 
 - [x] 8.1 `multiline` field kind: text box, text kept as typed, blank counts as empty. Tests: field mapping, `toInput` with indentation and line breaks, Enter doesn't run the action, the label and error are tied to the box. (CORE-5.12, NFR-3)
-- [ ] 8.2 The label comes from the schema's `title` when there is one; request and error keys keep the parameter name. (CORE-5.13)
+- [x] 8.2 The label comes from the schema's `title` when there is one; request and error keys keep the parameter name. (CORE-5.13)

@@ -14,6 +14,7 @@ export type JsonSchema = {
   additionalProperties?: boolean | JsonSchema;
   enum?: unknown[];
   format?: string;
+  title?: string;
   description?: string;
   default?: unknown;
   minimum?: number;
@@ -66,7 +67,7 @@ export interface FormValues {
 
 const MAX_DEPTH = 2;
 
-/** CORE-5.1: one FieldSpec per property, in schema order. */
+/** CORE-5.1: one FieldSpec per property, in schema order. A schema title becomes the label (CORE-5.13). */
 export function fieldsOf(schema: JsonSchema | undefined, depth = 0): FieldSpec[] {
   if (!schema?.properties) return [];
   const required = new Set(schema.required ?? []);
@@ -74,7 +75,7 @@ export function fieldsOf(schema: JsonSchema | undefined, depth = 0): FieldSpec[]
 }
 
 function fieldOf(name: string, prop: JsonSchema, required: boolean, depth: number): FieldSpec {
-  const base: FieldSpec = { name, label: labelFor(name), kind: "json", required };
+  const base: FieldSpec = { name, label: prop.title || labelFor(name), kind: "json", required };
   if (prop.description) base.description = prop.description;
   if (prop.default !== undefined) base.default = prop.default;
   if (typeof prop["x-unit"] === "string") base.unit = prop["x-unit"];
