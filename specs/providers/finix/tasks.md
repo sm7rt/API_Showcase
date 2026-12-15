@@ -28,4 +28,4 @@ Needs: core tasks M1 and M2 (M3 for manual testing in the UI)
 - [x] F3.3 `identities.create` and `identities.update`, `merchants.verify`.
 - [x] F3.4 `webhooks.create` and `webhooks.set_enabled`.
 - [x] F3.5 `disputes.accept` and `subscriptions.cancel`.
-- [ ] F3.6 Sandbox smoke test for one write flow: create an authorization → capture → refund.
+- [x] F3.6 Sandbox smoke test for one write flow: create an authorization → capture → refund.

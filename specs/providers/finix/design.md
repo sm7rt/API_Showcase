@@ -131,6 +131,10 @@ Bodies checked against the Finix API reference (operation pages under https://do
   - Capture body: `{ "capture_amount": 150 }`. A successful capture returns 200 with `state: SUCCEEDED` and the new Transfer's ID in `transfer`, which links to `transfers.get`.
   - Void body: `{ "void_me": true }`. A successful void returns 200 with `is_void: true`. A voided authorization can't be captured.
   - `fee` defaults to 0 at Finix. It is optional and left out of the body when empty. Finix rejects a `fee` that is not less than `capture_amount` (422).
+- **Seen in the Sandbox (F3.6 smoke run, 2026-12-15):**
+  - Authorize → capture → refund of $1.00 returned 201, 200 and 201.
+  - Refunding a capture that hasn't settled yet cancels it: the capture's DEBIT goes to `CANCELED` and the REVERSAL stays `PENDING`.
+  - Finix refuses a USD charge (422) when the merchant is not in the USA, or when the merchant has no payout plan set up. These come back as validation errors with Finix's own message.
 - Webhook signing: the create response includes `secret_signing_key`, which the result view shows like any other field. The user is told to store it.
 - Left out on purpose: split transfers, 3-D Secure, card-present (`device`) and Level 2/3 data. They can be added later as further actions.
 - **Permissions:** every action is listed for every key. Finix actions set no `availableTo` rule. When a key's role can't call an endpoint, Finix answers 403. The app returns that response as a `forbidden` result (FINIX-5.3). There is no role table to keep up to date.
