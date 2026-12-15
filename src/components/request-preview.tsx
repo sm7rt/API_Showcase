@@ -3,6 +3,11 @@ import { withoutFileData } from "@/core/files";
 import type { ProviderRequest } from "@/core/provider";
 import { MethodBadge } from "./badges";
 
+const ENCODING_LABEL = {
+  multipart: "multipart/form-data",
+  form: "application/x-www-form-urlencoded",
+} satisfies Record<NonNullable<ProviderRequest["encoding"]>, string>;
+
 export function queryString(query: ProviderRequest["query"]): string {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(query)) for (const item of [value].flat()) params.append(key, item);
@@ -19,7 +24,7 @@ export function RequestPreview({ request }: { request: ProviderRequest }) {
           {request.path}
           {queryString(request.query)}
         </code>
-        {request.encoding === "multipart" && <span className="text-xs text-muted-foreground">multipart/form-data</span>}
+        {request.encoding && <span className="text-xs text-muted-foreground">{ENCODING_LABEL[request.encoding]}</span>}
       </div>
       {request.body !== undefined && (
         <pre className="overflow-x-auto font-mono text-xs">{JSON.stringify(withoutFileData(request.body), null, 2)}</pre>

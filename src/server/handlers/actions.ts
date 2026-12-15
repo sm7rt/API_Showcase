@@ -20,7 +20,7 @@ export interface ActionSummary {
   /** Shown in the request preview; never editable. */
   fixedBody?: Record<string, unknown>;
   extraBodyField?: string;
-  bodyEncoding?: "json" | "multipart";
+  bodyEncoding?: ActionDef["bodyEncoding"];
   result?: ActionResultHints;
   availability: Availability;
 }
