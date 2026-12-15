@@ -78,6 +78,20 @@ describe("fieldsOf", () => {
   });
 });
 
+describe("file fields", () => {
+  it("CORE-5.9 maps x-widget: file to a file field and passes the picked file through", () => {
+    const [field] = fieldsOf({
+      type: "object",
+      properties: { file: { type: "object", "x-widget": "file", properties: { name: { type: "string" } } } },
+      required: ["file"],
+    });
+    expect(field).toMatchObject({ name: "file", kind: "file", required: true });
+    const picked = { name: "a.txt", type: "text/plain", size: 3, data: "YWJj" };
+    expect(toInput([field], { file: picked })).toEqual({ file: picked });
+    expect(toInput([field], { file: undefined })).toEqual({});
+  });
+});
+
 describe("labelFor", () => {
   it("humanizes keys", () => {
     expect(labelFor("merchant_id")).toBe("Merchant ID");

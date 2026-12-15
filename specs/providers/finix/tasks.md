@@ -32,7 +32,7 @@ Needs: core tasks M1 and M2 (M3 for manual testing in the UI)
 
 ## F4 Phase C: the rest of the API (FINIX-7)
 
-Status: Draft, awaiting approval. Needs core M5. Catalog: [design.md](design.md) §3 Phase C.
+Status: Approved 2026-12-15. Needs core M5. Catalog: [design.md](design.md) §3 Phase C.
 
 - [ ] F4.0 Coverage test against [operations.json](operations.json). It lists the operations still without an action as known gaps; the list must only shrink, and is empty after F4.8. (FINIX-7.1)
 - [ ] F4.1 Multipart upload and file download in the Finix client (`FormData`; binary responses by content type).

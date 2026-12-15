@@ -53,7 +53,7 @@ The provider declares the actions in the [catalog in design.md](design.md#3-acti
 
 ## FINIX-7 Full API coverage (Phase C)
 
-Status: Draft, awaiting approval.
+Status: Approved 2026-12-15.
 
 **Story:** As an operator, I want every operation in the Finix API available as an action, so that I never need another tool for Finix.
 

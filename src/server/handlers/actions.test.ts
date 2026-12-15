@@ -21,6 +21,7 @@ describe("summarizeAction", () => {
   it("CORE-5.4 passes fixedBody through for the request preview", () => {
     expect(summarizeAction({ ...base, fixedBody: { void_me: true } }, info).fixedBody).toEqual({ void_me: true });
     expect(summarizeAction(base, info)).not.toHaveProperty("fixedBody");
+    expect(summarizeAction({ ...base, extraBodyField: "more" }, info).extraBodyField).toBe("more");
   });
 
   it("CORE-5.1 keeps the x-generate hint in the JSON Schema", () => {

@@ -5,6 +5,7 @@
  */
 import Ajv2020, { type ErrorObject, type ValidateFunction } from "ajv/dist/2020";
 import addFormats from "ajv-formats";
+import { isFileValue, type FileValue } from "@/core/files";
 
 export type JsonSchema = {
   type?: string | string[];
@@ -25,7 +26,17 @@ export type JsonSchema = {
   [key: string]: unknown;
 };
 
-export type FieldKind = "text" | "integer" | "number" | "boolean" | "enum" | "datetime" | "keyvalue" | "object" | "json";
+export type FieldKind =
+  | "text"
+  | "integer"
+  | "number"
+  | "boolean"
+  | "enum"
+  | "datetime"
+  | "keyvalue"
+  | "object"
+  | "json"
+  | "file";
 
 export interface FieldSpec {
   /** Key in the parent object, e.g. "created_at.gte". */
@@ -47,7 +58,7 @@ export interface FieldSpec {
 }
 
 /** What a field holds while the user edits it. */
-export type FieldValue = string | boolean | { key: string; value: string }[] | FormValues | undefined;
+export type FieldValue = string | boolean | { key: string; value: string }[] | FileValue | FormValues | undefined;
 export interface FormValues {
   [name: string]: FieldValue;
 }
@@ -70,6 +81,7 @@ function fieldOf(name: string, prop: JsonSchema, required: boolean, depth: numbe
   if (typeof prop.maximum === "number") base.maximum = prop.maximum;
   if (prop["x-generate"] === "uuid") base.generate = "uuid";
 
+  if (prop["x-widget"] === "file") return { ...base, kind: "file" };
   if (prop["x-widget"] === "json" || prop.anyOf || prop.oneOf) return base;
   if (Array.isArray(prop.enum) && prop.enum.every((v) => typeof v === "string")) {
     return { ...base, kind: "enum", enumValues: prop.enum as string[] };
@@ -148,6 +160,7 @@ function convert(f: FieldSpec, raw: FieldValue, key: string): unknown {
     const nested = toInput(f.fields ?? [], (raw as FormValues) ?? {}, key);
     return Object.keys(nested).length > 0 || f.required ? nested : undefined;
   }
+  if (f.kind === "file") return isFileValue(raw) ? raw : undefined;
   if (f.kind === "keyvalue") {
     const pairs = ((raw as { key: string; value: string }[]) ?? []).filter((p) => p.key.trim());
     return pairs.length > 0 ? Object.fromEntries(pairs.map((p) => [p.key.trim(), p.value])) : undefined;

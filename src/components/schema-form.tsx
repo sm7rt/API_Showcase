@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useState } from "react";
+import { MAX_FILE_BYTES, formatBytes, isFileValue, type FileValue } from "@/core/files";
 import { formatCents, type FieldSpec, type FieldValue, type FormValues } from "@/lib/schema-form";
 import { NativeSelect } from "./native-select";
 
@@ -47,7 +49,7 @@ function Field({ path, field, value, errors, onChange }: FieldProps) {
   const id = `f-${path.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
   const error = errors[path]?.join(", ");
   const describedBy = [field.description || field.unit ? `${id}-help` : "", error ? `${id}-error` : ""].filter(Boolean).join(" ") || undefined;
-  const wide = field.kind === "object" || field.kind === "json" || field.kind === "keyvalue";
+  const wide = field.kind === "object" || field.kind === "json" || field.kind === "keyvalue" || field.kind === "file";
   const common = { id, "aria-describedby": describedBy, "aria-invalid": !!error, "aria-required": field.required };
 
   if (field.kind === "object") {
@@ -121,6 +123,9 @@ function Field({ path, field, value, errors, onChange }: FieldProps) {
         <Input {...common} type="datetime-local" step={1} value={(value as string) ?? ""} onChange={(e) => onChange(e.target.value)} />
       );
       break;
+    case "file":
+      control = <FilePicker common={common} value={isFileValue(value) ? value : undefined} onChange={onChange} />;
+      break;
     case "keyvalue":
       control = <KeyValueEditor id={id} value={(value as { key: string; value: string }[]) ?? []} onChange={onChange} />;
       break;
@@ -180,6 +185,55 @@ function Required() {
       <span className="sr-only"> (required)</span>
     </>
   );
+}
+
+/** CORE-5.9: reads the picked file into { name, type, size, data } (base64). */
+function FilePicker({
+  common,
+  value,
+  onChange,
+}: {
+  common: { id: string; "aria-describedby"?: string; "aria-invalid": boolean; "aria-required": boolean };
+  value: FileValue | undefined;
+  onChange(value: FileValue | undefined): void;
+}) {
+  const [problem, setProblem] = useState<string | null>(null);
+
+  async function pick(file: File | undefined) {
+    setProblem(null);
+    if (!file) return onChange(undefined);
+    if (file.size > MAX_FILE_BYTES) {
+      setProblem(`${file.name} is ${formatBytes(file.size)}; files can be at most 10 MB.`);
+      return onChange(undefined);
+    }
+    onChange({ name: file.name, type: file.type, size: file.size, data: await toBase64(file) });
+  }
+
+  return (
+    <div className="flex flex-col gap-1">
+      <Input {...common} type="file" onChange={(e) => pick(e.target.files?.[0])} />
+      {value && (
+        <p className="text-xs text-muted-foreground">
+          {value.name} · {formatBytes(value.size)}
+          {value.type && ` · ${value.type}`}
+        </p>
+      )}
+      {problem && (
+        <p role="alert" className="text-xs text-destructive">
+          {problem}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function toBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).replace(/^data:[^,]*,/, ""));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
 }
 
 function KeyValueEditor({

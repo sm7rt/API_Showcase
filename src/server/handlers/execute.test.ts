@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
+import { fileSchema } from "@/core/files";
 import { TimeoutError } from "@/core/errors";
 import type { ProviderRequest, RawResponse } from "@/core/provider";
 import { FAKE_GOOD_CREDENTIALS, createFakeProvider, fakeActions } from "@/core/testing/fake-provider";
@@ -127,6 +129,55 @@ describe("POST /api/providers/:id/actions/:actionId/execute", () => {
     const text = await (await run("things.list")).text();
     expect(text).not.toContain(KEY);
     expect(text).toContain("bad key ••••");
+  });
+
+  it("CORE-3.7 masks sensitive body fields in the returned request but sends them in full", async () => {
+    const create = fakeActions.find((a) => a.id === "things.create")!;
+    const { run, sent, logLines } = await setup(undefined, [{ ...create, sensitive: ["name"] }]);
+    const res = await run("things.create", { params: { body: { name: "4111111111111111" } } });
+    const result = await res.json();
+    expect(sent[0].body).toEqual({ name: "4111111111111111" });
+    expect(result.request.body).toEqual({ name: "••••1111" });
+    expect(JSON.stringify(result) + logLines.join("")).not.toContain("4111111111111111");
+  });
+
+  it("CORE-5.9 sends an uploaded file to the provider but returns only its name, type and size", async () => {
+    const create = fakeActions.find((a) => a.id === "things.create")!;
+    const upload = { ...create, bodyEncoding: "multipart" as const, params: { body: z.object({ file: fileSchema() }) } };
+    const { run, sent } = await setup(undefined, [upload]);
+    const file = { name: "a.txt", type: "text/plain", size: 3, data: "YWJj" };
+    const result = await (await run("things.create", { params: { body: { file } } })).json();
+    expect(sent[0]).toMatchObject({ encoding: "multipart", body: { file } });
+    expect(result.request).toMatchObject({ encoding: "multipart", body: { file: { name: "a.txt", type: "text/plain", size: 3 } } });
+    expect(JSON.stringify(result)).not.toContain("YWJj");
+  });
+
+  it("CORE-5.9 refuses a file over 10 MB before calling the provider", async () => {
+    const create = fakeActions.find((a) => a.id === "things.create")!;
+    const upload = { ...create, bodyEncoding: "multipart" as const, params: { body: z.object({ file: fileSchema() }) } };
+    const { run, sent } = await setup(undefined, [upload]);
+    const res = await run("things.create", { params: { body: { file: { name: "big", type: "", size: 11 * 1024 * 1024, data: "YWJj" } } } });
+    expect(res.status).toBe(422);
+    expect((await res.json()).error.fields["body.file.size"]).toEqual(["Files can be at most 10 MB"]);
+    expect(sent).toHaveLength(0);
+  });
+
+  it("CORE-6.8 returns a downloaded file instead of JSON data", async () => {
+    const get = fakeActions.find((a) => a.id === "things.get")!;
+    const file = { name: "a.pdf", type: "application/pdf", size: 3, data: "YWJj" };
+    const { run } = await setup(() => ({ status: 200, headers: {}, body: null, file }), [{ ...get, download: true }]);
+    const result = await (await run("things.get", { params: { path: { thing_id: "TH1" } } })).json();
+    expect(result).toMatchObject({ ok: true, status: 200, file });
+    expect(result).not.toHaveProperty("data");
+  });
+
+  it("CORE-6.8 refuses a downloaded file over 10 MB", async () => {
+    const get = fakeActions.find((a) => a.id === "things.get")!;
+    const file = { name: "big.zip", type: "application/zip", size: 11 * 1024 * 1024, data: "" };
+    const { run } = await setup(() => ({ status: 200, headers: {}, body: null, file }), [{ ...get, download: true }]);
+    const result = await (await run("things.get", { params: { path: { thing_id: "TH1" } } })).json();
+    expect(result).toMatchObject({ ok: false, status: 200, error: { category: "upstream" } });
+    expect(result).not.toHaveProperty("file");
   });
 
   it("NFR-5 logs provider, action, status, duration and request ID, never inputs", async () => {

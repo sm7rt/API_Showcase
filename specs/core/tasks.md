@@ -45,10 +45,10 @@ Each task is done when its tests pass. Tests name the requirement IDs they cover
 
 ## M5 Files, extra fields and sensitive fields (for Finix Phase C)
 
-Status: Draft, awaiting approval. Design: [design.md](design.md) §6 "Files, extra fields and sensitive fields".
+Status: Approved 2026-12-15. Design: [design.md](design.md) §6 "Files, extra fields and sensitive fields".
 
-- [ ] 5.1 `extraBodyField`: merged into the body by `buildRequest`; the named field wins.
-- [ ] 5.2 `sensitive`: body paths masked to their last 4 characters in the returned request and history. (CORE-3.7)
-- [ ] 5.3 File field (`x-widget: 'file'`) and `bodyEncoding: 'multipart'`: picker, 10 MB limit in the browser and on the server, the preview leaves out `data`. (CORE-5.9)
-- [ ] 5.4 Downloads: `RawResponse.file` and `ActionResult.file`, 10 MB limit, a File tab with Save. (CORE-6.8)
+- [x] 5.1 `extraBodyField`: merged into the body by `buildRequest`; the named field wins.
+- [x] 5.2 `sensitive`: body paths masked to their last 4 characters in the returned request and history. (CORE-3.7)
+- [x] 5.3 File field (`x-widget: 'file'`) and `bodyEncoding: 'multipart'`: picker, 10 MB limit in the browser and on the server, the preview leaves out `data`. (CORE-5.9)
+- [x] 5.4 Downloads: `RawResponse.file` and `ActionResult.file`, 10 MB limit, a File tab with Save. (CORE-6.8)
 

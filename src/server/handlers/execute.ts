@@ -8,7 +8,8 @@ import { z } from "zod";
 import { BuildRequestError, buildRequest } from "@/core/build-request";
 import { ACTION_TIMEOUT_MS, errorFromThrown, withTimeout } from "@/core/errors";
 import type { ActionDef, ActionInput, ProviderRequest, RawResponse } from "@/core/provider";
-import { redact } from "@/core/redact";
+import { MAX_FILE_BYTES, withoutFileData } from "@/core/files";
+import { maskPaths, redact } from "@/core/redact";
 import { getAtPath, type ActionResult } from "@/core/result";
 import { authenticate } from "../auth";
 import type { ServerDeps } from "../deps";
@@ -91,6 +92,12 @@ export async function executeAction(
     result = { ok: false, status: 0, durationMs: deps.now() - started, request: providerRequest, error: normalized };
   }
 
+  // CORE-3.7: card and account numbers don't go back to the browser or into history.
+  if (result.request.body !== undefined) {
+    // CORE-5.9: file bytes stay out of the result; name, type and size remain.
+    const body = withoutFileData(result.request.body);
+    result.request = { ...result.request, body: maskPaths(body, action.sensitive) };
+  }
   const safe = redact(result, secrets);
   deps.logger.info("action.run", {
     provider: provider.id,
@@ -136,6 +143,17 @@ function toResult(
   if (res.requestId) result.requestId = res.requestId;
   if (!ok) {
     result.error = normalizeError(res);
+    return result;
+  }
+  if (action.download && res.file) {
+    if (res.file.size > MAX_FILE_BYTES) {
+      return {
+        ...result,
+        ok: false,
+        error: { category: "upstream", messages: ["The file is larger than 10 MB, which this app can't pass on."] },
+      };
+    }
+    result.file = res.file;
     return result;
   }
   result.data = res.body;

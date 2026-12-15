@@ -4,6 +4,7 @@
  * A provider declares its actions as data; the core builds requests from them
  * (buildRequest) and the provider only performs the HTTP call (send).
  */
+import type { FileValue } from "./files";
 import type { z } from "zod";
 import type { NormalizedError } from "./errors";
 
@@ -89,6 +90,17 @@ export interface ActionDef {
    * Merged over the user's body by buildRequest, so the preview shows them.
    */
   fixedBody?: Record<string, unknown>;
+  /**
+   * A body key holding an object whose fields are merged into the body's top
+   * level, for endpoints with many rarely used fields. Named fields win.
+   */
+  extraBodyField?: string;
+  /** CORE-5.9: send the body as multipart/form-data; file fields use fileSchema(). */
+  bodyEncoding?: "json" | "multipart";
+  /** CORE-6.8: the response is a file; the provider returns it in RawResponse.file. */
+  download?: true;
+  /** Body paths (dot-separated) masked to their last 4 characters in results and history (CORE-3.7). */
+  sensitive?: string[];
   result?: ActionResultHints;
   /** CORE-4.4. Omit to make the action available to every session. */
   availableTo?(session: SessionInfo): Availability;
@@ -107,6 +119,8 @@ export interface ProviderRequest {
   path: string;
   query: Record<string, string | string[]>;
   body?: unknown;
+  /** CORE-5.9: the provider sends the body as multipart/form-data. */
+  encoding?: "multipart";
 }
 
 export interface RawResponse {
@@ -116,6 +130,8 @@ export interface RawResponse {
   headers: Record<string, string>;
   /** Parsed JSON, or null when the body is empty or not JSON. */
   body: unknown;
+  /** CORE-6.8: the response bytes, for actions with `download`. */
+  file?: FileValue;
   /** The provider's request ID, if it sends one (CORE-6.1). */
   requestId?: string;
 }

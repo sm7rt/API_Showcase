@@ -70,7 +70,9 @@ export function SessionGate({ provider, children }: { provider: ProviderSummary;
   );
 
   const recordRun = useCallback((run: Omit<HistoryEntry, "id" | "at">) => {
-    const entry = { ...run, id: nextId.current++, at: Date.now() };
+    // CORE-6.8: up to 20 files of 10 MB would be too much memory; keep only what describes them.
+    const result = run.result.file ? { ...run.result, file: { ...run.result.file, data: "" } } : run.result;
+    const entry = { ...run, result, id: nextId.current++, at: Date.now() };
     setHistory((all) => addRun(all, entry));
   }, []);
 
