@@ -1,6 +1,6 @@
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
-import { FINIX_VERSION, basicAuth, send } from "./client";
+import { FINIX_VERSION, basicAuth, fileName, send } from "./client";
 import type { FinixCredentials } from "./credentials";
 import transfersList from "./fixtures/transfers-list.json";
 import { setupFinixServer } from "./test-server";
@@ -116,3 +116,72 @@ describe("Finix client", () => {
     expect(basicAuth({ username: "US1", password: "é" })).toBe(Buffer.from("US1:é").toString("base64"));
   });
 });
+
+describe("Finix client: files (FINIX-7.6)", () => {
+  const URL_ = "https://finix.sandbox-payments-api.com/files/FILE_1/upload";
+
+  it("CORE-5.9 sends a multipart body with the file as a file part", async () => {
+    let contentType: string | null = null;
+    let parts: { name: string; type: string; text: string } | undefined;
+    let note: FormDataEntryValue | null = null;
+    server.use(
+      http.post(URL_, async ({ request }) => {
+        contentType = request.headers.get("content-type");
+        const form = await request.formData();
+        const file = form.get("file") as File;
+        parts = { name: file.name, type: file.type, text: await file.text() };
+        note = form.get("note");
+        return HttpResponse.json({ id: "FILE_1", status: "UPLOADED" });
+      }),
+    );
+    const res = await send(
+      {
+        method: "POST",
+        path: "/files/FILE_1/upload",
+        query: {},
+        encoding: "multipart",
+        body: { file: { name: "id.png", type: "image/png", size: 3, data: "YWJj" }, note: "front" },
+      },
+      SANDBOX,
+      signal(),
+    );
+    expect(contentType).toMatch(/^multipart\/form-data; boundary=/);
+    expect(parts).toEqual({ name: "id.png", type: "image/png", text: "abc" });
+    expect(note).toBe("front");
+    expect(res.body).toEqual({ id: "FILE_1", status: "UPLOADED" });
+  });
+
+  it("CORE-6.8 returns a binary response as a file with its name, type and size", async () => {
+    server.use(
+      http.get("https://finix.sandbox-payments-api.com/files/FILE_1/download", () =>
+        new HttpResponse(new Uint8Array([1, 2, 3]), {
+          headers: { "content-type": "application/pdf", "content-disposition": 'attachment; filename="statement.pdf"' },
+        }),
+      ),
+    );
+    const res = await send({ method: "GET", path: "/files/FILE_1/download", query: {} }, SANDBOX, signal());
+    expect(res.body).toBeNull();
+    expect(res.file).toEqual({ name: "statement.pdf", type: "application/pdf", size: 3, data: "AQID" });
+  });
+
+  it("FINIX-4.5 still parses Finix's vendor JSON type, and an error body, as JSON", async () => {
+    server.use(
+      http.get("https://finix.sandbox-payments-api.com/files/FILE_2/download", () =>
+        HttpResponse.text(JSON.stringify({ _embedded: { errors: [{ code: "NOT_FOUND" }] } }), {
+          status: 404,
+          headers: { "content-type": "application/vnd.finix.1.0.0+json" },
+        }),
+      ),
+    );
+    const res = await send({ method: "GET", path: "/files/FILE_2/download", query: {} }, SANDBOX, signal());
+    expect(res.file).toBeUndefined();
+    expect(res.body).toEqual({ _embedded: { errors: [{ code: "NOT_FOUND" }] } });
+  });
+
+  it("reads file names from Content-Disposition", () => {
+    expect(fileName('attachment; filename="a b.pdf"')).toBe("a b.pdf");
+    expect(fileName("attachment; filename*=UTF-8''r%C3%A9sum%C3%A9.pdf")).toBe("résumé.pdf");
+    expect(fileName(null)).toBe("download");
+  });
+});
+
