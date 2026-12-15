@@ -1,0 +1,2121 @@
+{
+ "source": "https://documentation.mailgun.com/_spec/docs/mailgun/api-reference/send/mailgun.json",
+ "read": "2026-12-15",
+ "operations": [
+  {
+   "method": "POST",
+   "path": "/v3/{domain_name}/messages",
+   "summary": "Send an email",
+   "category": "Messages",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/{domain_name}/messages.mime",
+   "summary": "Send an email in MIME format",
+   "category": "Messages",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/domains/{domain_name}/messages/{storage_key}",
+   "summary": "Retrieve a stored email",
+   "category": "Messages",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/domains/{domain_name}/messages/{storage_key}",
+   "summary": "Resend an email",
+   "category": "Messages",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v4/domains",
+   "summary": "Get domains",
+   "category": "Domains",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v4/domains",
+   "summary": "Create a domain",
+   "category": "Domains",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v4/domains/{name}",
+   "summary": "Get domain details",
+   "category": "Domains",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v4/domains/{name}",
+   "summary": "Update domain",
+   "category": "Domains",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "PUT",
+   "path": "/v4/domains/{name}/verify",
+   "summary": "Verify Domain",
+   "category": "Domains",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/domains/{name}",
+   "summary": "Delete a domain",
+   "category": "Domains",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/domains/{domain}/webhooks",
+   "summary": "Get domain webhooks",
+   "category": "Domain Webhooks",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/domains/{domain}/webhooks",
+   "summary": "Create a domain webhook",
+   "category": "Domain Webhooks",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/domains/{domain_name}/webhooks/{webhook_name}",
+   "summary": "Get domain webhooks by type",
+   "category": "Domain Webhooks",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/domains/{domain_name}/webhooks/{webhook_name}",
+   "summary": "Update domain webhook",
+   "category": "Domain Webhooks",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/domains/{domain_name}/webhooks/{webhook_name}",
+   "summary": "Delete domain webhooks by type",
+   "category": "Domain Webhooks",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "PUT",
+   "path": "/v4/domains/{domain}/webhooks",
+   "summary": "Update domain webhooks (v4)",
+   "category": "Domain Webhooks",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "POST",
+   "path": "/v4/domains/{domain}/webhooks",
+   "summary": "Create domain webhooks (v4)",
+   "category": "Domain Webhooks",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v4/domains/{domain}/webhooks",
+   "summary": "Delete domain webhooks (v4)",
+   "category": "Domain Webhooks",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/domains/{name}/tracking",
+   "summary": "Get tracking settings",
+   "category": "Domain Tracking",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/domains/{name}/tracking/click",
+   "summary": "Update click tracking settings",
+   "category": "Domain Tracking",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/domains/{name}/tracking/open",
+   "summary": "Update open tracking settings",
+   "category": "Domain Tracking",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/domains/{name}/tracking/unsubscribe",
+   "summary": "Update unsubscribe tracking settings",
+   "category": "Domain Tracking",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/dkim/keys",
+   "summary": "List keys for all domains",
+   "category": "Domain Keys",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/dkim/keys",
+   "summary": "Create a domain key",
+   "category": "Domain Keys",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/dkim/keys",
+   "summary": "Delete a domain key",
+   "category": "Domain Keys",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "PUT",
+   "path": "/v4/domains/{authority_name}/keys/{selector}/activate",
+   "summary": "Activate a domain key",
+   "category": "Domain Keys",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v4/domains/{authority_name}/keys",
+   "summary": "List domain keys",
+   "category": "Domain Keys",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v4/domains/{authority_name}/keys/{selector}/deactivate",
+   "summary": "Deactivate a domain key",
+   "category": "Domain Keys",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/domains/{name}/dkim_authority",
+   "summary": "Update DKIM authority",
+   "category": "Domain Keys",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/domains/{name}/dkim_selector",
+   "summary": "Update a DKIM selector",
+   "category": "Domain Keys",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/webhooks",
+   "summary": "List account-level webhooks",
+   "category": "Account Webhooks",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/webhooks",
+   "summary": "Create an account-level webhook",
+   "category": "Account Webhooks",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/webhooks",
+   "summary": "Delete account-level webhooks",
+   "category": "Account Webhooks",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/webhooks/{webhook_id}",
+   "summary": "Get account-level webhook by ID",
+   "category": "Account Webhooks",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v1/webhooks/{webhook_id}",
+   "summary": "Update an account-level webhook",
+   "category": "Account Webhooks",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/webhooks/{webhook_id}",
+   "summary": "Delete account-level webhook by ID",
+   "category": "Account Webhooks",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/domains/{name}/sending_queues",
+   "summary": "Get messages queue status",
+   "category": "Messages",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v1/dkim_management/domains/{name}/rotation",
+   "summary": "Update Automatic Sender Security DKIM key rotation for a domain",
+   "category": "DKIM Security",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/dkim_management/domains/{name}/rotate",
+   "summary": "Rotate Automatic Sender Security DKIM key for a domain",
+   "category": "DKIM Security",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v5/accounts/subaccounts/ip_pools/all",
+   "summary": "List DIPPs delegated to subaccounts",
+   "category": "Delegated DIPPs",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v5/accounts/subaccounts/{subaccountId}/ip_pool",
+   "summary": "Delegate a DIPP to a subaccount",
+   "category": "Delegated DIPPs",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v5/accounts/subaccounts/{subaccountId}/ip_pool",
+   "summary": "Revoke a DIPP delegated to a subaccount",
+   "category": "Delegated DIPPs",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/ips/domain/{name}",
+   "summary": "Get the dedicated IP pool used for spillover for a domain",
+   "category": "IPs",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v3/ips/domain/{name}",
+   "summary": "Set or modify the dediciated IP pool used for spillover for a domain",
+   "category": "IPs",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/domains/{name}/ips/{ip}",
+   "summary": "Remove an IP from the domain pool, unlink a DIPP or remove the domain pool",
+   "category": "IPs",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/domains/{name}/pool/{ip}",
+   "summary": "Remove an IP from the domain pool, unlink a DIPP or remove the domain pool",
+   "category": "IPs",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/domains/{name}/dynamic_pools",
+   "summary": "Enroll domain",
+   "category": "Dynamic IP Pools",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/domains/{name}/dynamic_pools",
+   "summary": "Remove domain from dynamic IP pools",
+   "category": "Dynamic IP Pools",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/domains/dynamic_pools/assignable",
+   "summary": "List assignable domains",
+   "category": "Dynamic IP Pools",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/domains/all/dynamic_pools/enroll",
+   "summary": "Enroll all account domains",
+   "category": "Dynamic IP Pools",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/ips/account/settings",
+   "summary": "Get DIPP spillover settings for an account",
+   "category": "IPs",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v3/ips/account/settings",
+   "summary": "Set or Modify the dedicated IP pool used for IP spillover",
+   "category": "IPs",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/ips",
+   "summary": "List account IPs",
+   "category": "IPs",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/ips/{ip}",
+   "summary": "Get details about account IP",
+   "category": "IPs",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/ips/{ip}/domains",
+   "summary": "Get all domains of an account where a specific IP is assigned",
+   "category": "IPs",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/ips/{ip}/domains",
+   "summary": "Assign an IP to all account domains",
+   "category": "IPs",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/ips/{ip}/domains",
+   "summary": "Remove an IP from all account domains",
+   "category": "IPs",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/ips/{addr}/ip_band",
+   "summary": "Place account IP into a dedicated IP band",
+   "category": "IPs",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/ips/request/new",
+   "summary": "Return the number of IPs available to the account per its billing plan",
+   "category": "IPs",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/ips/request/new",
+   "summary": "Add a new dedicated IP to the account",
+   "category": "IPs",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/ips/details/all",
+   "summary": "List account IPs - detailed view",
+   "category": "IPs",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/dynamic_pools",
+   "summary": "List all Dynamic IP pools",
+   "category": "Dynamic IP Pools",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/dynamic_pools/all",
+   "summary": "Initialize/set IPs for all pools",
+   "category": "Dynamic IP Pools",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/dynamic_pools/all",
+   "summary": "Remove all dynamic IP pools",
+   "category": "Dynamic IP Pools",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/dynamic_pools/{pool_name}/{ip}",
+   "summary": "Add IP to Dynamic IP Pool",
+   "category": "Dynamic IP Pools",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v3/dynamic_pools/{pool_name}",
+   "summary": "Update pool IPs",
+   "category": "Dynamic IP Pools",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/ip_pools",
+   "summary": "List dedicated IP pools of the account",
+   "category": "IP Pools",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/ip_pools",
+   "summary": "Add a new DIPP to the account",
+   "category": "IP Pools",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/ip_pools/{pool_id}",
+   "summary": "Get DIPP details",
+   "category": "IP Pools",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/ip_pools/{pool_id}",
+   "summary": "Delete the DIPP",
+   "category": "IP Pools",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v3/ip_pools/{pool_id}",
+   "summary": "Edit DIPP",
+   "category": "IP Pools",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/ip_pools/{pool_id}/domains",
+   "summary": "Get domains linked to DIPP",
+   "category": "IP Pools",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/ip_pools/{pool_id}/ips/{ip}",
+   "summary": "Add an IP to a DIPP",
+   "category": "IP Pools",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/ip_pools/{pool_id}/ips/{ip}",
+   "summary": "Remove an IP from a DIPP",
+   "category": "IP Pools",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/ip_pools/{pool_id}/ips.json",
+   "summary": "Add multiple IPs to the DIPP",
+   "category": "IP Pools",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/ip_pools/{pool_id}/delegate",
+   "summary": "Delegate DIPP to Subaccount",
+   "category": "IP Pools",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/ip_pools/{pool_id}/delegate",
+   "summary": "Revoke DIPP from Subaccount",
+   "category": "IP Pools",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v3/ips/subaccounts",
+   "summary": "Update subaccount IP assignments",
+   "category": "IPs",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/ip_warmups",
+   "summary": "Retrieves the list of in-flight IP address warmup statuses.",
+   "category": "IP Address Warmup",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/ip_warmups/{addr}",
+   "summary": "Retrieves the status of an in-flight IP warmup",
+   "category": "IP Address Warmup",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/ip_warmups/{addr}",
+   "summary": "Creates a warmup plan for an IP Address",
+   "category": "IP Address Warmup",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/ip_warmups/{addr}",
+   "summary": "Cancels the warmup plan for an IP address",
+   "category": "IP Address Warmup",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/dynamic_pools/domains",
+   "summary": "List all domains assigned to dynamic IP pools",
+   "category": "Dynamic IP Pools",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/dynamic_pools/domains/{name}/preview",
+   "summary": "Preview domain assignment",
+   "category": "Dynamic IP Pools",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/dynamic_pools/domains/{name}/history",
+   "summary": "List domain history",
+   "category": "Dynamic IP Pools",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v1/dynamic_pools/domains/{name}/override",
+   "summary": "Override domain assignment",
+   "category": "Dynamic IP Pools",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/dynamic_pools/domains/{name}/override",
+   "summary": "Remove override",
+   "category": "Dynamic IP Pools",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/dynamic_pools/history",
+   "summary": "List account history",
+   "category": "Dynamic IP Pools",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/{domain_name}/envelopes",
+   "summary": "Delete scheduled and undelivered mail",
+   "category": "Messages",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v2/x509/{domain}/status",
+   "summary": "Tracking Certificate: Get certificate and status",
+   "category": "Domain Tracking",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v2/x509/{domain}",
+   "summary": "Tracking Certificate: Regenerate expired certificate",
+   "category": "Domain Tracking",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "POST",
+   "path": "/v2/x509/{domain}",
+   "summary": "Tracking Certificate: Generate",
+   "category": "Domain Tracking",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain_name}/events",
+   "summary": "Retrieves a paginated list of events",
+   "category": "Events",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain}/tags",
+   "summary": "List all tags",
+   "category": "Tags",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain}/tag",
+   "summary": "Get a tag",
+   "category": "Tags",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/{domain}/tag",
+   "summary": "Update tag",
+   "category": "Tags",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/{domain}/tag",
+   "summary": "Delete tag",
+   "category": "Tags",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain}/tag/stats/aggregates",
+   "summary": "Get aggregate stat types by tag",
+   "category": "Tags",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain}/tag/stats",
+   "summary": "Get stats by tag",
+   "category": "Tags",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/domains/{domain}/tag/devices",
+   "summary": "List of supported devices",
+   "category": "Tags",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/domains/{domain}/tag/providers",
+   "summary": "List of supported providers",
+   "category": "Tags",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/domains/{domain}/tag/countries",
+   "summary": "List of supported country codes",
+   "category": "Tags",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/stats/total",
+   "summary": "Totals for entire account",
+   "category": "Stats",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain}/stats/total",
+   "summary": "Totals for entire domain",
+   "category": "Stats",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/stats/total/domains",
+   "summary": "Totals for account domains for a single time resolution",
+   "category": "Stats",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/stats/filter",
+   "summary": "Filtered/grouped totals for entire account",
+   "category": "Stats",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/domains/{domain}/limits/tag",
+   "summary": "Get tag limits",
+   "category": "Tags",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain}/aggregates/providers",
+   "summary": "Aggregate counts by ESP",
+   "category": "Stats",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain}/aggregates/devices",
+   "summary": "Aggregate counts by devices triggering events",
+   "category": "Stats",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain}/aggregates/countries",
+   "summary": "Aggregate counts by country",
+   "category": "Stats",
+   "phase": "excluded: deprecated"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/analytics/metrics",
+   "summary": "Query account metrics",
+   "category": "Metrics",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/analytics/usage/metrics",
+   "summary": "Query account usage metrics",
+   "category": "Metrics",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/analytics/logs",
+   "summary": "List logs",
+   "category": "Logs",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v1/analytics/tags",
+   "summary": "Update account tag",
+   "category": "Tags",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/analytics/tags",
+   "summary": "Post query to list account tags or search for single tag",
+   "category": "Tags",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/analytics/tags",
+   "summary": "Delete account tag",
+   "category": "Tags",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/analytics/tags/limits",
+   "summary": "Get account tag limit information",
+   "category": "Tags",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/thresholds/alerts/send",
+   "summary": "List send alerts",
+   "category": "Send Alerts",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/thresholds/alerts/send",
+   "summary": "Create a send alert for an account",
+   "category": "Send Alerts",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/thresholds/alerts/send/{name}",
+   "summary": "Get a send alert",
+   "category": "Send Alerts",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v1/thresholds/alerts/send/{name}",
+   "summary": "Update a send alert",
+   "category": "Send Alerts",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/thresholds/alerts/send/{name}",
+   "summary": "Delete a send alert",
+   "category": "Send Alerts",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/thresholds/limits",
+   "summary": "List limit thresholds for an account",
+   "category": "Limits",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/thresholds/limits",
+   "summary": "Create a limit threshold for an account",
+   "category": "Limits",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/thresholds/limits/{name}",
+   "summary": "Get a limit threshold for an account",
+   "category": "Limits",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v1/thresholds/limits/{name}",
+   "summary": "Update a limit threshold for an account",
+   "category": "Limits",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/thresholds/limits/{name}",
+   "summary": "Delete a limit threshold for an account",
+   "category": "Limits",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v2/thresholds/limits",
+   "summary": "List all limits for a given subaccount",
+   "category": "Limits",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v2/thresholds/limits",
+   "summary": "Create a limit for an account or subaccount",
+   "category": "Limits",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v2/thresholds/limits/{metric}",
+   "summary": "Get a limit for a subaccount for the given metric if it exists, otherwise returns 404. Takes the SubAccountID from the X-Mailgun-On-Behalf-Of header.",
+   "category": "Limits",
+   "phase": "excluded: needs subaccount header"
+  },
+  {
+   "method": "PUT",
+   "path": "/v2/thresholds/limits/{metric}",
+   "summary": "Update a limit for an account given the metric name in the path",
+   "category": "Limits",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v2/thresholds/limits/{metric}",
+   "summary": "Delete a limit for an account given the metric name in the path",
+   "category": "Limits",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v2/thresholds/limits-primary",
+   "summary": "Get parent-level limit warning settings for an account",
+   "category": "Limits",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v2/thresholds/limits-primary",
+   "summary": "Update parent-level limit warning settings for an account",
+   "category": "Limits",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "POST",
+   "path": "/v2/thresholds/limits-primary",
+   "summary": "Create parent-level limit warning settings for an account",
+   "category": "Limits",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v2/thresholds/limits-primary",
+   "summary": "Delete parent-level limit warning settings for an account",
+   "category": "Limits",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/thresholds/hits",
+   "summary": "List account hits",
+   "category": "Send Alerts",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/alerts/events",
+   "summary": "List events",
+   "category": "Alerts",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/alerts/settings/events",
+   "summary": "Add Alert",
+   "category": "Alerts",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "PUT",
+   "path": "/v1/alerts/settings/events/{id}",
+   "summary": "Update Alert",
+   "category": "Alerts",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/alerts/settings/events/{id}",
+   "summary": "Remove Alert",
+   "category": "Alerts",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/alerts/settings",
+   "summary": "List Alerts",
+   "category": "Alerts",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v1/alerts/settings/slack",
+   "summary": "Update Slack settings",
+   "category": "Alerts",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/alerts/settings/slack",
+   "summary": "Delete Slack settings",
+   "category": "Alerts",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "PUT",
+   "path": "/v1/alerts/settings/webhooks/signing_key",
+   "summary": "Reset Webhook Signing Key",
+   "category": "Alerts",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/alerts/webhooks/test",
+   "summary": "Test webhook",
+   "category": "Alerts",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/alerts/email/test",
+   "summary": "Test message",
+   "category": "Alerts",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/alerts/slack/test",
+   "summary": "Test message",
+   "category": "Alerts",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/alerts/slack/oauth",
+   "summary": "Revoke Slack access token",
+   "category": "Alerts",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/alerts/slack/channels/{id}",
+   "summary": "Get Slack channel",
+   "category": "Alerts",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/alerts/slack/channels",
+   "summary": "List Slack channels",
+   "category": "Alerts",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/{domain_name}/unsubscribes/import",
+   "summary": "Import unsubscribe list",
+   "category": "Unsubscribe",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/{domain_name}/bounces/import",
+   "summary": "Import list of bounces",
+   "category": "Bounces",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/{domain_name}/complaints/import",
+   "summary": "Import complaint list",
+   "category": "Complaints",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/{domain_name}/whitelists/import",
+   "summary": "Import allowlist",
+   "category": "Allowlist",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain_name}/bounces/{address}",
+   "summary": "Lookup bounce record",
+   "category": "Bounces",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/{domain_name}/bounces/{address}",
+   "summary": "Remove bounce",
+   "category": "Bounces",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain_name}/bounces",
+   "summary": "List all bounces",
+   "category": "Bounces",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/{domain_name}/bounces",
+   "summary": "Add bounces",
+   "category": "Bounces",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/{domain_name}/bounces",
+   "summary": "Clear all bounces",
+   "category": "Bounces",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain_name}/unsubscribes/{address}",
+   "summary": "Lookup unsubscribe record",
+   "category": "Unsubscribe",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/{domain_name}/unsubscribes/{address}",
+   "summary": "Remove unsubscribe",
+   "category": "Unsubscribe",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain_name}/unsubscribes",
+   "summary": "List all unsubscribes",
+   "category": "Unsubscribe",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/{domain_name}/unsubscribes",
+   "summary": "Add unsubscribes",
+   "category": "Unsubscribe",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/{domain_name}/unsubscribes",
+   "summary": "Clear all unsubscribes",
+   "category": "Unsubscribe",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain_name}/complaints/{address}",
+   "summary": "Lookup complaint record",
+   "category": "Complaints",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/{domain_name}/complaints/{address}",
+   "summary": "Remove complaint",
+   "category": "Complaints",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain_name}/complaints",
+   "summary": "List all complaints",
+   "category": "Complaints",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/{domain_name}/complaints",
+   "summary": "Add complaints",
+   "category": "Complaints",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/{domain_name}/complaints",
+   "summary": "Clear all complaints",
+   "category": "Complaints",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain_name}/whitelists/{value}",
+   "summary": "Lookup allowlist record",
+   "category": "Allowlist",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/{domain_name}/whitelists/{value}",
+   "summary": "Remove entry from allowlist",
+   "category": "Allowlist",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain_name}/whitelists",
+   "summary": "List allowlist records for domain",
+   "category": "Allowlist",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/{domain_name}/whitelists",
+   "summary": "Add allowlist record",
+   "category": "Allowlist",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/{domain_name}/whitelists",
+   "summary": "Clear allowlist",
+   "category": "Allowlist",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/routes",
+   "summary": "Create a route",
+   "category": "Routes",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/routes",
+   "summary": "Get all routes",
+   "category": "Routes",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/routes/{id}",
+   "summary": "Get a route",
+   "category": "Routes",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/routes/{id}",
+   "summary": "Update a route",
+   "category": "Routes",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/routes/{id}",
+   "summary": "Delete a route",
+   "category": "Routes",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/routes/match",
+   "summary": "Match address to route",
+   "category": "Routes",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/lists",
+   "summary": "Create a mailing list",
+   "category": "Mailing Lists",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/lists",
+   "summary": "Get mailing lists",
+   "category": "Mailing Lists",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/lists/{list_address}/members",
+   "summary": "Get mailing lists members",
+   "category": "Mailing Lists",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/lists/{list_address}/members",
+   "summary": "Create a mailing list member",
+   "category": "Mailing Lists",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/lists/{list_address}/members.json",
+   "summary": "Bulk upload members to a mailing list (JSON)",
+   "category": "Mailing Lists",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/lists/{list_address}/members.csv",
+   "summary": "Bulk upload members to a mailing list (CSV)",
+   "category": "Mailing Lists",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/lists/{list_address}/members/{member_address}",
+   "summary": "Get a member",
+   "category": "Mailing Lists",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/lists/{list_address}/members/{member_address}",
+   "summary": "Update a mailing list member",
+   "category": "Mailing Lists",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/lists/{list_address}/members/{member_address}",
+   "summary": "Delete a member",
+   "category": "Mailing Lists",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/lists/{list_address}",
+   "summary": "Update a mailing list",
+   "category": "Mailing Lists",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/lists/{list_address}",
+   "summary": "Delete a mailing list",
+   "category": "Mailing Lists",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/lists/{list_address}",
+   "summary": "Get a mailing list by address",
+   "category": "Mailing Lists",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/lists/pages",
+   "summary": "Get mailing lists by page",
+   "category": "Mailing Lists",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/lists/{list_address}/members/pages",
+   "summary": "Get members by page",
+   "category": "Mailing Lists",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain_name}/templates",
+   "summary": "Get templates",
+   "category": "Domain Templates",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/{domain_name}/templates",
+   "summary": "Create a template",
+   "category": "Domain Templates",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/{domain_name}/templates",
+   "summary": "Delete all templates",
+   "category": "Domain Templates",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain_name}/templates/{template_name}/versions",
+   "summary": "Get all template versions",
+   "category": "Domain Templates",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/{domain_name}/templates/{template_name}/versions",
+   "summary": "Create a template version",
+   "category": "Domain Templates",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain_name}/templates/{template_name}",
+   "summary": "Get template",
+   "category": "Domain Templates",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/{domain_name}/templates/{template_name}",
+   "summary": "Update template",
+   "category": "Domain Templates",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/{domain_name}/templates/{template_name}",
+   "summary": "Delete a template",
+   "category": "Domain Templates",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/{domain_name}/templates/{template_name}/versions/{version_name}",
+   "summary": "Get a version",
+   "category": "Domain Templates",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/{domain_name}/templates/{template_name}/versions/{version_name}",
+   "summary": "Update a version",
+   "category": "Domain Templates",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/{domain_name}/templates/{template_name}/versions/{version_name}",
+   "summary": "Delete a version",
+   "category": "Domain Templates",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/{domain_name}/templates/{template_name}/copy",
+   "summary": "Copy a template",
+   "category": "Domain Templates",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/{domain_name}/templates/{template_name}/versions/{version_name}/copy/{new_version_name}",
+   "summary": "Copy a version",
+   "category": "Domain Templates",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/{domain_name}/templates/{template_name}/rename/{new_template_name}",
+   "summary": "Rename a template",
+   "category": "Domain Templates",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v4/templates",
+   "summary": "Get account-level templates",
+   "category": "Account Templates",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v4/templates",
+   "summary": "Create an account-level template",
+   "category": "Account Templates",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v4/templates",
+   "summary": "Delete all account-level templates",
+   "category": "Account Templates",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v4/templates/{template_name}/versions",
+   "summary": "Get all account-level template versions",
+   "category": "Account Templates",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v4/templates/{template_name}/versions",
+   "summary": "Create an account-level template version",
+   "category": "Account Templates",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v4/templates/{template_name}",
+   "summary": "Get an account-level template",
+   "category": "Account Templates",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v4/templates/{template_name}",
+   "summary": "Update an account-level template",
+   "category": "Account Templates",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v4/templates/{template_name}",
+   "summary": "Delete an account-level template",
+   "category": "Account Templates",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v4/templates/{template_name}/versions/{version_name}",
+   "summary": "Get an account-level template version",
+   "category": "Account Templates",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v4/templates/{template_name}/versions/{version_name}",
+   "summary": "Update an account-level template version",
+   "category": "Account Templates",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v4/templates/{template_name}/versions/{version_name}",
+   "summary": "Delete an account-level template version",
+   "category": "Account Templates",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "PUT",
+   "path": "/v4/templates/{template_name}/copy",
+   "summary": "Copy a template",
+   "category": "Account Templates",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "PUT",
+   "path": "/v4/templates/{template_name}/versions/{version_name}/copy/{new_version_name}",
+   "summary": "Copy an account-level template version",
+   "category": "Account Templates",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "PUT",
+   "path": "/v4/templates/{template_name}/rename/{new_template_name}",
+   "summary": "Rename a template",
+   "category": "Account Templates",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "PUT",
+   "path": "/v5/accounts",
+   "summary": "Update variable account settings",
+   "category": "Account Management",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v5/accounts/http_signing_key",
+   "summary": "Get webhook signing key saved on the account",
+   "category": "Account Management",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v5/accounts/http_signing_key",
+   "summary": "Create or regenerate webhook signing key on an account",
+   "category": "Account Management",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v5/sandbox/auth_recipients",
+   "summary": "Get authorized email recipients for a sandbox domain",
+   "category": "Account Management",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v5/sandbox/auth_recipients",
+   "summary": "Add authorized email recipient for a sandbox domain",
+   "category": "Account Management",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v5/sandbox/auth_recipients/{email}",
+   "summary": "Remove an authorized sandbox domain email recipient",
+   "category": "Account Management",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "POST",
+   "path": "/v5/accounts/resend_activation_email",
+   "summary": "Resend account activation email to the account owner",
+   "category": "Account Management",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "PUT",
+   "path": "/v5/accounts/features",
+   "summary": "Update account feature",
+   "category": "Account Management",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v5/accounts/subaccounts/{subaccount_id}",
+   "summary": "Get a single subaccount",
+   "category": "Subaccounts",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v5/accounts/subaccounts",
+   "summary": "List all subaccounts",
+   "category": "Subaccounts",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v5/accounts/subaccounts",
+   "summary": "Create a subaccount",
+   "category": "Subaccounts",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v5/accounts/subaccounts",
+   "summary": "Delete a subaccount",
+   "category": "Subaccounts",
+   "phase": "excluded: needs subaccount header"
+  },
+  {
+   "method": "POST",
+   "path": "/v5/accounts/subaccounts/{subaccount_id}/disable",
+   "summary": "Disable a subaccount",
+   "category": "Subaccounts",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "POST",
+   "path": "/v5/accounts/subaccounts/{subaccount_id}/enable",
+   "summary": "Enable a subaccount",
+   "category": "Subaccounts",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v5/accounts/subaccounts/{subaccount_id}/limit/custom/monthly",
+   "summary": "Get current custom sending limit",
+   "category": "Subaccounts",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v5/accounts/subaccounts/{subaccount_id}/limit/custom/monthly",
+   "summary": "Set a custom sending limit",
+   "category": "Subaccounts",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v5/accounts/subaccounts/{subaccount_id}/limit/custom/monthly",
+   "summary": "Delete a custom sending limit",
+   "category": "Subaccounts",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v5/accounts/limit/custom/monthly",
+   "summary": "Get current custom sending limit",
+   "category": "Custom Message Limit",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v5/accounts/limit/custom/monthly",
+   "summary": "Set a custom sending limit",
+   "category": "Custom Message Limit",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v5/accounts/limit/custom/monthly",
+   "summary": "Delete a custom sending limit",
+   "category": "Custom Message Limit",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "PUT",
+   "path": "/v5/accounts/limit/custom/enable",
+   "summary": "Re-enable account disabled for hitting send limit",
+   "category": "Custom Message Limit",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "PUT",
+   "path": "/v5/accounts/subaccounts/{subaccount_id}/features",
+   "summary": "Update subaccount feature",
+   "category": "Subaccounts",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/keys",
+   "summary": "List Mailgun API keys",
+   "category": "Keys",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/keys",
+   "summary": "Create Mailgun API key",
+   "category": "Keys",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/keys/{key_id}",
+   "summary": "Delete Mailgun API key",
+   "category": "Keys",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/keys/public",
+   "summary": "Regenerate Mailgun Public API key",
+   "category": "Keys",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/domains/{domain_name}/credentials",
+   "summary": "List Mailgun SMTP credential metadata for a given domain",
+   "category": "Credentials",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/domains/{domain_name}/credentials",
+   "summary": "Create Mailgun SMTP credentials for a given domain",
+   "category": "Credentials",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/domains/{domain_name}/credentials",
+   "summary": "Delete all Mailgun SMTP credentials for a domain",
+   "category": "Credentials",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/domains/{domain_name}/credentials/{spec}",
+   "summary": "Update Mailgun SMTP credentials",
+   "category": "Credentials",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/domains/{domain_name}/credentials/{spec}",
+   "summary": "Delete Mailgun SMTP credentials",
+   "category": "Credentials",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v2/ip_whitelist",
+   "summary": "List Mailgun account IP allowlist entries",
+   "category": "IP Allowlist",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v2/ip_whitelist",
+   "summary": "Update individual Mailgun account IP allowlist entry's description",
+   "category": "IP Allowlist",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "POST",
+   "path": "/v2/ip_whitelist",
+   "summary": "Add Mailgun account IP allowlist entry",
+   "category": "IP Allowlist",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v2/ip_whitelist",
+   "summary": "Delete Mailgun account IP allowlist entry",
+   "category": "IP Allowlist",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "POST",
+   "path": "/v2/bounce-classification/metrics",
+   "summary": "List statistic v2",
+   "category": "Bounce Classification",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/forwards/{id}",
+   "summary": "Get a single forward rule by ID",
+   "category": "Forwards",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "PUT",
+   "path": "/v3/forwards/{id}",
+   "summary": "Update a single forward rule by ID",
+   "category": "Forwards",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v3/forwards/{id}",
+   "summary": "Delete a single forward rule by ID",
+   "category": "Forwards",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "method": "GET",
+   "path": "/v3/forwards",
+   "summary": "List forward rules",
+   "category": "Forwards",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/forwards",
+   "summary": "Create a forward rule",
+   "category": "Forwards",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "method": "GET",
+   "path": "/v5/users",
+   "summary": "Get users on an account",
+   "category": "Users",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v5/users/{user_id}",
+   "summary": "Get a user's details",
+   "category": "Users",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "method": "GET",
+   "path": "/v5/users/me",
+   "summary": "Get one's own user details",
+   "category": "Users",
+   "phase": "A",
+   "kind": "read"
+  }
+ ]
+}

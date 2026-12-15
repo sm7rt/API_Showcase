@@ -52,3 +52,10 @@ Status: Approved 2026-12-15. Design: [design.md](design.md) §6 "Files, extra fi
 - [x] 5.3 File field (`x-widget: 'file'`) and `bodyEncoding: 'multipart'`: picker, 10 MB limit in the browser and on the server, the preview leaves out `data`. (CORE-5.9)
 - [x] 5.4 Downloads: `RawResponse.file` and `ActionResult.file`, 10 MB limit, a File tab with Save. (CORE-6.8)
 
+## M7 Query actions over POST, skip paging and form bodies (for Mailgun)
+
+Status: Draft. Design: [design.md](design.md) §6. M6 is taken by the FizTrade draft. Branch `feat/core-m7-queries`.
+
+- [ ] 7.1 The registry check allows list hints on every `read` action. (CORE-6.10)
+- [ ] 7.2 `nextCursor` receives the request. (CORE-6.4)
+- [ ] 7.3 `bodyEncoding: 'form'`, for Mailgun Phase B. (CORE-5.11)
