@@ -26,6 +26,7 @@ Your keys are checked against Finix, then kept only in an encrypted, HttpOnly se
 | `npm test` | Unit, server and UI tests |
 | `npm run test:e2e` | Browser tests (Playwright) |
 | `FINIX_SANDBOX_USERNAME=… FINIX_SANDBOX_PASSWORD=… npm run test:smoke` | Read-only checks against the real Finix Sandbox |
+| …plus `FINIX_SANDBOX_WRITES=1 FINIX_SANDBOX_MERCHANT=MU… FINIX_SANDBOX_SOURCE=PI…` | Also authorizes, captures and refunds $1.00 of Sandbox test money |
 
 ## How it's built
 

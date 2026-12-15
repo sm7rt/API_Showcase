@@ -36,4 +36,21 @@ export const currency = z.enum(["USD", "CAD"]).default("USD").describe("Currency
 
 export const tags = z.record(z.string(), z.string()).describe("Key–value tags");
 
+/** Prefilled with a new UUID so submitting the same form twice cannot charge twice (design §3 Phase B). */
+export const idempotencyId = z
+  .string()
+  .trim()
+  .min(1)
+  .describe("Finix returns the original instead of creating a duplicate when this ID was already used")
+  .meta({ "x-generate": "uuid" })
+  .optional();
+
+export const statementDescriptor = z
+  .string()
+  .trim()
+  .min(1)
+  .max(20)
+  .describe("Text on the buyer's card statement (max 20 characters)")
+  .optional();
+
 export const optionalText = (description: string) => z.string().trim().min(1).optional().describe(description);

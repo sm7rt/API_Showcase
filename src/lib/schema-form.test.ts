@@ -63,13 +63,18 @@ describe("fieldsOf", () => {
     expect(address.fields?.[1].fields?.[0].kind).toBe("json");
   });
 
-  it("CORE-5.1 handles every Finix action's schemas", () => {
-    for (const action of finixActions) {
-      for (const schema of Object.values(action.params)) {
-        const fields = fieldsOf(json(schema));
-        expect(fields.every((f) => f.kind !== "json"), action.id).toBe(true);
+  it("CORE-5.1 gives every Finix field a form control, with the JSON editor only where design §3 says", () => {
+    const jsonFields: string[] = [];
+    const walk = (id: string, fields: ReturnType<typeof fieldsOf>, prefix = "") => {
+      for (const f of fields) {
+        if (f.kind === "json") jsonFields.push(`${id} ${prefix}${f.name}`);
+        if (f.fields) walk(id, f.fields, `${prefix}${f.name}.`);
       }
+    };
+    for (const action of finixActions) {
+      for (const schema of Object.values(action.params)) walk(action.id, fieldsOf(json(schema)));
     }
+    expect(jsonFields).toEqual(["webhooks.create enabled_events", "webhooks.create authentication"]);
   });
 });
 
@@ -79,6 +84,8 @@ describe("labelFor", () => {
     expect(labelFor("created_at.gte")).toBe("Created at (from)");
     expect(labelFor("created_at.lte")).toBe("Created at (to)");
     expect(labelFor("is_void")).toBe("Is void");
+    expect(labelFor("url")).toBe("URL");
+    expect(labelFor("line1")).toBe("Line 1");
   });
 });
 
@@ -88,6 +95,15 @@ describe("initialValues and toInput", () => {
   it("starts from defaults and prefilled values", () => {
     const values = initialValues(fields, { name: "TR1" });
     expect(values).toMatchObject({ name: "TR1", limit: "20", tags: [], address: { city: undefined } });
+  });
+
+  it("CORE-5.1 prefills x-generate: uuid fields with a new UUID each time", () => {
+    const generated = fieldsOf({ type: "object", properties: { idempotency_id: { type: "string", "x-generate": "uuid" } } });
+    expect(generated[0].generate).toBe("uuid");
+    const first = initialValues(generated).idempotency_id;
+    expect(first).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    expect(initialValues(generated).idempotency_id).not.toBe(first);
+    expect(initialValues(generated, { idempotency_id: "mine" }).idempotency_id).toBe("mine");
   });
 
   it("CORE-5.2 converts edited values to typed input and drops empty optional fields", () => {

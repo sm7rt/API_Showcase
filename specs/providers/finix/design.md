@@ -107,30 +107,33 @@ Default table columns for transfer-like lists: `id`, `state`, `type`, `amount`, 
 
 ### Phase B: write
 
-| id | Name | Method & path | Kind | Body (main fields) |
-|---|---|---|---|---|
-| `transfers.create` | Create a payment (sale) | POST /transfers | destructive | `merchant`, `source` (PI), `amount`, `currency`, `tags`, `idempotency_id` |
-| `transfers.refund` | Refund a transfer | POST /transfers/{transfer_id}/reversals | destructive | `refund_amount`, `tags` |
-| `transfers.update_tags` | Update a transfer's tags | PUT /transfers/{transfer_id} | write | `tags` |
-| `authorizations.create` | Create an authorization (hold) | POST /authorizations | write | `merchant`, `source`, `amount`, `currency`, `tags` |
-| `authorizations.capture` | Capture an authorization | PUT /authorizations/{authorization_id} | destructive | `capture_amount` (required, cents, ≤ the authorized `amount`); `fee` (optional, cents, < `capture_amount`) |
-| `authorizations.void` | Void an authorization | PUT /authorizations/{authorization_id} | destructive | `{ "void_me": true }` (fixed, hidden) |
-| `identities.create` | Create a buyer identity | POST /identities | write | `entity` (name, email, phone, address), `tags` |
-| `identities.update` | Update an identity | PUT /identities/{identity_id} | write | `entity`, `tags` |
-| `webhooks.create` | Create a webhook | POST /webhooks | write | `url`, `enabled_events` (JSON editor), `authentication` |
-| `webhooks.set_enabled` | Enable or disable a webhook | PUT /webhooks/{webhook_id} | write | `enabled` |
-| `disputes.accept` | Accept a dispute | POST /disputes/{dispute_id}/accept | destructive | `note` |
-| `subscriptions.cancel` | Cancel a subscription | DELETE /subscriptions/{subscription_id} | destructive | — |
-| `merchants.verify` | Re-run merchant verification | POST /merchants/{merchant_id}/verifications | write | `processor` |
+Bodies checked against the Finix API reference (operation pages under https://docs.finix.com/api, `Finix-Version: 2022-02-01`).
 
-- `idempotency_id` defaults to a new UUID that the form generates, so re-submitting cannot charge twice.
-- **Capture and void** (confirmed in the Finix auth-and-capture guide, https://docs.finix.com/guides/online-payments/payment-features/auth-and-captures):
+| id | Name | Method & path | Kind | Body |
+|---|---|---|---|---|
+| `transfers.create` | Create a payment (sale) | POST /transfers | destructive | `merchant`, `source` (payment instrument), `amount`, `currency` (required); `idempotency_id`, `statement_descriptor` (≤ 20), `tags` |
+| `transfers.refund` | Refund a transfer | POST /transfers/{transfer_id}/reversals | destructive | `refund_amount` (required, ≤ the transfer's amount). The API takes no top-level `tags` here. |
+| `transfers.update_tags` | Update a transfer's tags | PUT /transfers/{transfer_id} | write | `tags` (required) |
+| `authorizations.create` | Create an authorization (hold) | POST /authorizations | write | `merchant`, `source`, `amount`, `currency` (required); `idempotency_id`, `statement_descriptor`, `tags` |
+| `authorizations.capture` | Capture an authorization | PUT /authorizations/{authorization_id} | destructive | `capture_amount` (required, cents, ≤ the authorized `amount`); `fee` (optional, cents, < `capture_amount`) |
+| `authorizations.void` | Void an authorization | PUT /authorizations/{authorization_id} | destructive | fixed `{ "void_me": true }` (`fixedBody`, not in the form) |
+| `identities.create` | Create a buyer identity | POST /identities | write | `entity`: `first_name`, `last_name` (≤ 20), `email` (≤ 100), `phone`, `personal_address` (`line1`, `line2`, `city`, `region`, `postal_code`, `country`, ISO 3-letter); `tags`. Finix makes it a `BUYER` when `identity_roles` is left out. |
+| `identities.update` | Update an identity | PUT /identities/{identity_id} | write | `entity` (same fields, all optional), `tags` |
+| `webhooks.create` | Create a webhook | POST /webhooks | write | `url` (required), `nickname`, `enabled_events` (JSON editor: `[{ entity, types[] }]`), `authentication` (JSON editor: `{ type: NONE \| BASIC \| BEARER, basic?, bearer? }`) |
+| `webhooks.set_enabled` | Enable or disable a webhook | PUT /webhooks/{webhook_id} | write | `enabled` (required boolean) |
+| `disputes.accept` | Accept a dispute | POST /disputes/{dispute_id}/accept | destructive | `note` (required) |
+| `subscriptions.cancel` | Cancel a subscription | DELETE /subscriptions/{subscription_id} | destructive | none; Finix answers 204 |
+| `merchants.verify` | Re-run merchant verification | POST /merchants/{merchant_id}/verifications | write | fixed `{}` (`fixedBody`) |
+
+- `idempotency_id` uses `x-generate: 'uuid'`: the form prefills a new UUID, so submitting the same form twice cannot charge twice. Finix accepts it on transfers and authorizations.
+- **Capture and void** (Finix auth-and-capture guide, https://docs.finix.com/guides/online-payments/payment-features/auth-and-captures, and the capture/void operation pages):
   - Both are `PUT /authorizations/{authorization_id}`. Only the body differs, so they are two actions.
   - Capture body: `{ "capture_amount": 150 }`. A successful capture returns 200 with `state: SUCCEEDED` and the new Transfer's ID in `transfer`, which links to `transfers.get`.
-  - Void body: `{ "void_me": true }`, fixed and not shown in the form. A successful void returns 200 with `is_void: true` and `void_state: PENDING`, which becomes `SUCCEEDED`. A voided authorization can't be captured.
-  - `fee` on capture appears only in the API reference examples (`"fee": 0`, and the error "fee should be less than the capture_amount"), not in the guide. It stays optional, and it's left out of the body when empty.
+  - Void body: `{ "void_me": true }`. A successful void returns 200 with `is_void: true`. A voided authorization can't be captured.
+  - `fee` defaults to 0 at Finix. It is optional and left out of the body when empty. Finix rejects a `fee` that is not less than `capture_amount` (422).
+- Webhook signing: the create response includes `secret_signing_key`, which the result view shows like any other field. The user is told to store it.
+- Left out on purpose: split transfers, 3-D Secure, card-present (`device`) and Level 2/3 data. They can be added later as further actions.
 - **Permissions:** every action is listed for every key. Finix actions set no `availableTo` rule. When a key's role can't call an endpoint, Finix answers 403. The app returns that response as a `forbidden` result (FINIX-5.3). There is no role table to keep up to date.
-- The bodies of the refund, dispute-accept and webhook-update actions are checked against their API reference pages while each is built (F3.1, F3.4, F3.5).
 
 ## 4. Errors
 

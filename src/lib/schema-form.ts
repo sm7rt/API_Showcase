@@ -42,6 +42,8 @@ export interface FieldSpec {
   unit?: string;
   /** For kind "object". */
   fields?: FieldSpec[];
+  /** "uuid": prefill with a new random UUID (x-generate). */
+  generate?: "uuid";
 }
 
 /** What a field holds while the user edits it. */
@@ -66,6 +68,7 @@ function fieldOf(name: string, prop: JsonSchema, required: boolean, depth: numbe
   if (typeof prop["x-unit"] === "string") base.unit = prop["x-unit"];
   if (typeof prop.minimum === "number") base.minimum = prop.minimum;
   if (typeof prop.maximum === "number") base.maximum = prop.maximum;
+  if (prop["x-generate"] === "uuid") base.generate = "uuid";
 
   if (prop["x-widget"] === "json" || prop.anyOf || prop.oneOf) return base;
   if (Array.isArray(prop.enum) && prop.enum.every((v) => typeof v === "string")) {
@@ -91,14 +94,16 @@ function fieldOf(name: string, prop: JsonSchema, required: boolean, depth: numbe
   }
 }
 
-/** "created_at.gte" → "Created at (from)", "merchant_id" → "Merchant ID". */
+const ACRONYMS: Record<string, string> = { id: "ID", url: "URL" };
+
+/** "created_at.gte" → "Created at (from)", "merchant_id" → "Merchant ID", "line1" → "Line 1". */
 export function labelFor(name: string): string {
   const suffix = name.endsWith(".gte") ? " (from)" : name.endsWith(".lte") ? " (to)" : "";
   const core = name.replace(/\.(gte|lte)$/, "").split(".").pop()!;
   const words = core
     .split("_")
     .filter(Boolean)
-    .map((w) => (w === "id" ? "ID" : w));
+    .map((w) => ACRONYMS[w] ?? w.replace(/^([a-z]+)(\d+)$/, "$1 $2"));
   const text = words.join(" ");
   return text.charAt(0).toUpperCase() + text.slice(1) + suffix;
 }
@@ -108,6 +113,7 @@ export function initialValues(fields: FieldSpec[], prefill: Record<string, strin
   const values: FormValues = {};
   for (const f of fields) {
     if (prefill[f.name] !== undefined) values[f.name] = prefill[f.name];
+    else if (f.generate === "uuid") values[f.name] = crypto.randomUUID();
     else if (f.kind === "object") values[f.name] = initialValues(f.fields ?? []);
     else if (f.kind === "keyvalue") values[f.name] = [];
     else if (f.kind === "boolean" && f.required) values[f.name] = f.default === true;

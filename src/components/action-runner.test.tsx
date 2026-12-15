@@ -142,4 +142,21 @@ describe("ActionRunner confirmation", () => {
       expect(session.recordRun).toHaveBeenCalledWith({ actionId: "things.list", actionName: "List things", result: ok }),
     );
   });
+
+  it("CORE-5.3 shows server errors about the whole body, which no field can show", async () => {
+    fetchMock.mockImplementation(
+      async () =>
+        new Response(
+          JSON.stringify({
+            error: { code: "invalid_input", message: "Some inputs are missing or invalid.", fields: { body: ["Change something"] } },
+          }),
+          { status: 422 },
+        ),
+    );
+    render(<ActionRunner actionId="things.create" />);
+    fireEvent.change(screen.getByLabelText(/Name/), { target: { value: "Widget" } });
+    fireEvent.click(runButton());
+    fireEvent.click(await dialogRun());
+    expect(await screen.findByText("Some inputs are missing or invalid. Change something")).toBeInTheDocument();
+  });
 });

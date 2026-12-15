@@ -1,10 +1,11 @@
-/** Payment instruments, settlements and disputes: Phase A read actions (FINIX-3.1). */
+/** Payment instruments, settlements and disputes: Phase A reads (FINIX-3.1) and dispute acceptance (FINIX-3.2). */
 import { z } from "zod";
 import type { ActionDef } from "@/core/provider";
 import { finixId, listQuery, optionalText } from "../schemas";
 import { CREATED, ID, col, getAction, idParam, listAction } from "./builders";
 
 const SETTLEMENT_EXAMPLE = "STcGX2vbwdw7xWUw3Lb4NN8";
+const DISPUTE_EXAMPLE = "DIu3CDvj1AFBvtzDEt1uhvA";
 
 export const paymentInstrumentActions: ActionDef[] = [
   listAction({
@@ -111,6 +112,19 @@ export const disputeActions: ActionDef[] = [
     path: "/disputes/{dispute_id}",
     param: "dispute_id",
     label: "Dispute",
-    example: "DIu3CDvj1AFBvtzDEt1uhvA",
+    example: DISPUTE_EXAMPLE,
   }),
+  {
+    id: "disputes.accept",
+    name: "Accept a dispute",
+    description: "Accept the chargeback and give up the disputed funds. Not possible once evidence was submitted.",
+    category: "Disputes",
+    kind: "destructive",
+    method: "POST",
+    path: "/disputes/{dispute_id}/accept",
+    params: {
+      path: idParam("dispute_id", "Dispute", DISPUTE_EXAMPLE),
+      body: z.object({ note: z.string().trim().min(1, { error: "A note is required" }).describe("Why you accept it") }),
+    },
+  },
 ];

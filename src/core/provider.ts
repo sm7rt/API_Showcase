@@ -84,6 +84,11 @@ export interface ActionDef {
   /** Path template, e.g. '/transfers/{transfer_id}'. */
   path: string;
   params: ActionParams;
+  /**
+   * Body fields always sent and not shown in the form, e.g. { void_me: true }.
+   * Merged over the user's body by buildRequest, so the preview shows them.
+   */
+  fixedBody?: Record<string, unknown>;
   result?: ActionResultHints;
   /** CORE-4.4. Omit to make the action available to every session. */
   availableTo?(session: SessionInfo): Availability;

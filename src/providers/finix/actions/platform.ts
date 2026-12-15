@@ -1,12 +1,29 @@
 /**
  * Webhooks, fees, subscriptions, plans, balances, users, split transfers and
- * transfer attempts: Phase A read actions (FINIX-3.1).
+ * transfer attempts: Phase A reads (FINIX-3.1), plus the webhook and
+ * subscription writes of Phase B (FINIX-3.2).
  */
+import { z } from "zod";
 import type { ActionDef } from "@/core/provider";
 import { finixId, listQuery } from "../schemas";
 import { CREATED, ID, col, getAction, idParam, listAction } from "./builders";
 
 const money = [col("amount", "Amount"), col("currency", "Currency")];
+
+const WEBHOOK_EXAMPLE = "WHxxxxxxxxxxxxxxxxxxxxxx";
+const SUBSCRIPTION_EXAMPLE = "subscription_cH1tBsoaxDEM1vDwFK4nd";
+
+/** How Finix authenticates to the webhook URL (design §3 Phase B). */
+const webhookAuthentication = z
+  .discriminatedUnion("type", [
+    z.object({ type: z.literal("NONE") }),
+    z.object({
+      type: z.literal("BASIC"),
+      basic: z.object({ username: z.string().min(1), password: z.string().min(1) }),
+    }),
+    z.object({ type: z.literal("BEARER"), bearer: z.object({ token: z.string().min(1) }) }),
+  ])
+  .describe('e.g. {"type": "BASIC", "basic": {"username": "…", "password": "…"}}; leave empty for none');
 
 export const webhookActions: ActionDef[] = [
   listAction({
@@ -27,8 +44,43 @@ export const webhookActions: ActionDef[] = [
     path: "/webhooks/{webhook_id}",
     param: "webhook_id",
     label: "Webhook",
-    example: "WHxxxxxxxxxxxxxxxxxxxxxx",
+    example: WEBHOOK_EXAMPLE,
   }),
+  {
+    id: "webhooks.create",
+    name: "Create a webhook",
+    description:
+      "Have Finix send event notifications to a URL. The response includes secret_signing_key: store it to check signatures.",
+    category: "Webhooks",
+    kind: "write",
+    method: "POST",
+    path: "/webhooks",
+    params: {
+      body: z.object({
+        url: z.url({ protocol: /^https?$/ }).describe("Where Finix sends events, e.g. https://example.com/finix"),
+        nickname: z.string().trim().min(1).optional().describe("A name to recognise the webhook by"),
+        enabled_events: z
+          .array(z.object({ entity: z.string().min(1), types: z.array(z.string().min(1)).min(1) }))
+          .min(1)
+          .optional()
+          .describe('Leave empty for every event, or e.g. [{"entity": "transfer", "types": ["created", "updated"]}]'),
+        authentication: webhookAuthentication.optional(),
+      }),
+    },
+  },
+  {
+    id: "webhooks.set_enabled",
+    name: "Enable or disable a webhook",
+    description: "Disabled webhooks receive no events.",
+    category: "Webhooks",
+    kind: "write",
+    method: "PUT",
+    path: "/webhooks/{webhook_id}",
+    params: {
+      path: idParam("webhook_id", "Webhook", WEBHOOK_EXAMPLE),
+      body: z.object({ enabled: z.boolean().describe("Yes to enable, No to disable") }),
+    },
+  },
 ];
 
 export const feeActions: ActionDef[] = [
@@ -73,8 +125,18 @@ export const subscriptionActions: ActionDef[] = [
     path: "/subscriptions/{subscription_id}",
     param: "subscription_id",
     label: "Subscription",
-    example: "subscription_cH1tBsoaxDEM1vDwFK4nd",
+    example: SUBSCRIPTION_EXAMPLE,
   }),
+  {
+    id: "subscriptions.cancel",
+    name: "Cancel a subscription",
+    description: "Stop a subscription for good. No further payments are taken.",
+    category: "Subscriptions",
+    kind: "destructive",
+    method: "DELETE",
+    path: "/subscriptions/{subscription_id}",
+    params: { path: idParam("subscription_id", "Subscription", SUBSCRIPTION_EXAMPLE) },
+  },
   listAction({
     id: "subscription_plans.list",
     name: "List subscription plans",

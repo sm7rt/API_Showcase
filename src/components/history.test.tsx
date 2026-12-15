@@ -23,6 +23,7 @@ function result(status: number, data: unknown = { id: "TH1" }): ActionResult {
 }
 
 beforeEach(() => {
+  session = undefined;
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string, init?: RequestInit) => {
@@ -38,7 +39,7 @@ afterEach(() => {
 });
 
 /** Exposes the context so tests can record runs and disconnect. */
-let session: ReturnType<typeof useSession>;
+let session: ReturnType<typeof useSession> | undefined;
 function Probe() {
   const value = useSession();
   useEffect(() => {
@@ -55,6 +56,9 @@ async function renderGate() {
     </SessionGate>,
   );
   await screen.findByRole("button", { name: /History/ });
+  // The probe copies the context in an effect, which can run after the first paint.
+  await waitFor(() => expect(session).toBeDefined());
+  return () => session!;
 }
 
 describe("addRun", () => {
@@ -71,10 +75,10 @@ describe("addRun", () => {
 
 describe("HistoryDrawer", () => {
   it("CORE-6.7 lists recorded runs and shows the chosen run's result", async () => {
-    await renderGate();
+    const ctx = await renderGate();
     act(() => {
-      session.recordRun({ actionId: "things.list", actionName: "List things", result: result(200, { items: [] }) });
-      session.recordRun({ actionId: "things.get", actionName: "Get a thing", result: result(404, { error: "nope" }) });
+      ctx().recordRun({ actionId: "things.list", actionName: "List things", result: result(200, { items: [] }) });
+      ctx().recordRun({ actionId: "things.get", actionName: "Get a thing", result: result(404, { error: "nope" }) });
     });
     fireEvent.click(screen.getByRole("button", { name: "History (2)" }));
 
@@ -98,10 +102,10 @@ describe("HistoryDrawer", () => {
   });
 
   it("CORE-6.7 clears the history on disconnect", async () => {
-    await renderGate();
-    act(() => session.recordRun({ actionId: "things.list", actionName: "List things", result: result(200) }));
+    const ctx = await renderGate();
+    act(() => ctx().recordRun({ actionId: "things.list", actionName: "List things", result: result(200) }));
     expect(screen.getByRole("button", { name: "History (1)" })).toBeInTheDocument();
-    await act(() => session.disconnect());
+    await act(() => ctx().disconnect());
     await waitFor(() => expect(screen.getByRole("button", { name: "History (0)" })).toBeInTheDocument());
     expect(replace).toHaveBeenCalledWith("/");
   });
