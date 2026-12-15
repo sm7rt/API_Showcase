@@ -49,7 +49,7 @@ function Field({ path, field, value, errors, onChange }: FieldProps) {
   const id = `f-${path.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
   const error = errors[path]?.join(", ");
   const describedBy = [field.description || field.unit ? `${id}-help` : "", error ? `${id}-error` : ""].filter(Boolean).join(" ") || undefined;
-  const wide = field.kind === "object" || field.kind === "json" || field.kind === "keyvalue" || field.kind === "file";
+  const wide = ["object", "json", "keyvalue", "file", "multiline"].includes(field.kind);
   const common = { id, "aria-describedby": describedBy, "aria-invalid": !!error, "aria-required": field.required };
 
   if (field.kind === "object") {
@@ -128,6 +128,17 @@ function Field({ path, field, value, errors, onChange }: FieldProps) {
       break;
     case "keyvalue":
       control = <KeyValueEditor id={id} value={(value as { key: string; value: string }[]) ?? []} onChange={onChange} />;
+      break;
+    case "multiline":
+      control = (
+        <Textarea
+          {...common}
+          spellCheck={false}
+          className="min-h-32 resize-y font-mono"
+          value={(value as string) ?? ""}
+          onChange={(e) => onChange(e.target.value)}
+        />
+      );
       break;
     case "json":
       control = (

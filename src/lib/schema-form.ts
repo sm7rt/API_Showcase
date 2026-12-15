@@ -28,6 +28,7 @@ export type JsonSchema = {
 
 export type FieldKind =
   | "text"
+  | "multiline"
   | "integer"
   | "number"
   | "boolean"
@@ -82,6 +83,7 @@ function fieldOf(name: string, prop: JsonSchema, required: boolean, depth: numbe
   if (prop["x-generate"] === "uuid") base.generate = "uuid";
 
   if (prop["x-widget"] === "file") return { ...base, kind: "file" };
+  if (prop["x-widget"] === "multiline") return { ...base, kind: "multiline" };
   if (prop["x-widget"] === "json" || prop.anyOf || prop.oneOf) return base;
   if (Array.isArray(prop.enum) && prop.enum.every((v) => typeof v === "string")) {
     return { ...base, kind: "enum", enumValues: prop.enum as string[] };
@@ -170,6 +172,8 @@ function convert(f: FieldSpec, raw: FieldValue, key: string): unknown {
     return raw === "true" ? true : raw === "false" ? false : undefined;
   }
   if (typeof raw !== "string" || raw.trim() === "") return undefined;
+  // CORE-5.12: sent as typed, with its indentation and line breaks.
+  if (f.kind === "multiline") return raw;
   const text = raw.trim();
   switch (f.kind) {
     case "integer":

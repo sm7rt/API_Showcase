@@ -203,6 +203,7 @@ A layout header shows provider, environment badge (Live in red with the text "LI
 | JSON Schema | Field |
 |---|---|
 | `string` | text input |
+| `string` + `x-widget: 'multiline'` | multi-line text box, sent as typed |
 | `string` + `enum` | select |
 | `string` + `format: date-time` | date-time input (sent as ISO 8601) |
 | `integer` / `number` | number input; `x-unit: 'cents'` shows a currency hint |

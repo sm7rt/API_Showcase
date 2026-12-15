@@ -161,6 +161,20 @@ describe("initialValues and toInput", () => {
   });
 });
 
+describe("multi-line text", () => {
+  const schema = json(z.object({ text: z.string().optional().meta({ "x-widget": "multiline" }) }));
+  const fields = fieldsOf(schema);
+
+  it("CORE-5.12 maps x-widget: multiline to its own field kind", () => {
+    expect(fields).toMatchObject([{ name: "text", kind: "multiline", required: false }]);
+  });
+
+  it("CORE-5.12 keeps the text as typed and leaves out a blank one", () => {
+    expect(toInput(fields, { text: "  Hi Jo,\n\n\tBye \n" })).toEqual({ text: "  Hi Jo,\n\n\tBye \n" });
+    expect(toInput(fields, { text: " \n\t " })).toEqual({});
+  });
+});
+
 describe("validate", () => {
   it("CORE-5.3 returns field errors keyed like the server's", () => {
     expect(validate(sample, { name: "x", limit: 500 }, "query")).toEqual({ "query.limit": ["must be <= 100"] });
