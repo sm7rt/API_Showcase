@@ -32,7 +32,7 @@ Each task is done when its tests pass. Tests name the requirement IDs they cover
 - [x] 3.4 Action catalog: categories, text filter, kind filter, badges, method and path, unavailable state. Performance check with 200 fake actions. (CORE-4, NFR-4)
 - [x] 3.5 `SchemaForm`: every field type in design §6, Ajv validation, server errors mapped to fields. (CORE-5.1–5.3)
 - [x] 3.6 Live request preview. (CORE-5.4)
-- [ ] 3.7 Confirm dialog for write and destructive actions, with the type-to-confirm step on Live. (CORE-5.5, 5.6)
+- [x] 3.7 Confirm dialog for write and destructive actions, with the type-to-confirm step on Live. (CORE-5.5, 5.6)
 - [x] 3.8 Run state: spinner, double submit blocked. (CORE-5.7)
 - [x] 3.9 `ResultView`: status line, JSON tree with copy, table view, error tab, request tab. (CORE-6.1–6.3, 6.5)
 - [x] 3.10 Pager: next, and previous through a stack of cursors. (CORE-6.4)

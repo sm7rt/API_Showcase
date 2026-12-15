@@ -25,6 +25,7 @@ import {
 } from "@/lib/schema-form";
 import type { ActionSummary } from "@/server/handlers/actions";
 import { KindBadge, MethodBadge } from "./badges";
+import { ConfirmDialog, needsConfirmation } from "./confirm-dialog";
 import { RequestPreview } from "./request-preview";
 import { ResultView } from "./result-view";
 import { SchemaForm } from "./schema-form";
@@ -62,7 +63,7 @@ export function collectInput(
 }
 
 export function ActionRunner({ actionId }: { actionId: string }) {
-  const { provider, actions, handleApiError } = useSession();
+  const { provider, info, actions, handleApiError } = useSession();
   const action = actions.find((a) => a.id === actionId);
   if (!action) {
     return (
@@ -74,16 +75,31 @@ export function ActionRunner({ actionId }: { actionId: string }) {
       </Alert>
     );
   }
-  return <Runner key={action.id} action={action} providerId={provider.id} handleApiError={handleApiError} />;
+  const env = provider.environments.find((e) => e.id === info.environment) ?? {
+    id: info.environment,
+    label: info.environment,
+    production: false,
+  };
+  return (
+    <Runner
+      key={action.id}
+      action={action}
+      providerId={provider.id}
+      environment={env}
+      handleApiError={handleApiError}
+    />
+  );
 }
 
 function Runner({
   action,
   providerId,
+  environment,
   handleApiError,
 }: {
   action: ActionSummary;
   providerId: string;
+  environment: { id: string; label: string; production: boolean };
   handleApiError: ReturnType<typeof useSession>["handleApiError"];
 }) {
   const searchParams = useSearchParams();
@@ -102,6 +118,8 @@ function Runner({
   const [failure, setFailure] = useState<string | null>(null);
   /** CORE-6.4: cursors of the pages visited; the last one is the current page. */
   const [pages, setPages] = useState<(Cursor | undefined)[]>([]);
+  /** CORE-5.5: the request waiting for the user's confirmation. */
+  const [confirming, setConfirming] = useState(false);
 
   const collected = useMemo(() => collectInput(action, fields, values), [action, fields, values]);
   const preview = useMemo(() => {
@@ -113,7 +131,7 @@ function Runner({
     }
   }, [action, collected]);
 
-  const canRun = action.kind === "read" && action.availability.ok;
+  const canRun = action.availability.ok;
 
   async function run(cursor: Cursor | undefined, nextPages: (Cursor | undefined)[]) {
     if (running) return; // CORE-5.7
@@ -138,6 +156,15 @@ function Runner({
 
   function submit(event: FormEvent) {
     event.preventDefault();
+    if (running) return;
+    if (!collected.ok) {
+      setErrors(collected.errors);
+      return;
+    }
+    if (needsConfirmation(action.kind) && preview) {
+      setConfirming(true);
+      return;
+    }
     run(undefined, [undefined]);
   }
 
@@ -189,11 +216,7 @@ function Runner({
 
         {!canRun && (
           <Alert>
-            <AlertDescription>
-              {action.availability.ok
-                ? "Running write actions needs the confirmation step, which is not built yet (task 3.7)."
-                : `Unavailable: ${action.availability.reason}`}
-            </AlertDescription>
+            <AlertDescription>Unavailable: {!action.availability.ok && action.availability.reason}</AlertDescription>
           </Alert>
         )}
         {failure && (
@@ -205,6 +228,21 @@ function Runner({
           {running ? "Running…" : "Run"}
         </Button>
       </form>
+
+      {preview && (
+        <ConfirmDialog
+          open={confirming}
+          actionName={action.name}
+          kind={action.kind}
+          request={preview}
+          environment={environment}
+          onCancel={() => setConfirming(false)}
+          onConfirm={() => {
+            setConfirming(false);
+            run(undefined, [undefined]);
+          }}
+        />
+      )}
 
       {result && (
         <div className="flex flex-col gap-3" aria-busy={running}>
