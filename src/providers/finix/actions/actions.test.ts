@@ -135,9 +135,14 @@ describe("Finix catalog rules", () => {
 
   it("FINIX-3.4 actions that move money, reverse, void or cancel are destructive", () => {
     const destructive = finixActions.filter((a) => a.kind === "destructive").map((a) => a.id);
-    for (const id of ["transfers.create", "transfers.refund", "authorizations.capture", "authorizations.void"]) {
-      if (finixActions.some((a) => a.id === id)) expect(destructive).toContain(id);
-    }
+    expect(destructive.sort()).toEqual([
+      "authorizations.capture",
+      "authorizations.void",
+      "disputes.accept",
+      "subscriptions.cancel",
+      "transfers.create",
+      "transfers.refund",
+    ]);
   });
 
   it("FINIX-3.3 FINIX-4.1 every list action reads _embedded.<key>, takes limit 1–100 and has table columns", () => {
@@ -276,5 +281,78 @@ describe("Finix write actions: identities and merchants (task F3.3)", () => {
       query: {},
       body: {},
     });
+  });
+});
+
+describe("Finix write actions: webhooks (task F3.4)", () => {
+  it("FINIX-3.2 webhooks.create posts the URL, events and authentication", () => {
+    const body = {
+      url: "https://example.com/finix",
+      enabled_events: [{ entity: "transfer", types: ["created"] }],
+      authentication: { type: "BASIC", basic: { username: "u", password: "p" } },
+    };
+    expect(build("webhooks.create", { body })).toEqual({ method: "POST", path: "/webhooks", query: {}, body });
+  });
+
+  it("webhooks.create rejects a non-HTTP URL and incomplete authentication", () => {
+    expect(bodyErrors("webhooks.create", { url: "ftp://example.com" })).toEqual([expect.stringMatching(/^url:/)]);
+    expect(bodyErrors("webhooks.create", { url: "https://x.io", authentication: { type: "BEARER" } })).toEqual([
+      expect.stringMatching(/^authentication.bearer:/),
+    ]);
+  });
+
+  it("FINIX-3.2 webhooks.set_enabled puts enabled", () => {
+    expect(build("webhooks.set_enabled", { path: { webhook_id: "WH1" }, body: { enabled: false } })).toEqual({
+      method: "PUT",
+      path: "/webhooks/WH1",
+      query: {},
+      body: { enabled: false },
+    });
+  });
+});
+
+describe("Finix write actions: disputes and subscriptions (task F3.5)", () => {
+  it("FINIX-3.2 disputes.accept posts a required note", () => {
+    expect(build("disputes.accept", { path: { dispute_id: "DI1" }, body: { note: "Valid claim" } })).toEqual({
+      method: "POST",
+      path: "/disputes/DI1/accept",
+      query: {},
+      body: { note: "Valid claim" },
+    });
+    expect(bodyErrors("disputes.accept", { note: " " })).toEqual(["note: A note is required"]);
+  });
+
+  it("FINIX-3.2 subscriptions.cancel is a DELETE with no body", () => {
+    expect(build("subscriptions.cancel", { path: { subscription_id: "subscription_1" } })).toEqual({
+      method: "DELETE",
+      path: "/subscriptions/subscription_1",
+      query: {},
+    });
+  });
+});
+
+describe("Finix Phase B catalog", () => {
+  it("FINIX-3.2 has all 13 write actions from design §3", () => {
+    expect(finixActions.filter((a) => a.kind !== "read").map((a) => a.id)).toEqual([
+      "transfers.create",
+      "transfers.refund",
+      "transfers.update_tags",
+      "authorizations.create",
+      "authorizations.capture",
+      "authorizations.void",
+      "identities.create",
+      "identities.update",
+      "merchants.verify",
+      "disputes.accept",
+      "webhooks.create",
+      "webhooks.set_enabled",
+      "subscriptions.cancel",
+    ]);
+  });
+
+  it("CORE-5.1 every write body converts to JSON Schema for the form", () => {
+    for (const a of finixActions.filter((x) => x.params.body)) {
+      expect(() => z.toJSONSchema(a.params.body!, { io: "input" }), a.id).not.toThrow();
+    }
   });
 });

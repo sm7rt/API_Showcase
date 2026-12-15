@@ -110,6 +110,22 @@ describe("Finix end to end (mocked network)", () => {
     expect((await res.json()).error.fields).toHaveProperty(["body.amount"]);
   });
 
+  it("FINIX-3.2 cancelling a subscription handles Finix's empty 204", async () => {
+    const { run } = await connect();
+    let method: string | undefined;
+    server.use(
+      http.delete(`${SANDBOX_URL}/subscriptions/subscription_1`, ({ request }) => {
+        method = request.method;
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    const res = await run("subscriptions.cancel", { params: { path: { subscription_id: "subscription_1" } } });
+    expect(method).toBe("DELETE");
+    const result = await res.json();
+    expect(result).toMatchObject({ ok: true, status: 204, request: { method: "DELETE", path: "/subscriptions/subscription_1" } });
+    expect(result.error).toBeUndefined();
+  });
+
   it("CORE-3.4 never returns the password or Basic auth value", async () => {
     const { run, logLines } = await connect();
     const basic = Buffer.from(`${CREDS.username}:${CREDS.password}`).toString("base64");

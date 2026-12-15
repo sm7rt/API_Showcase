@@ -26,6 +26,6 @@ Needs: core tasks M1 and M2 (M3 for manual testing in the UI)
 - [x] F3.1 `transfers.create` with a generated `idempotency_id`, `transfers.refund`, `transfers.update_tags`. Core support first: `fixedBody` and `x-generate: 'uuid'` (core design §3, §6). (FINIX-3.2, 3.4)
 - [x] F3.2 `authorizations.create`, `.capture` (`capture_amount`, optional `fee`), `.void` (`fixedBody: { void_me: true }`). A test checks that two actions sharing one path send different bodies.
 - [x] F3.3 `identities.create` and `identities.update`, `merchants.verify`.
-- [ ] F3.4 `webhooks.create` and `webhooks.set_enabled`.
-- [ ] F3.5 `disputes.accept` and `subscriptions.cancel`.
+- [x] F3.4 `webhooks.create` and `webhooks.set_enabled`.
+- [x] F3.5 `disputes.accept` and `subscriptions.cancel`.
 - [ ] F3.6 Sandbox smoke test for one write flow: create an authorization → capture → refund.
