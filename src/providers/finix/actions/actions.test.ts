@@ -226,3 +226,55 @@ describe("Finix write actions: authorizations (task F3.2)", () => {
     ]);
   });
 });
+
+describe("Finix write actions: identities and merchants (task F3.3)", () => {
+  const address = { line1: "741 Douglass St", city: "San Mateo", region: "CA", postal_code: "94114", country: "USA" };
+
+  it("FINIX-3.2 identities.create posts the entity and tags", () => {
+    const body = { entity: { first_name: "John", email: "john@example.com", personal_address: address }, tags: { k: "v" } };
+    expect(build("identities.create", { body })).toEqual({ method: "POST", path: "/identities", query: {}, body });
+  });
+
+  it("FINIX-3.2 identities.create accepts an empty entity, as Finix does for buyers", () => {
+    expect(build("identities.create", { body: { entity: {} } }).body).toEqual({ entity: {} });
+  });
+
+  it("checks Finix's field limits before sending", () => {
+    expect(
+      bodyErrors("identities.create", {
+        entity: {
+          first_name: "x".repeat(21),
+          email: "not-an-email",
+          phone: "415-888",
+          personal_address: { ...address, region: "California", country: "US" },
+        },
+      }),
+    ).toEqual([
+      expect.stringMatching(/^entity.first_name:/),
+      expect.stringMatching(/^entity.email:/),
+      "entity.phone: Digits only, e.g. 14158885080",
+      "entity.personal_address.region: Use the 2-letter code, e.g. CA",
+      "entity.personal_address.country: Use the 3-letter ISO code, e.g. USA",
+    ]);
+    expect(bodyErrors("identities.create", { entity: { personal_address: { line1: "x" } } })).toHaveLength(4);
+  });
+
+  it("FINIX-3.2 identities.update puts changed details and needs at least one change", () => {
+    expect(build("identities.update", { path: { identity_id: "ID1" }, body: { tags: { a: "b" } } })).toEqual({
+      method: "PUT",
+      path: "/identities/ID1",
+      query: {},
+      body: { tags: { a: "b" } },
+    });
+    expect(bodyErrors("identities.update", {})).toEqual([": Change the details or the tags"]);
+  });
+
+  it("FINIX-3.2 merchants.verify posts an empty body", () => {
+    expect(build("merchants.verify", { path: { merchant_id: "MU1" } })).toEqual({
+      method: "POST",
+      path: "/merchants/MU1/verifications",
+      query: {},
+      body: {},
+    });
+  });
+});
