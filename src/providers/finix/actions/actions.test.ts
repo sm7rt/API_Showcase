@@ -8,6 +8,19 @@ import { buildRequest } from "@/core/build-request";
 import type { ActionDef, ActionInput } from "@/core/provider";
 import { finixActions } from ".";
 
+/** FINIX-3.4, FINIX-7.8: every destructive action, sorted. */
+const DESTRUCTIVE = [
+  "authorizations.capture",
+  "authorizations.void",
+  "disputes.accept",
+  "subscriptions.cancel",
+  "transfers.card_present",
+  "transfers.create",
+  "transfers.payout",
+  "transfers.pull",
+  "transfers.refund",
+];
+
 function action(id: string): ActionDef {
   const found = finixActions.find((a) => a.id === id);
   if (!found) throw new Error(`no action ${id}`);
@@ -122,9 +135,8 @@ describe("Finix catalog rules", () => {
     }
   });
 
-  it("has unique ids, with 31 Phase A read actions", () => {
+  it("has unique ids", () => {
     expect(new Set(finixActions.map((a) => a.id)).size).toBe(finixActions.length);
-    expect(finixActions.filter((a) => a.kind === "read")).toHaveLength(31);
   });
 
   it("FINIX-3.1 FINIX-3.2 read actions are GETs and every GET is a read", () => {
@@ -135,14 +147,7 @@ describe("Finix catalog rules", () => {
 
   it("FINIX-3.4 actions that move money, reverse, void or cancel are destructive", () => {
     const destructive = finixActions.filter((a) => a.kind === "destructive").map((a) => a.id);
-    expect(destructive.sort()).toEqual([
-      "authorizations.capture",
-      "authorizations.void",
-      "disputes.accept",
-      "subscriptions.cancel",
-      "transfers.create",
-      "transfers.refund",
-    ]);
+    expect(destructive.sort()).toEqual(DESTRUCTIVE);
   });
 
   it("FINIX-3.3 FINIX-4.1 every list action reads _embedded.<key>, takes limit 1–100 and has table columns", () => {
@@ -332,8 +337,8 @@ describe("Finix write actions: disputes and subscriptions (task F3.5)", () => {
 });
 
 describe("Finix Phase B catalog", () => {
-  it("FINIX-3.2 has all 13 write actions from design §3", () => {
-    expect(finixActions.filter((a) => a.kind !== "read").map((a) => a.id)).toEqual([
+  it("FINIX-3.2 has all 13 Phase B write actions from design §3", () => {
+    expect(finixActions.filter((a) => a.kind !== "read").map((a) => a.id)).toEqual(expect.arrayContaining([
       "transfers.create",
       "transfers.refund",
       "transfers.update_tags",
@@ -347,7 +352,7 @@ describe("Finix Phase B catalog", () => {
       "webhooks.create",
       "webhooks.set_enabled",
       "subscriptions.cancel",
-    ]);
+    ]));
   });
 
   it("CORE-5.1 every write body converts to JSON Schema for the form", () => {
@@ -356,3 +361,92 @@ describe("Finix Phase B catalog", () => {
     }
   });
 });
+
+describe("Finix Phase C: payments (task F4.2)", () => {
+  const sale = { merchant: "MU1", source: "PI1", amount: 1050 };
+
+  it("FINIX-7.3 a sale takes advanced fields, with JSON editors for nested data", () => {
+    const body = {
+      ...sale,
+      "3d_secure_session": "3ds_1",
+      security_code: "123",
+      fee_profile: "FP1",
+      supplemental_fee: 50,
+      split_transfers: [{ merchant: "MU2", amount: 50 }],
+      additional_purchase_data: { customer_reference_number: "c1" },
+    };
+    expect(build("transfers.create", { body }).body).toEqual({ ...body, currency: "USD" });
+    const schema = z.toJSONSchema(action("transfers.create").params.body!, { io: "input" }) as { properties: Record<string, object> };
+    expect(schema.properties.split_transfers).toMatchObject({ "x-widget": "json", type: "array" });
+    expect(schema.properties.additional_purchase_data).toMatchObject({ "x-widget": "json", type: "object" });
+  });
+
+  it("FINIX-7.5 marks the security code sensitive on sales and authorizations", () => {
+    expect(action("transfers.create").sensitive).toEqual(["security_code"]);
+    expect(action("authorizations.create").sensitive).toEqual(["security_code"]);
+    expect(bodyErrors("transfers.create", { ...sale, security_code: "12a" })).toEqual(["security_code: 3 or 4 digits"]);
+  });
+
+  it("FINIX-7.2 authorizations take healthcare and receipt data but no sale-only fields", () => {
+    const shape = (action("authorizations.create").params.body as z.ZodObject).shape;
+    expect(shape).toHaveProperty("additional_healthcare_data");
+    expect(shape).not.toHaveProperty("fee_profile");
+    expect(shape).not.toHaveProperty("split_transfers");
+  });
+
+  it("FINIX-7.2 payouts and pulls post to /transfers with their operation key", () => {
+    expect(
+      build("transfers.payout", { body: { destination: "PI2", amount: 500, operation_key: "PUSH_TO_ACH", processor: "DUMMY_V1" } }),
+    ).toEqual({
+      method: "POST",
+      path: "/transfers",
+      query: {},
+      body: { destination: "PI2", amount: 500, currency: "USD", operation_key: "PUSH_TO_ACH", processor: "DUMMY_V1" },
+    });
+    expect(bodyErrors("transfers.payout", { destination: "PI2", amount: 500, operation_key: "PUSH_TO_ACH" })).toEqual([
+      "processor: Bank payouts need a processor",
+    ]);
+    expect(bodyErrors("transfers.payout", { destination: "PI2", amount: 500, operation_key: "PUSH_TO_CARD" })).toEqual([]);
+    expect(bodyErrors("transfers.pull", { source: "PI1", amount: 5, operation_key: "PULL_FROM_SAME_DAY_ACH" })).toEqual([
+      "processor: Same-day bank pulls need a processor",
+    ]);
+    expect(build("transfers.card_present", { body: { device: "DV1", amount: 5, operation_key: "CARD_PRESENT_SALE" } }).body).toEqual({
+      device: "DV1",
+      amount: 5,
+      currency: "USD",
+      operation_key: "CARD_PRESENT_SALE",
+    });
+  });
+
+  it("FINIX-7.3 refunds and captures can split", () => {
+    const split = [{ merchant: "MU2", amount: 100 }];
+    expect(build("transfers.refund", { path: { transfer_id: "TR1" }, body: { refund_amount: 100, split_transfers: split } }).body).toEqual({
+      refund_amount: 100,
+      split_transfers: split,
+    });
+    expect(
+      build("authorizations.capture", { path: { authorization_id: "AU1" }, body: { capture_amount: 100, split_transfers: split } }).body,
+    ).toEqual({ capture_amount: 100, split_transfers: split });
+  });
+
+  it("FINIX-7.1 3D Secure sessions take a payment instrument or a token, not both", () => {
+    const base = { merchant_id: "MU1", amount: 100 };
+    expect(build("three_d_secure_sessions.create", { body: { ...base, token_id: "TK1" } })).toEqual({
+      method: "POST",
+      path: "/3d_secure_sessions",
+      query: {},
+      body: { ...base, currency: "USD", token_id: "TK1" },
+    });
+    const both = bodyErrors("three_d_secure_sessions.create", { ...base, token_id: "TK1", payment_instrument_id: "PI1" });
+    expect(both).toEqual([": Give either a payment instrument ID or a token ID"]);
+    expect(build("three_d_secure_sessions.get", { path: { three_d_secure_session_id: "3ds_1" } }).path).toBe("/3d_secure_sessions/3ds_1");
+  });
+
+  it("FINIX-7.1 gets a transfer attempt and a split transfer", () => {
+    expect(build("transfer_attempts.get", { path: { transfer_attempt_id: "transfer_attempt_1" } }).path).toBe(
+      "/transfer_attempts/transfer_attempt_1",
+    );
+    expect(build("split_transfers.get", { path: { split_transfer_id: "split_transfer_1" } }).path).toBe("/split_transfers/split_transfer_1");
+  });
+});
+

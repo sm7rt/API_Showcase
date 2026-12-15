@@ -63,7 +63,8 @@ export const webhookActions: ActionDef[] = [
           .array(z.object({ entity: z.string().min(1), types: z.array(z.string().min(1)).min(1) }))
           .min(1)
           .optional()
-          .describe('Leave empty for every event, or e.g. [{"entity": "transfer", "types": ["created", "updated"]}]'),
+          .describe('Leave empty for every event, or e.g. [{"entity": "transfer", "types": ["created", "updated"]}]')
+          .meta({ "x-widget": "json" }),
         authentication: webhookAuthentication.optional(),
       }),
     },
@@ -200,6 +201,16 @@ export const otherActions: ActionDef[] = [
     columns: [ID, ...money, col("merchant_id", "Merchant"), col("parent_transfer_id", "Parent transfer"), CREATED],
     query: listQuery(),
   }),
+  getAction({
+    id: "split_transfers.get",
+    name: "Get a split transfer",
+    description: "Fetch one split transfer by ID.",
+    category: "Transfers",
+    path: "/split_transfers/{split_transfer_id}",
+    param: "split_transfer_id",
+    label: "Split transfer",
+    example: "split_transfer_3PEGDpj4KmWdojHG2fdtaR",
+  }),
   listAction({
     id: "transfer_attempts.list",
     name: "List transfer attempts",
@@ -209,5 +220,15 @@ export const otherActions: ActionDef[] = [
     listKey: "transfer_attempts",
     columns: [ID, col("state", "State"), col("type", "Type"), ...money, col("merchant_id", "Merchant"), col("transfer_id", "Transfer"), CREATED],
     query: listQuery(),
+  }),
+  getAction({
+    id: "transfer_attempts.get",
+    name: "Get a transfer attempt",
+    description: "Fetch one transfer attempt by ID.",
+    category: "Transfers",
+    path: "/transfer_attempts/{transfer_attempt_id}",
+    param: "transfer_attempt_id",
+    label: "Transfer attempt",
+    example: "transfer_attempt_4dXq8FTZhFC3YzaWTrdBbu",
   }),
 ];

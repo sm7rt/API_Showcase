@@ -63,18 +63,21 @@ describe("fieldsOf", () => {
     expect(address.fields?.[1].fields?.[0].kind).toBe("json");
   });
 
-  it("CORE-5.1 gives every Finix field a form control, with the JSON editor only where design §3 says", () => {
-    const jsonFields: string[] = [];
-    const walk = (id: string, fields: ReturnType<typeof fieldsOf>, prefix = "") => {
+  it("CORE-5.1 FINIX-7.3 gives every Finix field a form control; JSON editors only where the schema asks", () => {
+    const accidental: string[] = [];
+    const walk = (id: string, schema: JsonSchema, prefix = "") => {
+      const fields = fieldsOf(schema);
       for (const f of fields) {
-        if (f.kind === "json") jsonFields.push(`${id} ${prefix}${f.name}`);
-        if (f.fields) walk(id, f.fields, `${prefix}${f.name}.`);
+        const prop = schema.properties![f.name];
+        const intended = prop["x-widget"] === "json" || !!prop.oneOf || !!prop.anyOf;
+        if (f.kind === "json" && !intended) accidental.push(`${id} ${prefix}${f.name}`);
+        if (f.kind === "object") walk(id, prop, `${prefix}${f.name}.`);
       }
     };
     for (const action of finixActions) {
-      for (const schema of Object.values(action.params)) walk(action.id, fieldsOf(json(schema)));
+      for (const schema of Object.values(action.params)) walk(action.id, json(schema));
     }
-    expect(jsonFields).toEqual(["webhooks.create enabled_events", "webhooks.create authentication"]);
+    expect(accidental).toEqual([]);
   });
 });
 

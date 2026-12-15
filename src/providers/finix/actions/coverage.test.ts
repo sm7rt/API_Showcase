@@ -11,8 +11,6 @@ const key = (method: string, path: string) => `${method} ${path.replace(/\{[^}]+
 
 /** Operations without an action yet. This list may only shrink; it is empty when Phase C is done. */
 const KNOWN_GAPS: string[] = [
-  "POST /3d_secure_sessions",
-  "GET /3d_secure_sessions/{}",
   "GET /balances/{}",
   "GET /balance_entries/{}",
   "GET /balance_adjustments",
@@ -70,7 +68,6 @@ const KNOWN_GAPS: string[] = [
   "GET /settlement_queue_entries",
   "PUT /settlement_queue_entries",
   "GET /settlement_queue_entries/{}",
-  "GET /transfer_attempts/{}",
   "GET /users/{}",
   "PUT /users/{}",
   "GET /verifications/{}",
@@ -92,7 +89,6 @@ const KNOWN_GAPS: string[] = [
   "POST /onboarding_forms/{}/links",
   "POST /disputes/{}/submit",
   "GET /disputes/{}/evidence/{}/download",
-  "GET /split_transfers/{}",
   "POST /subscriptions",
   "PUT /subscriptions/{}",
   "GET /subscriptions/{}/subscription_balance_entries",
@@ -107,8 +103,12 @@ describe("Finix API coverage", () => {
   const covered = new Set(finixActions.map((a) => key(a.method, a.path)));
   const missing = operations.operations.map((o) => key(o.method, o.path)).filter((k) => !covered.has(k));
 
-  it("FINIX-7.1 has an action for every operation in the API reference", () => {
-    expect(missing).toEqual(KNOWN_GAPS);
+  it("FINIX-7.1 has an action for every operation in the API reference, apart from the known gaps", () => {
+    expect(missing.filter((g) => !KNOWN_GAPS.includes(g))).toEqual([]);
+  });
+
+  it("FINIX-7.1 lists no gap that now has an action (the list only shrinks)", () => {
+    expect(KNOWN_GAPS.filter((g) => !missing.includes(g))).toEqual([]);
   });
 
   it("FINIX-7.1 has no action for an endpoint the reference doesn't list", () => {

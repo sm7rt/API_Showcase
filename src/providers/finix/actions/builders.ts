@@ -1,7 +1,7 @@
 /** Builders for the Finix read actions, so each definition stays a few lines of data. */
 import { z } from "zod";
 import type { ActionDef, ResultColumn } from "@/core/provider";
-import { finixId, limitOnly } from "../schemas";
+import { finixId, limitOnly, tags } from "../schemas";
 
 export const col = (key: string, label: string): ResultColumn => ({ key, label });
 export const ID = col("id", "ID");
@@ -70,4 +70,40 @@ export function getAction(spec: GetSpec): ActionDef {
 /** A path-params object with one ID, keyed to match the path placeholder. */
 export function idParam(param: string, label: string, example: string): z.ZodObject {
   return z.object({ [param]: finixId(label, example) });
+}
+
+/** A free-form object, edited as JSON (FINIX-7.3). */
+export const jsonObject = (description: string) =>
+  z.record(z.string(), z.unknown()).describe(description).meta({ "x-widget": "json" });
+
+/** A list, edited as JSON (FINIX-7.3). */
+export const jsonArray = (description: string, item: z.ZodType = z.unknown()) =>
+  z.array(item).min(1).describe(description).meta({ "x-widget": "json" });
+
+/** A list of resource IDs, edited as JSON, e.g. ["ID1", "ID2"]. */
+export const idList = (label: string, example: string) =>
+  jsonArray(`${label} IDs as a JSON list, e.g. ["${example}"]`, z.string().trim().min(1));
+
+interface TagsSpec {
+  id: string;
+  name: string;
+  category: string;
+  path: string;
+  /** Path parameters, e.g. idParam("fee_id", "Fee", "FE…"). */
+  pathParams: z.ZodObject;
+  noun: string;
+}
+
+/** PUT <path> with { tags }: the "update tags" pattern many Finix resources share. */
+export function tagsAction(spec: TagsSpec): ActionDef {
+  return {
+    id: spec.id,
+    name: spec.name,
+    description: `Replace the key–value tags on a ${spec.noun}.`,
+    category: spec.category,
+    kind: "write",
+    method: "PUT",
+    path: spec.path,
+    params: { path: spec.pathParams, body: z.object({ tags }) },
+  };
 }
