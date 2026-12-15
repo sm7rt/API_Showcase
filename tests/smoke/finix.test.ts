@@ -5,9 +5,16 @@
  *
  * Runs every Phase A list action that needs no ID (limit 1). A 403 counts as a
  * pass: some keys' roles cannot read some resources (FINIX-3.6, FINIX-5.3).
+ *
+ * The write flow (task F3.6) is opt-in on top, and moves $1.00 of test money:
+ *
+ *   FINIX_SANDBOX_WRITES=1 FINIX_SANDBOX_MERCHANT=MU… FINIX_SANDBOX_SOURCE=PI… npm run test:smoke
+ *
+ * SOURCE is a card payment instrument the merchant can charge.
  */
 import { describe, expect, it } from "vitest";
 import { buildRequest } from "@/core/build-request";
+import type { ActionInput } from "@/core/provider";
 import { finix } from "@/providers/finix";
 import type { FinixCredentials } from "@/providers/finix/credentials";
 
@@ -18,6 +25,21 @@ const enabled = !!username && !!password;
 // Hard-coded: this suite can only ever talk to the Sandbox.
 const creds: FinixCredentials = { username: username ?? "", password: password ?? "", environment: "sandbox" };
 const signal = () => AbortSignal.timeout(30_000);
+
+const merchant = process.env.FINIX_SANDBOX_MERCHANT;
+const source = process.env.FINIX_SANDBOX_SOURCE;
+const writesEnabled = enabled && process.env.FINIX_SANDBOX_WRITES === "1" && !!merchant && !!source;
+
+/** Validates like the execute route, then sends. */
+async function run(actionId: string, input: ActionInput) {
+  const action = finix.actions.find((a) => a.id === actionId)!;
+  const valid: ActionInput = {
+    path: action.params.path?.parse(input.path ?? {}) as Record<string, unknown> | undefined,
+    body: action.params.body?.parse(input.body),
+  };
+  const res = await finix.send(buildRequest(action, valid), creds, signal());
+  return res as typeof res & { body: Record<string, unknown> };
+}
 
 const listActions = finix.actions.filter((a) => a.result?.listPath && !a.params.path);
 
@@ -41,5 +63,33 @@ describe.skipIf(!enabled)("Finix Sandbox smoke test", () => {
       // An empty page has no _embedded at all.
       if (embedded) expect(Array.isArray(embedded[listKey]), `${action.id} list key`).toBe(true);
     }
+  });
+});
+
+describe.skipIf(!writesEnabled)("Finix Sandbox write flow (task F3.6)", () => {
+  it("only targets the Sandbox", () => {
+    expect(finix.environmentOf(creds).production).toBe(false);
+  });
+
+  it("FINIX-3.2 authorizes, captures and refunds $1.00", async () => {
+    const auth = await run("authorizations.create", {
+      body: { merchant, source, amount: 100, idempotency_id: crypto.randomUUID(), tags: { smoke: "api-showcase" } },
+    });
+    expect(auth.status, JSON.stringify(auth.body)).toBe(201);
+    expect(auth.body).toMatchObject({ amount: 100, state: "SUCCEEDED", is_void: false });
+
+    const capture = await run("authorizations.capture", {
+      path: { authorization_id: auth.body.id },
+      body: { capture_amount: 100 },
+    });
+    expect(capture.status, JSON.stringify(capture.body)).toBe(200);
+    expect(capture.body.transfer, "capture creates a transfer").toEqual(expect.any(String));
+
+    const refund = await run("transfers.refund", {
+      path: { transfer_id: capture.body.transfer },
+      body: { refund_amount: 100 },
+    });
+    expect(refund.status, JSON.stringify(refund.body)).toBe(201);
+    expect(refund.body).toMatchObject({ type: "REVERSAL", amount: 100 });
   });
 });
