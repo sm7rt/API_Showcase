@@ -3,8 +3,10 @@
  *
  *   FINIX_SANDBOX_USERNAME=... FINIX_SANDBOX_PASSWORD=... npm run test:smoke
  *
- * Runs every Phase A list action that needs no ID (limit 1). A 403 counts as a
- * pass: some keys' roles cannot read some resources (FINIX-3.6, FINIX-5.3).
+ * Runs every list action that needs no ID or required filter (limit 1), so it
+ * stays read-only. A 403 counts as a pass: some keys' roles cannot read some
+ * resources (FINIX-3.6, FINIX-5.3). Lists that need linked_to (disbursement
+ * rules, current usages, gateway integrations) are skipped.
  *
  * The write flow (task F3.6) is opt-in on top, and moves $1.00 of test money:
  *
@@ -44,7 +46,9 @@ async function run(actionId: string, input: ActionInput) {
   return res as typeof res & { body: Record<string, unknown> };
 }
 
-const listActions = finix.actions.filter((a) => a.result?.listPath && !a.params.path);
+const listActions = finix.actions.filter(
+  (a) => a.result?.listPath && !a.params.path && a.params.query?.safeParse({ limit: 1 }).success !== false,
+);
 
 describe.skipIf(!enabled)("Finix Sandbox smoke test", () => {
   it("only targets the Sandbox", () => {

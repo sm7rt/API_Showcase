@@ -14,7 +14,7 @@ const WEBHOOK_EXAMPLE = "WHxxxxxxxxxxxxxxxxxxxxxx";
 const SUBSCRIPTION_EXAMPLE = "subscription_cH1tBsoaxDEM1vDwFK4nd";
 
 /** How Finix authenticates to the webhook URL (design §3 Phase B). */
-const webhookAuthentication = z
+export const webhookAuthentication = z
   .discriminatedUnion("type", [
     z.object({ type: z.literal("NONE") }),
     z.object({
@@ -24,6 +24,13 @@ const webhookAuthentication = z
     z.object({ type: z.literal("BEARER"), bearer: z.object({ token: z.string().min(1) }) }),
   ])
   .describe('e.g. {"type": "BASIC", "basic": {"username": "…", "password": "…"}}; leave empty for none');
+
+/** Which events a webhook receives; edited as JSON. */
+export const enabledEvents = z
+  .array(z.object({ entity: z.string().min(1), types: z.array(z.string().min(1)).min(1) }))
+  .min(1)
+  .describe('Leave empty for every event, or e.g. [{"entity": "transfer", "types": ["created", "updated"]}]')
+  .meta({ "x-widget": "json" });
 
 export const webhookActions: ActionDef[] = [
   listAction({
@@ -59,11 +66,7 @@ export const webhookActions: ActionDef[] = [
       body: z.object({
         url: z.url({ protocol: /^https?$/ }).describe("Where Finix sends events, e.g. https://example.com/finix"),
         nickname: z.string().trim().min(1).optional().describe("A name to recognise the webhook by"),
-        enabled_events: z
-          .array(z.object({ entity: z.string().min(1), types: z.array(z.string().min(1)).min(1) }))
-          .min(1)
-          .optional()
-          .describe('Leave empty for every event, or e.g. [{"entity": "transfer", "types": ["created", "updated"]}]'),
+        enabled_events: enabledEvents.optional(),
         authentication: webhookAuthentication.optional(),
       }),
     },
@@ -200,6 +203,16 @@ export const otherActions: ActionDef[] = [
     columns: [ID, ...money, col("merchant_id", "Merchant"), col("parent_transfer_id", "Parent transfer"), CREATED],
     query: listQuery(),
   }),
+  getAction({
+    id: "split_transfers.get",
+    name: "Get a split transfer",
+    description: "Fetch one split transfer by ID.",
+    category: "Transfers",
+    path: "/split_transfers/{split_transfer_id}",
+    param: "split_transfer_id",
+    label: "Split transfer",
+    example: "split_transfer_3PEGDpj4KmWdojHG2fdtaR",
+  }),
   listAction({
     id: "transfer_attempts.list",
     name: "List transfer attempts",
@@ -209,5 +222,15 @@ export const otherActions: ActionDef[] = [
     listKey: "transfer_attempts",
     columns: [ID, col("state", "State"), col("type", "Type"), ...money, col("merchant_id", "Merchant"), col("transfer_id", "Transfer"), CREATED],
     query: listQuery(),
+  }),
+  getAction({
+    id: "transfer_attempts.get",
+    name: "Get a transfer attempt",
+    description: "Fetch one transfer attempt by ID.",
+    category: "Transfers",
+    path: "/transfer_attempts/{transfer_attempt_id}",
+    param: "transfer_attempt_id",
+    label: "Transfer attempt",
+    example: "transfer_attempt_4dXq8FTZhFC3YzaWTrdBbu",
   }),
 ];

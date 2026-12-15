@@ -38,7 +38,8 @@ async function send(req, creds, signal) {
       Authorization: 'Basic ' + btoa(`${creds.username}:${creds.password}`),
       'Finix-Version': '2022-02-01',
       'Content-Type': 'application/json',
-      Accept: 'application/json',
+      // */*: the settlement queue returns 406 for application/json, and downloads are binary.
+      Accept: '*/*',
     },
     body: req.body === undefined ? undefined : JSON.stringify(req.body),
   });
@@ -136,8 +137,8 @@ Bodies checked against the Finix API reference (operation pages under https://do
   - Refunding a capture that hasn't settled yet cancels it: the capture's DEBIT goes to `CANCELED` and the REVERSAL stays `PENDING`.
   - Finix refuses a USD charge (422) when the merchant is not in the USA, or when the merchant has no payout plan set up. These come back as validation errors with Finix's own message.
 - Webhook signing: the create response includes `secret_signing_key`, which the result view shows like any other field. The user is told to store it.
-- Left out on purpose: split transfers, 3-D Secure, card-present (`device`) and Level 2/3 data. They can be added later as further actions.
-- **Permissions:** every action is listed for every key. Finix actions set no `availableTo` rule. When a key's role can't call an endpoint, Finix answers 403. The app returns that response as a `forbidden` result (FINIX-5.3). There is no role table to keep up to date.
+- Left out of Phase B on purpose: split transfers, 3-D Secure, card-present (`device`) and Level 2/3 data. Phase C adds them.
+- **Permissions:** every action is listed for every key. The only `availableTo` rule is Phase C's Sandbox-only raw card actions (FINIX-7.4). When a key's role can't call an endpoint, Finix answers 403. The app returns that response as a `forbidden` result (FINIX-5.3). There is no role table to keep up to date.
 
 ### Phase C: the rest of the API (FINIX-7)
 
@@ -150,7 +151,7 @@ Fields come from the OpenAPI bundle (see [operations.json](operations.json)). `*
 | id | Added fields |
 |---|---|
 | `transfers.create` | `3d_secure_session`, `security_code` (sensitive), `partial_authorization`, `ip_address_v4`, `fee_profile`, `supplemental_fee` (cents); JSON: `split_transfers`, `3d_secure_authentication`, `additional_buyer_charges`, `additional_purchase_data`, `credential_on_file`, `additional_lodging_data`, `additional_motor_vehicle_rental_data` |
-| `authorizations.create` | the same, plus JSON `additional_healthcare_data` and `receipt_options` |
+| `authorizations.create` | the same except `fee_profile`, `supplemental_fee` and `split_transfers` (sale only), plus JSON `additional_healthcare_data` and `receipt_options` |
 | `authorizations.capture` | JSON `split_transfers` |
 | `transfers.refund` | JSON `split_transfers`; `device` (card-present referenced refund) |
 
@@ -259,6 +260,9 @@ Rows that name two ids (`x.list` / `.get`) are two actions. Notes:
 - Odd path parameter names in the reference (`{authorization_id_void_to}`, `{device_id_connection}`, `{payment_instrument_id_verify}`) are aliases of the plain ID. The coverage test compares paths with every `{…}` treated as the same.
 - `sensitive` (CORE-3.7): `number`, `security_code`, `cryptogram`, `account_number`.
 - Card-present and device actions are listed for completeness; they need a Finix terminal to succeed.
+- The client sends `Accept: */*`. The settlement queue answers `application/json` with 406 (checked on the Sandbox, 2026-12-15), and downloads are binary. Finix replies with hal+json either way.
+- Downloads come as `application/octet-stream` with no filename. The client names them from their first bytes (PDF, PNG, JPEG, TIFF, the upload types), e.g. `download.pdf`.
+- List keys the Sandbox could not confirm (no data to list), taken from the reference or its evident intent: `disputes.evidence.list` (`evidences`), `devices.metrics.list` (`device_metrics`; the reference repeats `devices`), `identities.associated.list` (`identities`), `payment_instruments.history.list` (`instrument_history_entries`), `receipts.delivery_attempts.list` (`delivery_attempts`). `disbursement_rules.*` and `gateway_integrations.list` need `linked_to`, so the smoke test skips them.
 
 ## 4. Errors
 
