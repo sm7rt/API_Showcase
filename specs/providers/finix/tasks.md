@@ -29,3 +29,18 @@ Needs: core tasks M1 and M2 (M3 for manual testing in the UI)
 - [x] F3.4 `webhooks.create` and `webhooks.set_enabled`.
 - [x] F3.5 `disputes.accept` and `subscriptions.cancel`.
 - [x] F3.6 Sandbox smoke test for one write flow: create an authorization → capture → refund.
+
+## F4 Phase C: the rest of the API (FINIX-7)
+
+Status: Draft, awaiting approval. Needs core M5. Catalog: [design.md](design.md) §3 Phase C.
+
+- [ ] F4.0 Coverage test against [operations.json](operations.json). It lists the operations still without an action as known gaps; the list must only shrink, and is empty after F4.8. (FINIX-7.1)
+- [ ] F4.1 Multipart upload and file download in the Finix client (`FormData`; binary responses by content type).
+- [ ] F4.2 Payments: the extended `transfers.create`, `authorizations.create` / `.capture`, `transfers.refund`; `transfers.payout`, `.pull`, `.card_present`; 3D Secure sessions; `transfer_attempts.get`, `split_transfers.get`.
+- [ ] F4.3 Payment instruments: the seven create actions (raw card and passthrough Sandbox only, FINIX-7.4), update, verify, verify microdeposits, push-to-card check, history; Apple Pay sessions; instrument associations; microdeposits. (FINIX-7.4, 7.5)
+- [ ] F4.4 Identities and merchants: `identities.create_full`, associated identities, `identities.verify`, `merchants.create`, `.update`, `.terminate`; onboarding and compliance forms.
+- [ ] F4.5 Settlements and money movement: close, entries, fees, transfers, funding attempts, the settlement queue; balances, balance entries and adjustments; fees, fee profiles; disbursement rules.
+- [ ] F4.6 Disputes and files: update, submit, adjustment transfers, evidence (upload, get, update, delete, download); files and external links. (CORE-5.9, 6.8)
+- [ ] F4.7 Devices, gateway integrations, receipts, subscriptions (create, update, balance entries), subscription plans, users, verifications, `webhooks.update`.
+- [ ] F4.8 The coverage test has no gaps left. The Sandbox smoke test runs every new list action that needs no ID. (FINIX-6.3, 7.1)
+

@@ -225,6 +225,27 @@ Validation runs client-side with the JSON Schema through Ajv, and server-side wi
 
 Tabs: **Table** (only for list results), **JSON** (collapsible tree, copy), **Request** (what was sent), **Error** (on failure). A status line shows the badge, HTTP status, duration and request ID. ID links come from `result.links`. History lives in a React context (CORE-6.7) and is cleared on disconnect.
 
+### Files, extra fields and sensitive fields (CORE-3.7, 5.9, 6.8)
+
+Status: Draft, for Finix Phase C. Four additions to `ActionDef`, all optional:
+
+```ts
+/** Body is sent as multipart/form-data instead of JSON. */
+bodyEncoding?: 'json' | 'multipart';
+/** A body key holding an object whose fields are merged into the body's top level,
+    for endpoints with many rarely used fields (e.g. Finix fee profiles). */
+extraBodyField?: string;
+/** Body paths masked to their last 4 characters in the returned request (CORE-3.7). */
+sensitive?: string[];
+/** The response is a file, not JSON (CORE-6.8). */
+download?: true;
+```
+
+- **File field (CORE-5.9).** `x-widget: 'file'` on a string field. The browser reads the picked file and sends `{ name, type, size, data }` with `data` in base64, at most 10 MB. The size is checked in the browser and again on the server. `buildRequest` passes it through unchanged. The provider's `send` builds `FormData` when `bodyEncoding` is `multipart`. The preview and the returned request show `{ name, type, size }` without `data`.
+- **Extra fields.** `buildRequest` merges the `extraBodyField` object into the body and drops the key. It does this in the browser preview and on the server, so both show the same body. A named field wins over the same key in the extra object.
+- **Sensitive fields (CORE-3.7).** After the call, the execute pipeline replaces each `sensitive` path in `result.request.body` with `••••` plus the value's last 4 characters. The log never includes bodies, as before.
+- **Downloads (CORE-6.8).** `RawResponse.file` carries `{ contentType, name?, size, data }` (base64) when the response is not JSON and the action sets `download`. The pipeline refuses files over 10 MB with an `upstream` error. `ActionResult.file` carries the same fields to the browser. The result view shows a **File** tab with type, size and a **Save** button that downloads from a Blob URL.
+
 ## 7. Project layout
 
 ```

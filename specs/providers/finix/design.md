@@ -139,6 +139,127 @@ Bodies checked against the Finix API reference (operation pages under https://do
 - Left out on purpose: split transfers, 3-D Secure, card-present (`device`) and Level 2/3 data. They can be added later as further actions.
 - **Permissions:** every action is listed for every key. Finix actions set no `availableTo` rule. When a key's role can't call an endpoint, Finix answers 403. The app returns that response as a `forbidden` result (FINIX-5.3). There is no role table to keep up to date.
 
+### Phase C: the rest of the API (FINIX-7)
+
+Status: Draft, awaiting approval.
+
+Fields come from the OpenAPI bundle (see [operations.json](operations.json)). `*` = required. "JSON" = a JSON editor validated against the reference schema. Kinds: **R** read, **W** write, **D** destructive. Every list action takes `limit` and the documented filters, with the list key and columns read from the reference response schema.
+
+**Extended Phase B actions** (same ids, more optional fields):
+
+| id | Added fields |
+|---|---|
+| `transfers.create` | `3d_secure_session`, `security_code` (sensitive), `partial_authorization`, `ip_address_v4`, `fee_profile`, `supplemental_fee` (cents); JSON: `split_transfers`, `3d_secure_authentication`, `additional_buyer_charges`, `additional_purchase_data`, `credential_on_file`, `additional_lodging_data`, `additional_motor_vehicle_rental_data` |
+| `authorizations.create` | the same, plus JSON `additional_healthcare_data` and `receipt_options` |
+| `authorizations.capture` | JSON `split_transfers` |
+| `transfers.refund` | JSON `split_transfers`; `device` (card-present referenced refund) |
+
+**New actions** (102):
+
+| Resource | id | Method & path | Kind | Body / notes |
+|---|---|---|---|---|
+| 3D Secure | `three_d_secure_sessions.create` | POST /3d_secure_sessions | W | `amount`*, `currency`*, `merchant_id`*, `payment_instrument_id` or `token_id` (one required), `redirect_url`, `tags` |
+| | `three_d_secure_sessions.get` | GET /3d_secure_sessions/{id} | R | |
+| Balances | `balances.get` | GET /balances/{balance_id} | R | |
+| | `balance_entries.get` | GET /balance_entries/{balance_entry_id} | R | |
+| | `balance_adjustments.list` | GET /balance_adjustments | R | |
+| | `balance_adjustments.create` | POST /balance_adjustments | D | top-up: `amount`*, `currency`* (USD), `description`*, `instrument_id`*, `processor`*, `rail`* (ACH), `type` (TOP_UP), `top_up_config_id`, generated `idempotency_id`, `tags` |
+| Devices | `devices.list` | GET /devices | R | |
+| | `devices.get` | GET /devices/{device_id} | R | `include_connection` (yes/no) also covers "Check Device Connection" |
+| | `devices.update` | PUT /devices/{device_id} | W | `action` (ACTIVATE, CANCEL, DEACTIVATE), JSON `configuration`, `tags` |
+| | `devices.metrics.list` | GET /devices/{device_id}/device_metrics | R | |
+| | `merchants.devices.create` | POST /merchants/{merchant_id}/devices | W | `name`*, `model`* (enum), `serial_number`*, `description`, `integration_mode`, `app_bundle_id`, JSON `configuration`, `tags` |
+| Disbursement rules | `disbursement_rules.list` | GET /disbursement_rules | R | |
+| | `disbursement_rules.usages.list` | GET /disbursement_rules/current_usages | R | |
+| Disputes | `disputes.update_tags` | PUT /disputes/{dispute_id} | W | `tags`* |
+| | `disputes.submit` | POST /disputes/{dispute_id}/submit | W | `note`*, `amount` (cents), `refund` |
+| | `disputes.adjustment_transfers.list` | GET /disputes/{id}/adjustment_transfers | R | |
+| | `disputes.evidence.list` | GET /disputes/{id}/evidence | R | |
+| | `disputes.evidence.upload` | POST /disputes/{id}/evidence | W | multipart `file`* |
+| | `disputes.evidence.get` | GET /disputes/{id}/evidence/{evidence_id} | R | |
+| | `disputes.evidence.update_tags` | PUT /disputes/{id}/evidence/{evidence_id} | W | `tags`* |
+| | `disputes.evidence.delete` | DELETE /disputes/{id}/evidence/{evidence_id} | D | |
+| | `disputes.evidence.download` | GET /disputes/{id}/evidence/{evidence_id}/download | R | download |
+| Fees | `fees.create` | POST /fees | D | custom fee: `merchant`*, `amount`*, `currency`*, `display_name`, `tags`; fixed `fee_type`/`fee_subtype` CUSTOM |
+| | `fees.update_tags` | PUT /fees/{fee_id} | W | `tags`* |
+| | `fee_profiles.list` | GET /fee_profiles | R | |
+| | `fee_profiles.get` | GET /fee_profiles/{id} | R | |
+| | `fee_profiles.create` | POST /fee_profiles | W | `fixed_fee`, `basis_points`, `ach_fixed_fee`, `ach_basis_points`, `dispute_fixed_fee`, `card_cross_border_basis_points`, `ach_credit_return_fixed_fee`, `ach_debit_return_fixed_fee`, `charge_interchange`, `charge_dues_assessments`; the other ~100 fee fields through `extraBodyField` (JSON) |
+| Files | `files.list` / `files.get` | GET /files, /files/{file_id} | R | |
+| | `files.create` | POST /files | W | `type`* (enum), `linked_to`*, `display_name`, `tags` |
+| | `files.upload` | POST /files/{file_id}/upload | W | multipart `file`* |
+| | `files.download` | GET /files/{file_id}/download | R | download |
+| | `files.external_links.list` / `.get` | GET /files/{id}/external_links[/{link_id}] | R | |
+| | `files.external_links.create` | POST /files/{id}/external_links | W | `type`* (DOWNLOAD, UPLOAD, VIEW), `duration`, `tags` |
+| Gateway integrations | `gateway_integrations.list` / `.get` | GET /gateway_integrations[/{id}] | R | |
+| | `gateway_integrations.create` | POST /gateway_integrations | W | `type`* (CYBERSOURCE), `email`, `linked_to`, `tags` |
+| Identities | `identities.create_full` | POST /identities | W | seller, recipient or sender: `type` (BUSINESS, PERSONAL), `identity_roles` (JSON), JSON `entity`*, JSON `additional_underwriting_data`, `tags` |
+| | `identities.associated.list` | GET /identities/{id}/associated_identities | R | |
+| | `identities.associated.create` | POST /identities/{id}/associated_identities | W | JSON `entity`* |
+| | `identities.verify` | POST /identities/{id}/verifications | W | fixed `{}` |
+| Merchants | `merchants.create` | POST /identities/{identity_id}/merchants | W | `processor`* (DUMMY_V1, FINIX_V1), `default_partial_authorization_enabled`, `loan_repayment`, `refunds_disabled`, `tags` |
+| | `merchants.update` | PUT /merchants/{merchant_id} | W | optional switches: `processing_enabled`, `settlement_enabled`, `convenience_charges_enabled`, `rent_surcharges_enabled`, `surcharge_fees_enabled`, `level_two_level_three_data_enabled`, `loan_repayment`, `default_partial_authorization_enabled`, `disbursements_same_day_ach_pull_enabled`, `disbursements_same_day_ach_push_enabled`; `settlement_queue_mode` (MANUAL, UNSET); `tags` |
+| | `merchants.terminate` | PUT /merchants/{merchant_id} | D | fixed `is_terminated: true`; JSON `termination_details`, `tags` |
+| Microdeposits | `microdeposits.list` / `.get` | GET /microdeposits[/{id}] | R | |
+| Onboarding forms | `onboarding_forms.create` | POST /onboarding_forms | W | JSON `merchant_processors`*, `onboarding_data`*, `onboarding_link_details`*; `tags` |
+| | `onboarding_forms.get` | GET /onboarding_forms/{id} | R | |
+| | `onboarding_forms.links.create` | POST /onboarding_forms/{id}/links | W | `return_url`*, `expired_session_url`*, `fee_details_url`*, `terms_of_service_url`*, `expiration_in_minutes`, `merchant_max_transaction_amount`, `merchant_ach_max_transaction_amount` |
+| Compliance forms | `compliance_forms.list` / `.get` | GET /compliance_forms[/{id}] | R | |
+| | `compliance_forms.complete` | PUT /compliance_forms/{id} | W | JSON `pci_saq_a`* |
+| Payment instruments | `payment_instruments.create_card` | POST /payment_instruments | W | **Sandbox only** (FINIX-7.4). Fixed `type: PAYMENT_CARD`; `identity`*, `name`*, `number`* and `security_code` (sensitive), `expiration_month`*, `expiration_year`*, JSON `address`, `account_updater_enabled`, `network_token_enabled`, `tags` |
+| | `payment_instruments.create_from_token` | POST /payment_instruments | W | fixed `type: TOKEN`; `identity`*, `token`*, `name`, `account_updater_enabled`, `network_token_enabled`, `attempt_bank_account_validation_check`, `tags` |
+| | `payment_instruments.create_bank_account` | POST /payment_instruments | W | fixed `type: BANK_ACCOUNT`; US: `identity`*, `account_number`* (sensitive, ≤ 17), `bank_code`* (routing, ≤ 9), `account_type`* (enum), `name`, `attempt_bank_account_validation_check`, `tags` |
+| | `payment_instruments.create_bank_account_ca` | POST /payment_instruments | W | fixed `type: BANK_ACCOUNT`, `country: CAN`, `currency: CAD`; `identity`*, `account_number`* (sensitive), `institution_number`* (≤ 3), `transit_number`* (≤ 5), `account_type`*, `name`, `tags` |
+| | `payment_instruments.create_from_plaid` | POST /payment_instruments | W | fixed `type: BANK_ACCOUNT`, `third_party: PLAID`; `identity`*, `third_party_token`*, `name` |
+| | `payment_instruments.create_wallet` | POST /payment_instruments | W | `type`* (APPLE_PAY, GOOGLE_PAY), `identity`*, `merchant_identity`*, `third_party_token`*, `name`, JSON `address`, `tags` |
+| | `payment_instruments.create_wallet_passthrough` | POST /payment_instruments | W | **Sandbox only**. `type`*, `identity`*, `merchant_identity`*, `number`* (sensitive), `cryptogram`* (sensitive), `expiration_month`, `expiration_year`, `electronic_commerce_indicator_code`, `name`, JSON `address`, `tags` |
+| | `payment_instruments.update` | PUT /payment_instruments/{id} | W | optional: `enabled`, `name`, `expiration_month`, `expiration_year`, `account_updater_enabled`, `network_token_enabled`, JSON `address`, `tags` |
+| | `payment_instruments.verify` | PUT /payment_instruments/{id} | W | CVV, address or name check: fixed `verify_payment_card: true`; `merchant`*, `security_code` (sensitive), JSON `address`, JSON `name_verification_details` |
+| | `payment_instruments.verify_microdeposits` | PUT /payment_instruments/{id} | W | fixed `verify_microdeposits: true`; `verification_code`* |
+| | `payment_instruments.verify_push_to_card` | POST /payment_instruments/{id}/verifications | W | `processor`* (DUMMY_V1, FINIX_V1) |
+| | `payment_instruments.history.list` | GET /payment_instruments/{id}/instrument_history | R | |
+| | `apple_pay_sessions.create` | POST /apple_pay_sessions | W | `merchant_identity`, `domain`, `display_name`, `validation_url` |
+| | `payment_instrument_associations.list` / `.get` | GET /payment_instrument_associations[/{id}] | R | |
+| | `payment_instrument_associations.create` | POST /payment_instrument_associations | W | `merchant_id`*, `payment_instrument_id`*, `tags` |
+| | `payment_instrument_associations.update` | PUT /payment_instrument_associations/{id} | W | `enabled`, `tags` |
+| Receipts | `receipts.create` | POST /receipts | W | `entity_id`*, `send_receipt_to_buyer`*; JSON `requested_delivery_methods`, `items`, `amount_breakdown`, `additional_details`, `customization_details` |
+| | `receipts.get` | GET /receipts/{id} | R | |
+| | `receipts.delivery_attempts.list` | GET /receipts/{id}/delivery_attempts | R | |
+| | `receipts.delivery_attempts.create` | POST /receipts/{id}/delivery_attempts | W | JSON `requested_delivery_methods`* |
+| Settlements | `settlements.close` | PUT /settlements/{id} | D | fixed `action: STOP_ACCRUAL` |
+| | `settlements.entries.list` | GET /settlements/{id}/entries | R | |
+| | `settlements.entries.delete` | DELETE /settlements/{id}/entries | D | JSON `settlement_entry_ids`* (array of IDs) |
+| | `settlements.fees.list` | GET /settlements/{id}/fees | R | |
+| | `settlements.transfers.list` | GET /settlements/{id}/transfers | R | |
+| | `settlements.transfers.delete` | DELETE /settlements/{id}/transfers | D | JSON `transfers`* (array of IDs) |
+| | `settlements.funding_attempts.list` | GET /settlements/{id}/funding_transfer_attempts | R | |
+| | `settlements.funding_attempts.create` | POST /settlements/{id}/funding_transfer_attempts | D | `amount` (cents), `instrument_id` |
+| | `settlement_queue_entries.list` / `.get` | GET /settlement_queue_entries[/{id}] | R | |
+| | `settlement_queue_entries.release` | PUT /settlement_queue_entries | D | fixed `action: RELEASE`; JSON `ids`* |
+| Subscriptions | `subscriptions.create` | POST /subscriptions | D | `linked_to`* (merchant), fixed `linked_type: MERCHANT`, JSON `buyer_details`*; either `subscription_plan_id` or `amount` + `currency` + `billing_interval` + JSON `subscription_details`; `nickname`, `billing_cycle_day`, `start_subscription_at`, `end_subscription_at`, `total_billing_intervals`, `tags` |
+| | `subscriptions.update` | PUT /subscriptions/{id} | W | `amount`, `billing_cycle_day`, `nickname`, `subscription_plan_id`, JSON `buyer_details`, `subscription_details`, `tags` |
+| | `subscriptions.balance_entries.list` | GET /subscriptions/{id}/subscription_balance_entries | R | |
+| | `subscriptions.balance_entries.create` | POST /subscriptions/{id}/subscription_balance_entries | W | fixed `type: CREDIT`; `amount`, `currency` (USD), `description`, `tags` |
+| | `subscriptions.balance_entries.update_tags` | PUT /subscriptions/{id}/subscription_balance_entries/{entry_id} | W | `tags`* |
+| | `subscription_plans.get` | GET /subscription_plans/{id} | R | |
+| | `subscription_plans.create` | POST /subscription_plans | W | `plan_name`*, `amount`*, `currency`* (USD), `billing_interval`*, `linked_to`*, fixed `linked_type: MERCHANT`, JSON `billing_defaults`*, `nickname`, `description`, `default_total_billing_intervals`, JSON `discount_phase_defaults`, `trial_defaults`, `tags` |
+| | `subscription_plans.update` | PUT /subscription_plans/{id} | W | `amount`, `description`, `nickname`, `state` (ACTIVE, INACTIVE), `update_existing_subscriptions`, `tags` |
+| Transfers | `transfers.payout` | POST /transfers | D | push to a card or bank: `destination`*, `amount`*, `currency`*, `operation_key`* (PUSH_TO_CARD, PUSH_TO_ACH, PUSH_TO_SAME_DAY_ACH), `processor` (needed for ACH), `funds_flow_type`, `pull_transfer_id`, generated `idempotency_id`, `tags` |
+| | `transfers.pull` | POST /transfers | D | pull from a card or bank: `source`*, `amount`*, `currency`*, `operation_key`* (PULL_FROM_CARD, PULL_FROM_ACH, PULL_FROM_SAME_DAY_ACH), `processor`, `funds_flow_type`, generated `idempotency_id`, `tags` |
+| | `transfers.card_present` | POST /transfers | D | `device`*, `amount`*, `currency`*, `operation_key`* (CARD_PRESENT_SALE, CARD_PRESENT_UNREFERENCED_REFUND), `identity`, JSON `receipt_options` |
+| | `transfer_attempts.get` | GET /transfer_attempts/{id} | R | |
+| | `split_transfers.get` | GET /split_transfers/{id} | R | |
+| Users | `users.get` | GET /users/{user_id} | R | |
+| | `users.update` | PUT /users/{user_id} | W | `enabled`, `tags` |
+| Verifications | `verifications.get` | GET /verifications/{id} | R | |
+| Webhooks | `webhooks.update` | PUT /webhooks/{webhook_id} | W | `url`, `nickname`, `enabled`, JSON `enabled_events`, `authentication`; `generate_new_secret` with `previous_secret_active_hours` (0–24, required with it) |
+
+Rows that name two ids (`x.list` / `.get`) are two actions. Notes:
+
+- Odd path parameter names in the reference (`{authorization_id_void_to}`, `{device_id_connection}`, `{payment_instrument_id_verify}`) are aliases of the plain ID. The coverage test compares paths with every `{…}` treated as the same.
+- `sensitive` (CORE-3.7): `number`, `security_code`, `cryptogram`, `account_number`.
+- Card-present and device actions are listed for completeness; they need a Finix terminal to succeed.
+
 ## 4. Errors
 
 ```ts
