@@ -14,6 +14,7 @@ const DESTRUCTIVE = [
   "authorizations.void",
   "balance_adjustments.create",
   "disputes.accept",
+  "disputes.evidence.delete",
   "fees.create",
   "merchants.terminate",
   "settlement_queue_entries.release",
@@ -727,5 +728,72 @@ describe("Finix Phase C: settlements, balances and fees (task F4.5)", () => {
       path: "/disbursement_rules/current_usages",
       query: { linked_to: "AP1", limit: "20" },
     });
+  });
+});
+
+describe("Finix Phase C: disputes and files (task F4.6)", () => {
+  const pdf = { name: "receipt.pdf", type: "application/pdf", size: 3, data: "JVBE" };
+  const evidence = { dispute_id: "DI1", evidence_id: "DF1" };
+
+  it("FINIX-7.1 submits a dispute and updates its tags", () => {
+    expect(build("disputes.submit", { path: { dispute_id: "DI1" }, body: { note: "Delivered", amount: 500 } })).toEqual({
+      method: "POST",
+      path: "/disputes/DI1/submit",
+      query: {},
+      body: { note: "Delivered", amount: 500 },
+    });
+    expect(bodyErrors("disputes.submit", {})).toEqual(["note: Invalid input: expected string, received undefined"]);
+    expect(build("disputes.update_tags", { path: { dispute_id: "DI1" }, body: { tags: { case: "7" } } })).toMatchObject({
+      method: "PUT",
+      path: "/disputes/DI1",
+    });
+    expect(build("disputes.adjustment_transfers.list", { path: { dispute_id: "DI1" } }).path).toBe("/disputes/DI1/adjustment_transfers");
+  });
+
+  it("FINIX-7.6 uploads evidence and files as multipart", () => {
+    expect(build("disputes.evidence.upload", { path: { dispute_id: "DI1" }, body: { file: pdf } })).toEqual({
+      method: "POST",
+      path: "/disputes/DI1/evidence",
+      query: {},
+      body: { file: pdf },
+      encoding: "multipart",
+    });
+    expect(build("files.upload", { path: { file_id: "file_1" }, body: { file: pdf } })).toMatchObject({
+      path: "/files/file_1/upload",
+      encoding: "multipart",
+    });
+    expect(bodyErrors("files.upload", { file: { ...pdf, size: 0 } })).toEqual(["file.size: The file is empty"]);
+  });
+
+  it("FINIX-7.6 downloads evidence and files", () => {
+    expect(action("disputes.evidence.download").download).toBe(true);
+    expect(build("disputes.evidence.download", { path: evidence }).path).toBe("/disputes/DI1/evidence/DF1/download");
+    expect(action("files.download").download).toBe(true);
+    expect(build("files.download", { path: { file_id: "file_1" }, query: { stream: true } })).toMatchObject({
+      path: "/files/file_1/download",
+      query: { stream: "true" },
+    });
+  });
+
+  it("FINIX-7.8 deleting evidence is destructive", () => {
+    expect(build("disputes.evidence.delete", { path: evidence })).toEqual({ method: "DELETE", path: "/disputes/DI1/evidence/DF1", query: {} });
+    expect(action("disputes.evidence.delete").kind).toBe("destructive");
+    expect(build("disputes.evidence.get", { path: evidence }).path).toBe("/disputes/DI1/evidence/DF1");
+    expect(build("disputes.evidence.update_tags", { path: evidence, body: { tags: {} } }).method).toBe("PUT");
+  });
+
+  it("FINIX-7.1 creates files and external links", () => {
+    const body = { type: "PASSPORT", linked_to: "MU1", display_name: "Passport" };
+    expect(build("files.create", { body })).toEqual({ method: "POST", path: "/files", query: {}, body });
+    expect(bodyErrors("files.create", { ...body, type: "SELFIE" })[0]).toMatch(/^type: /);
+    expect(build("files.external_links.create", { path: { file_id: "file_1" }, body: { type: "VIEW", duration: 30 } })).toEqual({
+      method: "POST",
+      path: "/files/file_1/external_links",
+      query: {},
+      body: { type: "VIEW", duration: 30 },
+    });
+    expect(build("files.external_links.get", { path: { file_id: "file_1", external_link_id: "link_1" } }).path).toBe(
+      "/files/file_1/external_links/link_1",
+    );
   });
 });

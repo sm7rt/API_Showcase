@@ -1,4 +1,5 @@
 import type { ActionDef } from "@/core/provider";
+import { disputeExtraActions, fileActions } from "./documents";
 import { withLinks } from "./links";
 import {
   balanceExtraActions,
@@ -31,6 +32,8 @@ export const finixActions: ActionDef[] = withLinks([
   ...settlementWriteActions,
   ...settlementQueueActions,
   ...disputeActions,
+  ...disputeExtraActions,
+  ...fileActions,
   ...webhookActions,
   ...feeActions,
   ...feeWriteActions,
