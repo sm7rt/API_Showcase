@@ -70,9 +70,14 @@ describe("checkProvider", () => {
     expect(problemsFor(action)).toContainEqual(expect.stringContaining("params.query must be z.object()"));
   });
 
-  it("CORE-7.4 rejects list hints on non-GET actions", () => {
-    const action = base({ method: "POST", path: "/x", params: {}, result: { listPath: "items" } });
-    expect(problemsFor(action)).toContainEqual(expect.stringContaining("only for GET actions"));
+  it("CORE-7.4 rejects list hints on actions that change data", () => {
+    const action = base({ kind: "write", method: "POST", path: "/x", params: {}, result: { listPath: "items" } });
+    expect(problemsFor(action)).toContainEqual(expect.stringContaining("only for read actions"));
+  });
+
+  it("CORE-6.10 accepts list hints on a read-only query served over POST", () => {
+    const action = base({ method: "POST", path: "/x", params: {}, result: { listPath: "items", pagination: "cursor" } });
+    expect(problemsFor(action)).toEqual([]);
   });
 
   it("CORE-7.4 rejects columns without listPath", () => {
