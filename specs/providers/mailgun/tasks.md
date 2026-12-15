@@ -5,7 +5,7 @@ Status: Approved 2026-12-15
 ## M1 Phase A, read-only (branch `feat/mailgun-m1-read`, needs core 7.1 and 7.2)
 
 - [x] M1.1 Credentials, regions and help text. (MG-1.1–1.4, 2.5)
-- [ ] M1.2 Client: Basic auth, region hosts, query and JSON bodies. (MG-1.3, 1.5)
+- [x] M1.2 Client: Basic auth, region hosts, query and JSON bodies. (MG-1.3, 1.5)
 - [ ] M1.3 Errors, and verification through `GET /v4/domains?limit=1`. (MG-2, MG-5)
 - [ ] M1.4 Paging: link, skip and token, with tests that a foreign link is dropped. (MG-4.2, 4.3)
 - [ ] M1.5 Register the provider with its logo. Coverage test against `operations.json`, with known gaps that only shrink. (MG-3.1)
