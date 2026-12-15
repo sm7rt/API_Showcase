@@ -7,32 +7,35 @@ import { CREATED, ID, col, getAction, idParam, listAction } from "./builders";
 const IDENTITY_EXAMPLE = "ID6RT5wY4upY7TCff9WsKqSw";
 const MERCHANT_EXAMPLE = "MUcKVG6tSKCH64P3XXx5cYFu";
 
-const text = (max: number, description: string) => z.string().trim().min(1).max(max).describe(description);
+const text = (max: number, description?: string) => {
+  const schema = z.string().trim().min(1).max(max);
+  return description ? schema.describe(description) : schema;
+};
 
 /** Finix's shared address; when given, everything but line2 is required (design §3 Phase B). */
 const personalAddress = z
   .object({
     line1: text(35, "Street address"),
     line2: text(35, "Apartment, suite, unit").optional(),
-    city: text(20, "City"),
+    city: text(20),
     region: z
       .string()
       .trim()
       .regex(/^[A-Z]{2}$/, { error: "Use the 2-letter code, e.g. CA" })
       .describe("2-letter state or province code, e.g. CA"),
-    postal_code: text(7, "Postal code"),
+    postal_code: text(7),
     country: z
       .string()
       .trim()
       .regex(/^[A-Z]{3}$/, { error: "Use the 3-letter ISO code, e.g. USA" })
       .describe("3-letter ISO country code, e.g. USA or CAN"),
   })
-  .describe("Home address");
+  .describe("Optional. If you fill in any of it, the fields marked * are needed.");
 
 /** A buyer's details. Finix accepts an empty entity for a buyer. */
 const buyerEntity = z.object({
-  first_name: text(20, "First name").optional(),
-  last_name: text(20, "Last name").optional(),
+  first_name: text(20, "Up to 20 characters").optional(),
+  last_name: text(20, "Up to 20 characters").optional(),
   email: z.email().max(100).describe("Email address").optional(),
   phone: z
     .string()
