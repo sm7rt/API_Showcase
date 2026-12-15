@@ -17,6 +17,8 @@ export interface ActionSummary {
   method: HttpMethod;
   path: string;
   params: { path?: JsonSchema; query?: JsonSchema; body?: JsonSchema };
+  /** Shown in the request preview; never editable. */
+  fixedBody?: Record<string, unknown>;
   result?: ActionResultHints;
   availability: Availability;
 }
@@ -37,6 +39,7 @@ export function summarizeAction(action: ActionDef, session: SessionInfo): Action
     method: action.method,
     path: action.path,
     params,
+    ...(action.fixedBody ? { fixedBody: action.fixedBody } : {}),
     ...(action.result ? { result: action.result } : {}),
     availability: action.availableTo ? action.availableTo(session) : { ok: true },
   };

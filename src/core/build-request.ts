@@ -16,7 +16,7 @@ export function pathPlaceholders(template: string): string[] {
 }
 
 /** What buildRequest needs from an action: an ActionDef on the server, or its summary in the browser. */
-export type RequestTemplate = Pick<ActionDef, "method" | "path"> & { params: { body?: unknown } };
+export type RequestTemplate = Pick<ActionDef, "method" | "path" | "fixedBody"> & { params: { body?: unknown } };
 
 /**
  * Builds the provider request for an action from already-validated input (CORE-5.4).
@@ -28,10 +28,17 @@ export function buildRequest(action: RequestTemplate, input: ActionInput = {}): 
     path: fillPath(action.path, input.path ?? {}),
     query: serializeQuery(input.query ?? {}),
   };
-  if (action.params.body && input.body !== undefined) {
+  if (action.fixedBody) {
+    const own = action.params.body && isPlainObject(input.body) ? input.body : {};
+    request.body = { ...own, ...action.fixedBody };
+  } else if (action.params.body && input.body !== undefined) {
     request.body = input.body;
   }
   return request;
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function fillPath(template: string, values: Record<string, unknown>): string {

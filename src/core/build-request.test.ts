@@ -87,6 +87,24 @@ describe("buildRequest", () => {
     expect(buildRequest(a, { body: { name: "x" } })).not.toHaveProperty("body");
   });
 
+  it("CORE-5.4 merges fixedBody over the user's body, and the fixed values win", () => {
+    const a = action({
+      method: "PUT",
+      path: "/holds/{thing_id}",
+      params: { path: z.object({ thing_id: z.string() }), body: z.object({ note: z.string() }) },
+      fixedBody: { void_me: true },
+    });
+    expect(buildRequest(a, { path: { thing_id: "AU1" }, body: { note: "x", void_me: false } }).body).toEqual({
+      note: "x",
+      void_me: true,
+    });
+  });
+
+  it("CORE-5.4 sends fixedBody alone when the action has no body schema", () => {
+    const a = action({ method: "POST", path: "/things/{thing_id}/checks", fixedBody: {} });
+    expect(buildRequest(a, { path: { thing_id: "TH1" }, body: { sneaky: 1 } }).body).toEqual({});
+  });
+
   it("does not mutate the input", () => {
     const input = Object.freeze({ path: Object.freeze({ thing_id: "TH1" }) });
     expect(() => buildRequest(action(), input)).not.toThrow();

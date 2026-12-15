@@ -3,7 +3,7 @@ import { z } from "zod";
 import { FAKE_GOOD_CREDENTIALS, createFakeProvider, fakeActions } from "@/core/testing/fake-provider";
 import { IDLE_TIMEOUT_MS } from "../session";
 import { apiRequest, cookieFrom, testDeps } from "../testing";
-import { listActions } from "./actions";
+import { listActions, summarizeAction } from "./actions";
 import { startSession } from "./session";
 
 async function connect(t: ReturnType<typeof testDeps>) {
@@ -13,6 +13,23 @@ async function connect(t: ReturnType<typeof testDeps>) {
   );
   return cookieFrom(res);
 }
+
+describe("summarizeAction", () => {
+  const info = { environment: "test", label: "x", attributes: {} };
+  const base = fakeActions.find((a) => a.id === "things.create")!;
+
+  it("CORE-5.4 passes fixedBody through for the request preview", () => {
+    expect(summarizeAction({ ...base, fixedBody: { void_me: true } }, info).fixedBody).toEqual({ void_me: true });
+    expect(summarizeAction(base, info)).not.toHaveProperty("fixedBody");
+  });
+
+  it("CORE-5.1 keeps the x-generate hint in the JSON Schema", () => {
+    const action = { ...base, params: { body: z.object({ idempotency_id: z.string().meta({ "x-generate": "uuid" }) }) } };
+    expect(summarizeAction(action, info).params.body).toMatchObject({
+      properties: { idempotency_id: { type: "string", "x-generate": "uuid" } },
+    });
+  });
+});
 
 describe("GET /api/providers/:id/actions", () => {
   it("CORE-4.1 CORE-4.2 lists every action with kind, method, path and JSON Schema params", async () => {

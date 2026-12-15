@@ -42,6 +42,8 @@ export interface FieldSpec {
   unit?: string;
   /** For kind "object". */
   fields?: FieldSpec[];
+  /** "uuid": prefill with a new random UUID (x-generate). */
+  generate?: "uuid";
 }
 
 /** What a field holds while the user edits it. */
@@ -66,6 +68,7 @@ function fieldOf(name: string, prop: JsonSchema, required: boolean, depth: numbe
   if (typeof prop["x-unit"] === "string") base.unit = prop["x-unit"];
   if (typeof prop.minimum === "number") base.minimum = prop.minimum;
   if (typeof prop.maximum === "number") base.maximum = prop.maximum;
+  if (prop["x-generate"] === "uuid") base.generate = "uuid";
 
   if (prop["x-widget"] === "json" || prop.anyOf || prop.oneOf) return base;
   if (Array.isArray(prop.enum) && prop.enum.every((v) => typeof v === "string")) {
@@ -108,6 +111,7 @@ export function initialValues(fields: FieldSpec[], prefill: Record<string, strin
   const values: FormValues = {};
   for (const f of fields) {
     if (prefill[f.name] !== undefined) values[f.name] = prefill[f.name];
+    else if (f.generate === "uuid") values[f.name] = crypto.randomUUID();
     else if (f.kind === "object") values[f.name] = initialValues(f.fields ?? []);
     else if (f.kind === "keyvalue") values[f.name] = [];
     else if (f.kind === "boolean" && f.required) values[f.name] = f.default === true;

@@ -90,6 +90,15 @@ describe("initialValues and toInput", () => {
     expect(values).toMatchObject({ name: "TR1", limit: "20", tags: [], address: { city: undefined } });
   });
 
+  it("CORE-5.1 prefills x-generate: uuid fields with a new UUID each time", () => {
+    const generated = fieldsOf({ type: "object", properties: { idempotency_id: { type: "string", "x-generate": "uuid" } } });
+    expect(generated[0].generate).toBe("uuid");
+    const first = initialValues(generated).idempotency_id;
+    expect(first).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    expect(initialValues(generated).idempotency_id).not.toBe(first);
+    expect(initialValues(generated, { idempotency_id: "mine" }).idempotency_id).toBe("mine");
+  });
+
   it("CORE-5.2 converts edited values to typed input and drops empty optional fields", () => {
     const values = {
       ...initialValues(fields),
