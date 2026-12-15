@@ -148,7 +148,7 @@ Each is optional, and Finix is unaffected. See core [design.md §6](../../core/d
 
 ### Multi-line fields and labels (MG-3.8)
 
-Status: Draft. Needs core M8.
+Status: Approved 2026-12-15. Needs core M8.
 
 | Multi-line field | Actions |
 |---|---|

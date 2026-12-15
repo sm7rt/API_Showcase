@@ -78,8 +78,8 @@ There are no app accounts in v1. Anyone who can open the app can use it with the
 8. THE SYSTEM SHALL give up on a provider call after 60 seconds and report a timeout.
 9. THE SYSTEM SHALL support a file field: the user picks a file (at most 10 MB), and the action sends it as `multipart/form-data`.
 11. WHERE an API expects `application/x-www-form-urlencoded` THE SYSTEM SHALL let an action send its body that way.
-12. *(Draft)* WHERE an action marks a text field as multi-line THE SYSTEM SHALL show a multi-line text box, and SHALL send the text as typed, including line breaks, indentation and spaces at either end. A box holding only blank space counts as empty.
-13. *(Draft)* WHERE an action gives a field a display name THE SYSTEM SHALL use it as the field's label. Otherwise the label is made from the parameter's name, as now.
+12. WHERE an action marks a text field as multi-line THE SYSTEM SHALL show a multi-line text box, and SHALL send the text as typed, including line breaks, indentation and spaces at either end. A box holding only blank space counts as empty.
+13. WHERE an action gives a field a display name THE SYSTEM SHALL use it as the field's label. Otherwise the label is made from the parameter's name, as now.
 
 ## CORE-6 See results
 

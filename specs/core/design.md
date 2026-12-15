@@ -264,7 +264,7 @@ bodyEncoding?: 'json' | 'multipart' | 'form';
 
 ### Multi-line text and field labels (CORE-5.12, 5.13)
 
-Status: Draft, for Mailgun. `ActionDef` and the provider interface don't change; both additions are metadata on a Zod field:
+Status: Approved 2026-12-15, for Mailgun. `ActionDef` and the provider interface don't change; both additions are metadata on a Zod field:
 
 ```ts
 text: z.string().refine((s) => s.trim() !== "").optional()
