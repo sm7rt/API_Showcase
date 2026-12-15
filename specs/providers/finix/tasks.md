@@ -34,7 +34,7 @@ Needs: core tasks M1 and M2 (M3 for manual testing in the UI)
 
 Status: Approved 2026-12-15. Needs core M5. Catalog: [design.md](design.md) §3 Phase C.
 
-- [ ] F4.0 Coverage test against [operations.json](operations.json). It lists the operations still without an action as known gaps; the list must only shrink, and is empty after F4.8. (FINIX-7.1)
+- [x] F4.0 Coverage test against [operations.json](operations.json). It lists the operations still without an action as known gaps; the list must only shrink, and is empty after F4.8. (FINIX-7.1)
 - [x] F4.1 Multipart upload and file download in the Finix client (`FormData`; binary responses by content type).
 - [ ] F4.2 Payments: the extended `transfers.create`, `authorizations.create` / `.capture`, `transfers.refund`; `transfers.payout`, `.pull`, `.card_present`; 3D Secure sessions; `transfer_attempts.get`, `split_transfers.get`.
 - [ ] F4.3 Payment instruments: the seven create actions (raw card and passthrough Sandbox only, FINIX-7.4), update, verify, verify microdeposits, push-to-card check, history; Apple Pay sessions; instrument associations; microdeposits. (FINIX-7.4, 7.5)
