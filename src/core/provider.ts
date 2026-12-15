@@ -173,8 +173,8 @@ export interface Provider<C extends Credentials = Credentials> {
   /** Adds base URL, auth and headers, performs the call. Throws on network failure. */
   send(req: ProviderRequest, creds: C, signal: AbortSignal): Promise<RawResponse>;
   normalizeError(res: RawResponse, session: SessionInfo): NormalizedError;
-  /** CORE-6.4 */
-  nextCursor?(res: RawResponse): { next?: string; prev?: string };
+  /** CORE-6.4. `req` is the request as sent, for APIs that page by offset. */
+  nextCursor?(res: RawResponse, req: ProviderRequest): { next?: string; prev?: string };
   applyCursor?(req: ProviderRequest, cursor: Cursor): ProviderRequest;
   /** Values to redact from anything that leaves the server (CORE-3.4). */
   secretsOf(creds: C): string[];

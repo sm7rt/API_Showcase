@@ -80,6 +80,7 @@ export interface FakeProviderOptions {
   /** Responds to a request; defaults to 200 with an empty body. */
   respond?: (req: ProviderRequest) => RawResponse | Promise<RawResponse>;
   actions?: ActionDef[];
+  nextCursor?: Provider["nextCursor"];
 }
 
 export function createFakeProvider(options: FakeProviderOptions = {}): Provider<FakeCredentials> {
@@ -119,7 +120,7 @@ export function createFakeProvider(options: FakeProviderOptions = {}): Provider<
     normalizeError(res): NormalizedError {
       return { category: categoryForStatus(res.status), messages: [`HTTP ${res.status}`], raw: res.body };
     },
-    nextCursor: (res) => ({ next: (res.body as { next?: string } | null)?.next }),
+    nextCursor: options.nextCursor ?? ((res) => ({ next: (res.body as { next?: string } | null)?.next })),
     applyCursor: (req, cursor) => ({
       ...req,
       query: { ...req.query, ...(cursor.after ? { after: cursor.after } : {}) },

@@ -56,6 +56,6 @@ Status: Approved 2026-12-15. Design: [design.md](design.md) §6 "Files, extra fi
 
 Status: Approved 2026-12-15. Design: [design.md](design.md) §6. M6 is taken by the FizTrade draft. Branch `feat/core-m7-queries`.
 
-- [ ] 7.1 The registry check allows list hints on every `read` action. (CORE-6.10)
-- [ ] 7.2 `nextCursor` receives the request. (CORE-6.4)
+- [x] 7.1 The registry check allows list hints on every `read` action. (CORE-6.10)
+- [x] 7.2 `nextCursor` receives the request. (CORE-6.4)
 - [ ] 7.3 `bodyEncoding: 'form'`, for Mailgun Phase B. (CORE-5.11)

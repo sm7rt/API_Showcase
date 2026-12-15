@@ -77,7 +77,8 @@ function checkAction(action: ActionDef, byId: Map<string, ActionDef>): string[] 
   const result = action.result;
   if (result) {
     const listHints = result.listPath !== undefined || result.columns !== undefined || result.pagination !== undefined;
-    if (listHints && action.method !== "GET") problems.push("listPath, columns and pagination are only for GET actions");
+    // CORE-6.10: a read may be a query served over POST, so the kind decides, not the method.
+    if (listHints && action.kind !== "read") problems.push("listPath, columns and pagination are only for read actions");
     if ((result.columns || result.pagination) && !result.listPath) problems.push("columns and pagination need listPath");
     for (const link of result.links ?? []) {
       const target = byId.get(link.actionId);
