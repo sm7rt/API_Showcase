@@ -155,7 +155,9 @@ function Runner({
     }
     if (handleApiError(res.error)) return;
     if (res.error.fields) setErrors(res.error.fields);
-    setFailure(res.error.message);
+    // Errors about a whole section (e.g. "change at least one field") belong to no field.
+    const general = SECTIONS.flatMap((section) => res.error.fields?.[section] ?? []);
+    setFailure([res.error.message, ...general].join(" "));
   }
 
   function submit(event: FormEvent) {
