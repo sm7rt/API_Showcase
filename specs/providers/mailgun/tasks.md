@@ -12,7 +12,7 @@ Status: Approved 2026-12-15
 - [x] M1.6 Domains, webhooks, tracking, domain keys, messages, queues. (MG-3.2, 4.1, 4.4)
 - [x] M1.7 Events, logs, metrics, tags, bounce classification. (MG-3.2)
 - [x] M1.8 Suppressions, routes, mailing lists, templates, forwards. (MG-3.2)
-- [ ] M1.9 IPs, IP pools, dynamic pools, warmup, alerts, limits. (MG-3.2)
+- [x] M1.9 IPs, IP pools, dynamic pools, warmup, alerts, limits. (MG-3.2)
 - [ ] M1.10 Account, subaccounts, keys, credentials, users, IP allowlist. No Phase A gaps left. (MG-3.1, 3.2)
 - [ ] M1.11 Opt-in smoke test; `.env.example` and README. With a real key, settle design §6. (MG-7.2) The test is written but has not run yet: it needs a key.
 
