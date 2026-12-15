@@ -23,7 +23,7 @@ describe("Finix client", () => {
     expect(seen?.headers.get("authorization")).toBe(`Basic ${Buffer.from("USabc:pw:1").toString("base64")}`);
     expect(seen?.headers.get("finix-version")).toBe(FINIX_VERSION);
     expect(FINIX_VERSION).toBe("2022-02-01");
-    expect(seen?.headers.get("accept")).toBe("application/json");
+    expect(seen?.headers.get("accept")).toBe("*/*");
     expect(seen?.headers.get("content-type")).toBe("application/json");
   });
 
@@ -162,6 +162,22 @@ describe("Finix client: files (FINIX-7.6)", () => {
     const res = await send({ method: "GET", path: "/files/FILE_1/download", query: {} }, SANDBOX, signal());
     expect(res.body).toBeNull();
     expect(res.file).toEqual({ name: "statement.pdf", type: "application/pdf", size: 3, data: "AQID" });
+  });
+
+  it("FINIX-7.6 names an untyped download from its contents, as the Sandbox serves files", async () => {
+    const pdf = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d]);
+    server.use(
+      http.get("https://finix.sandbox-payments-api.com/files/FILE_3/download", () =>
+        new HttpResponse(pdf, { headers: { "content-type": "application/octet-stream", "content-disposition": "inline;" } }),
+      ),
+      http.get("https://finix.sandbox-payments-api.com/files/FILE_4/download", () =>
+        new HttpResponse(new Uint8Array([1, 2]), { headers: { "content-type": "application/octet-stream" } }),
+      ),
+    );
+    const res = await send({ method: "GET", path: "/files/FILE_3/download", query: {} }, SANDBOX, signal());
+    expect(res.file).toMatchObject({ name: "download.pdf", type: "application/pdf", size: 5 });
+    const unknown = await send({ method: "GET", path: "/files/FILE_4/download", query: {} }, SANDBOX, signal());
+    expect(unknown.file).toMatchObject({ name: "download", type: "application/octet-stream" });
   });
 
   it("FINIX-4.5 still parses Finix's vendor JSON type, and an error body, as JSON", async () => {

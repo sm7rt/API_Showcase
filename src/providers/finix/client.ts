@@ -22,7 +22,9 @@ export async function send(req: ProviderRequest, creds: FinixCredentials, signal
   const headers: Record<string, string> = {
     Authorization: `Basic ${basicAuth(creds)}`,
     "Finix-Version": FINIX_VERSION,
-    Accept: "application/json",
+    // Not application/json: the settlement queue answers that with 406, and
+    // downloads are binary. Finix sends JSON (hal+json) either way.
+    Accept: "*/*",
   };
   // For multipart, fetch sets Content-Type itself, with the boundary.
   if (!multipart) headers["Content-Type"] = "application/json";
@@ -79,10 +81,30 @@ async function readBody(res: Response): Promise<{ body: unknown; file?: FileValu
       if (type.includes("json") || !type) return { body: null };
     }
   }
+  const name = fileName(res.headers.get("content-disposition"));
+  const sniffed = type === "application/octet-stream" || !type ? sniff(bytes) : undefined;
   return {
     body: null,
-    file: { name: fileName(res.headers.get("content-disposition")), type, size: bytes.length, data: bytes.toString("base64") },
+    file: {
+      name: sniffed && !/\.[a-z0-9]+$/i.test(name) ? `${name}.${sniffed.ext}` : name,
+      type: sniffed?.type ?? type,
+      size: bytes.length,
+      data: bytes.toString("base64"),
+    },
   };
+}
+
+/** Finix serves files as application/octet-stream with no filename; uploads are only JPG, PNG, PDF or TIFF. */
+const SIGNATURES: { magic: number[]; type: string; ext: string }[] = [
+  { magic: [0x25, 0x50, 0x44, 0x46], type: "application/pdf", ext: "pdf" },
+  { magic: [0x89, 0x50, 0x4e, 0x47], type: "image/png", ext: "png" },
+  { magic: [0xff, 0xd8, 0xff], type: "image/jpeg", ext: "jpg" },
+  { magic: [0x49, 0x49, 0x2a, 0x00], type: "image/tiff", ext: "tiff" },
+  { magic: [0x4d, 0x4d, 0x00, 0x2a], type: "image/tiff", ext: "tiff" },
+];
+
+function sniff(bytes: Buffer): { type: string; ext: string } | undefined {
+  return SIGNATURES.find((s) => s.magic.every((b, i) => bytes[i] === b));
 }
 
 /** The filename from Content-Disposition, or "download". */
