@@ -10,7 +10,10 @@
  *
  *   FINIX_SANDBOX_WRITES=1 FINIX_SANDBOX_MERCHANT=MU… FINIX_SANDBOX_SOURCE=PI… npm run test:smoke
  *
- * SOURCE is a card payment instrument the merchant can charge.
+ * SOURCE is a card payment instrument the merchant can charge. With the public
+ * Sandbox keys from the Finix docs, the docs' own example pair works:
+ * MERCHANT=MUfUoWEk3MBJ9m5cCnggfKMf, SOURCE=PIjkxmtZreJ3TTGE3BciARnf. Many other
+ * Sandbox merchants refuse with 422 (not in the USA for USD, or no payout plan).
  */
 import { describe, expect, it } from "vitest";
 import { buildRequest } from "@/core/build-request";
