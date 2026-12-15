@@ -2,7 +2,7 @@ import type { ActionDef } from "@/core/provider";
 import { withLinks } from "./links";
 import { disputeActions, paymentInstrumentActions, settlementActions } from "./funds";
 import { instrumentAssociationActions, instrumentWriteActions, microdepositActions } from "./instruments";
-import { identityActions, merchantActions, verificationActions } from "./onboarding";
+import { complianceFormActions, identityActions, merchantActions, onboardingFormActions, verificationActions } from "./onboarding";
 import { authorizationActions, threeDSecureActions, transferActions } from "./payments";
 import { balanceActions, feeActions, otherActions, subscriptionActions, webhookActions } from "./platform";
 
@@ -14,6 +14,8 @@ export const finixActions: ActionDef[] = withLinks([
   ...identityActions,
   ...merchantActions,
   ...verificationActions,
+  ...onboardingFormActions,
+  ...complianceFormActions,
   ...paymentInstrumentActions,
   ...instrumentWriteActions,
   ...instrumentAssociationActions,

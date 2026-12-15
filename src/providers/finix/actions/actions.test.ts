@@ -13,6 +13,7 @@ const DESTRUCTIVE = [
   "authorizations.capture",
   "authorizations.void",
   "disputes.accept",
+  "merchants.terminate",
   "subscriptions.cancel",
   "transfers.card_present",
   "transfers.create",
@@ -556,5 +557,88 @@ describe("Finix Phase C: payment instruments (task F4.3)", () => {
     ).toMatchObject({ method: "PUT", path: "/payment_instrument_associations/pia_1", body: { enabled: false } });
     expect(build("payment_instrument_associations.list", { query: { merchant_id: "MU1" } }).query).toMatchObject({ merchant_id: "MU1" });
     expect(build("microdeposits.get", { path: { microdeposit_id: "md_1" } }).path).toBe("/microdeposits/md_1");
+  });
+});
+
+describe("Finix Phase C: identities and merchants (task F4.4)", () => {
+  it("FINIX-7.1 creates a seller identity from JSON entity and underwriting data", () => {
+    const body = {
+      type: "BUSINESS",
+      identity_roles: ["SELLER"],
+      entity: { business_name: "Petes Pizza" },
+      additional_underwriting_data: { annual_ach_volume: 200000 },
+    };
+    expect(build("identities.create_full", { body })).toEqual({ method: "POST", path: "/identities", query: {}, body });
+    expect(bodyErrors("identities.create_full", { type: "BUSINESS" })).toEqual(["entity: Invalid input: expected record, received undefined"]);
+    const schema = z.toJSONSchema(action("identities.create_full").params.body!, { io: "input" }) as { properties: Record<string, object> };
+    expect(schema.properties.entity).toMatchObject({ "x-widget": "json" });
+  });
+
+  it("FINIX-7.1 associated identities and identity verification", () => {
+    const path = { identity_id: "ID1" };
+    expect(build("identities.associated.list", { path }).path).toBe("/identities/ID1/associated_identities");
+    expect(build("identities.associated.create", { path, body: { entity: { first_name: "Jo" } } })).toMatchObject({
+      method: "POST",
+      path: "/identities/ID1/associated_identities",
+      body: { entity: { first_name: "Jo" } },
+    });
+    expect(build("identities.verify", { path })).toEqual({ method: "POST", path: "/identities/ID1/verifications", query: {}, body: {} });
+  });
+
+  it("FINIX-7.1 creates and updates a merchant", () => {
+    expect(build("merchants.create", { path: { identity_id: "ID1" }, body: { processor: "DUMMY_V1", refunds_disabled: true } })).toEqual({
+      method: "POST",
+      path: "/identities/ID1/merchants",
+      query: {},
+      body: { processor: "DUMMY_V1", refunds_disabled: true },
+    });
+    const path = { merchant_id: "MU1" };
+    expect(build("merchants.update", { path, body: { settlement_queue_mode: "MANUAL" } })).toEqual({
+      method: "PUT",
+      path: "/merchants/MU1",
+      query: {},
+      body: { settlement_queue_mode: "MANUAL" },
+    });
+    expect(bodyErrors("merchants.update", {})).toEqual([": Change at least one field"]);
+    expect(action("merchants.update").params.body).not.toHaveProperty("shape.is_terminated");
+  });
+
+  it("FINIX-7.8 terminating a merchant is destructive and always sends is_terminated", () => {
+    expect(action("merchants.terminate").kind).toBe("destructive");
+    expect(build("merchants.terminate", { path: { merchant_id: "MU1" }, body: { is_terminated: false } }).body).toEqual({ is_terminated: true });
+  });
+
+  it("FINIX-7.1 onboarding forms and their links", () => {
+    const body = {
+      merchant_processors: [{ processor: "DUMMY_V1" }],
+      onboarding_data: { entity: {} },
+      onboarding_link_details: { return_url: "https://example.com" },
+    };
+    expect(build("onboarding_forms.create", { body })).toEqual({ method: "POST", path: "/onboarding_forms", query: {}, body });
+    const link = {
+      return_url: "https://example.com/done",
+      expired_session_url: "https://example.com/expired",
+      fee_details_url: "https://example.com/fees",
+      terms_of_service_url: "https://example.com/terms",
+    };
+    expect(build("onboarding_forms.links.create", { path: { onboarding_form_id: "obf_1" }, body: link })).toEqual({
+      method: "POST",
+      path: "/onboarding_forms/obf_1/links",
+      query: {},
+      body: link,
+    });
+    expect(build("onboarding_forms.get", { path: { onboarding_form_id: "obf_1" } }).path).toBe("/onboarding_forms/obf_1");
+  });
+
+  it("FINIX-7.1 lists, gets and completes compliance forms", () => {
+    expect(build("compliance_forms.list", { query: { state: "INCOMPLETE" } }).query).toMatchObject({ state: "INCOMPLETE" });
+    expect(build("compliance_forms.get", { path: { compliance_form_id: "cf_1" } }).path).toBe("/compliance_forms/cf_1");
+    const body = { pci_saq_a: { name: "Jo Smith", title: "CEO" } };
+    expect(build("compliance_forms.complete", { path: { compliance_form_id: "cf_1" }, body })).toEqual({
+      method: "PUT",
+      path: "/compliance_forms/cf_1",
+      query: {},
+      body,
+    });
   });
 });
