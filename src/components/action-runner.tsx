@@ -63,7 +63,7 @@ export function collectInput(
 }
 
 export function ActionRunner({ actionId }: { actionId: string }) {
-  const { provider, info, actions, handleApiError } = useSession();
+  const { provider, info, actions, handleApiError, recordRun } = useSession();
   const action = actions.find((a) => a.id === actionId);
   if (!action) {
     return (
@@ -87,6 +87,7 @@ export function ActionRunner({ actionId }: { actionId: string }) {
       providerId={provider.id}
       environment={env}
       handleApiError={handleApiError}
+      recordRun={recordRun}
     />
   );
 }
@@ -96,11 +97,13 @@ function Runner({
   providerId,
   environment,
   handleApiError,
+  recordRun,
 }: {
   action: ActionSummary;
   providerId: string;
   environment: { id: string; label: string; production: boolean };
   handleApiError: ReturnType<typeof useSession>["handleApiError"];
+  recordRun: ReturnType<typeof useSession>["recordRun"];
 }) {
   const searchParams = useSearchParams();
   const fields = useMemo(
@@ -147,6 +150,7 @@ function Runner({
     if (res.ok) {
       setResult(res.data);
       setPages(nextPages);
+      recordRun({ actionId: action.id, actionName: action.name, result: res.data });
       return;
     }
     if (handleApiError(res.error)) return;

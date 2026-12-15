@@ -1,10 +1,11 @@
 "use client";
 
-/** CORE-2.6, 2.7: provider, environment, masked identity and Disconnect. */
+/** CORE-2.6, 2.7: provider, environment, masked identity, history (CORE-6.7) and Disconnect. */
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { EnvironmentBadge } from "./badges";
+import { HistoryDrawer } from "./history-drawer";
 import { useSession } from "./session-context";
 
 export function AppHeader() {
@@ -30,10 +31,12 @@ export function AppHeader() {
           {info.label}
         </span>
         {info.attributes.role && <span className="text-sm text-muted-foreground">{info.attributes.role}</span>}
+        <div className="ml-auto">
+          <HistoryDrawer />
+        </div>
         <Button
           variant="outline"
           size="sm"
-          className="ml-auto"
           disabled={leaving}
           onClick={async () => {
             setLeaving(true);

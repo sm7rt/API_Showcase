@@ -10,7 +10,7 @@ import { confirmWord, needsConfirmation } from "./confirm-dialog";
 
 const fake = createFakeProvider();
 const provider = summarizeProvider(fake);
-const session = vi.hoisted(() => ({ environment: "test" }));
+const session = vi.hoisted(() => ({ environment: "test", recordRun: vi.fn() }));
 
 vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams() }));
 vi.mock("./session-context", () => ({
@@ -22,7 +22,7 @@ vi.mock("./session-context", () => ({
       actions: fake.actions.map((a) => summarizeAction(a, info)),
       production: session.environment === "prod",
       handleApiError: () => false,
-      recordRun: () => {},
+      recordRun: session.recordRun,
     };
   },
 }));
@@ -38,6 +38,7 @@ const ok: ActionResult = {
 let fetchMock: ReturnType<typeof vi.fn>;
 beforeEach(() => {
   session.environment = "test";
+  session.recordRun.mockReset();
   fetchMock = vi.fn(async () => new Response(JSON.stringify(ok), { status: 200 }));
   vi.stubGlobal("fetch", fetchMock);
 });
@@ -132,5 +133,13 @@ describe("ActionRunner confirmation", () => {
 
     fireEvent.click(confirm);
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+  });
+
+  it("CORE-6.7 records each finished run in the history", async () => {
+    render(<ActionRunner actionId="things.list" />);
+    fireEvent.click(runButton());
+    await waitFor(() =>
+      expect(session.recordRun).toHaveBeenCalledWith({ actionId: "things.list", actionName: "List things", result: ok }),
+    );
   });
 });

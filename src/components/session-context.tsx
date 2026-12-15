@@ -3,13 +3,32 @@
 /**
  * Session and catalog for everything under /[provider] (CORE-2.6, 2.7, CORE-4).
  * Without a session for this provider, sends the user back to the platform list.
+ * Also keeps the run history (CORE-6.7): in memory only, gone on disconnect.
  */
 import { useRouter } from "next/navigation";
-import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { SessionInfo } from "@/core/provider";
+import type { ActionResult } from "@/core/result";
 import { api, isSessionLost, type ApiError } from "@/lib/api";
 import type { ProviderSummary } from "@/server/handlers/providers";
 import type { ActionSummary } from "@/server/handlers/actions";
+
+/** CORE-6.7: how many runs the history keeps. */
+export const HISTORY_SIZE = 20;
+
+export interface HistoryEntry {
+  id: number;
+  actionId: string;
+  actionName: string;
+  /** When the run finished, in ms since the epoch. */
+  at: number;
+  result: ActionResult;
+}
+
+/** Newest first, at most `size` entries. */
+export function addRun(history: HistoryEntry[], entry: HistoryEntry, size = HISTORY_SIZE): HistoryEntry[] {
+  return [entry, ...history].slice(0, size);
+}
 
 interface SessionContextValue {
   provider: ProviderSummary;
@@ -19,6 +38,8 @@ interface SessionContextValue {
   disconnect(): Promise<void>;
   /** Call with any API error; returns true if it ended the session. */
   handleApiError(error: ApiError): boolean;
+  history: HistoryEntry[];
+  recordRun(run: Omit<HistoryEntry, "id" | "at">): void;
 }
 
 const SessionContext = createContext<SessionContextValue | null>(null);
@@ -37,11 +58,21 @@ type State =
 export function SessionGate({ provider, children }: { provider: ProviderSummary; children: ReactNode }) {
   const router = useRouter();
   const [state, setState] = useState<State>({ status: "loading" });
+  const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const nextId = useRef(1);
 
   const leave = useCallback(
-    (reason?: string) => router.replace(reason ? `/?notice=${encodeURIComponent(reason)}` : "/"),
+    (reason?: string) => {
+      setHistory([]);
+      router.replace(reason ? `/?notice=${encodeURIComponent(reason)}` : "/");
+    },
     [router],
   );
+
+  const recordRun = useCallback((run: Omit<HistoryEntry, "id" | "at">) => {
+    const entry = { ...run, id: nextId.current++, at: Date.now() };
+    setHistory((all) => addRun(all, entry));
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -82,8 +113,10 @@ export function SessionGate({ provider, children }: { provider: ProviderSummary;
         leave("expired");
         return true;
       },
+      history,
+      recordRun,
     };
-  }, [state, provider, leave]);
+  }, [state, provider, leave, history, recordRun]);
 
   if (state.status === "loading") {
     return <p className="p-8 text-muted-foreground" role="status">Connecting to {provider.name}…</p>;

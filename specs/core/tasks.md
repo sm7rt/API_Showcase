@@ -37,7 +37,7 @@ Each task is done when its tests pass. Tests name the requirement IDs they cover
 - [x] 3.9 `ResultView`: status line, JSON tree with copy, table view, error tab, request tab. (CORE-6.1–6.3, 6.5)
 - [x] 3.10 Pager: next, and previous through a stack of cursors. (CORE-6.4)
 - [x] 3.11 ID links to Get actions with the ID filled in. (CORE-6.6)
-- [ ] 3.12 History drawer: last 20 runs, in memory, cleared on disconnect. (CORE-6.7)
+- [x] 3.12 History drawer: last 20 runs, in memory, cleared on disconnect. (CORE-6.7)
 
 ## M4 Hardening
 - [ ] 4.1 Playwright end-to-end run against the fake provider: connect → filter → run a read → page → run a write with confirmation → disconnect. Keyboard only. (NFR-2, NFR-3)
