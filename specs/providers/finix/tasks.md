@@ -42,5 +42,5 @@ Status: Approved 2026-12-15. Needs core M5. Catalog: [design.md](design.md) §3 
 - [x] F4.5 Settlements and money movement: close, entries, fees, transfers, funding attempts, the settlement queue; balances, balance entries and adjustments; fees, fee profiles; disbursement rules.
 - [x] F4.6 Disputes and files: update, submit, adjustment transfers, evidence (upload, get, update, delete, download); files and external links. (CORE-5.9, 6.8)
 - [x] F4.7 Devices, gateway integrations, receipts, subscriptions (create, update, balance entries), subscription plans, users, verifications, `webhooks.update`.
-- [ ] F4.8 The coverage test has no gaps left. The Sandbox smoke test runs every new list action that needs no ID. (FINIX-6.3, 7.1)
+- [x] F4.8 The coverage test has no gaps left. The Sandbox smoke test runs every new list action that needs no ID. (FINIX-6.3, 7.1)
 
