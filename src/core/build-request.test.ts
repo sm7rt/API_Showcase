@@ -105,6 +105,20 @@ describe("buildRequest", () => {
     expect(buildRequest(a, { path: { thing_id: "TH1" }, body: { sneaky: 1 } }).body).toEqual({});
   });
 
+  it("CORE-5.4 merges the extraBodyField object into the body; named fields win", () => {
+    const a = action({
+      method: "POST",
+      path: "/profiles",
+      params: { body: z.object({ fixed_fee: z.number(), more: z.record(z.string(), z.unknown()).optional() }) },
+      extraBodyField: "more",
+    });
+    expect(buildRequest(a, { body: { fixed_fee: 30, more: { fixed_fee: 99, jcb_fixed_fee: 5 } } }).body).toEqual({
+      fixed_fee: 30,
+      jcb_fixed_fee: 5,
+    });
+    expect(buildRequest(a, { body: { fixed_fee: 30 } }).body).toEqual({ fixed_fee: 30 });
+  });
+
   it("does not mutate the input", () => {
     const input = Object.freeze({ path: Object.freeze({ thing_id: "TH1" }) });
     expect(() => buildRequest(action(), input)).not.toThrow();

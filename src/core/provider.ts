@@ -89,6 +89,11 @@ export interface ActionDef {
    * Merged over the user's body by buildRequest, so the preview shows them.
    */
   fixedBody?: Record<string, unknown>;
+  /**
+   * A body key holding an object whose fields are merged into the body's top
+   * level, for endpoints with many rarely used fields. Named fields win.
+   */
+  extraBodyField?: string;
   result?: ActionResultHints;
   /** CORE-4.4. Omit to make the action available to every session. */
   availableTo?(session: SessionInfo): Availability;

@@ -16,7 +16,9 @@ export function pathPlaceholders(template: string): string[] {
 }
 
 /** What buildRequest needs from an action: an ActionDef on the server, or its summary in the browser. */
-export type RequestTemplate = Pick<ActionDef, "method" | "path" | "fixedBody"> & { params: { body?: unknown } };
+export type RequestTemplate = Pick<ActionDef, "method" | "path" | "fixedBody" | "extraBodyField"> & {
+  params: { body?: unknown };
+};
 
 /**
  * Builds the provider request for an action from already-validated input (CORE-5.4).
@@ -28,13 +30,20 @@ export function buildRequest(action: RequestTemplate, input: ActionInput = {}): 
     path: fillPath(action.path, input.path ?? {}),
     query: serializeQuery(input.query ?? {}),
   };
+  const own = action.params.body ? spreadExtra(input.body, action.extraBodyField) : undefined;
   if (action.fixedBody) {
-    const own = action.params.body && isPlainObject(input.body) ? input.body : {};
-    request.body = { ...own, ...action.fixedBody };
-  } else if (action.params.body && input.body !== undefined) {
-    request.body = input.body;
+    request.body = { ...(isPlainObject(own) ? own : {}), ...action.fixedBody };
+  } else if (own !== undefined) {
+    request.body = own;
   }
   return request;
+}
+
+/** Merges body[extraKey] into the body's top level; fields named in the body win. */
+function spreadExtra(body: unknown, extraKey: string | undefined): unknown {
+  if (!extraKey || !isPlainObject(body)) return body;
+  const { [extraKey]: extra, ...named } = body;
+  return isPlainObject(extra) ? { ...extra, ...named } : named;
 }
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {

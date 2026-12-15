@@ -19,6 +19,7 @@ export interface ActionSummary {
   params: { path?: JsonSchema; query?: JsonSchema; body?: JsonSchema };
   /** Shown in the request preview; never editable. */
   fixedBody?: Record<string, unknown>;
+  extraBodyField?: string;
   result?: ActionResultHints;
   availability: Availability;
 }
@@ -40,6 +41,7 @@ export function summarizeAction(action: ActionDef, session: SessionInfo): Action
     path: action.path,
     params,
     ...(action.fixedBody ? { fixedBody: action.fixedBody } : {}),
+    ...(action.extraBodyField ? { extraBodyField: action.extraBodyField } : {}),
     ...(action.result ? { result: action.result } : {}),
     availability: action.availableTo ? action.availableTo(session) : { ok: true },
   };
