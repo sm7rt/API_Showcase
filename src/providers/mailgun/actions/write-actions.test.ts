@@ -1,7 +1,9 @@
 /** Request building for every Mailgun write action (MG-7.1), plus the rules across fields. */
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import { BuildRequestError, buildRequest } from "@/core/build-request";
 import type { ActionInput } from "@/core/provider";
+import { fieldsOf, type JsonSchema } from "@/lib/schema-form";
 import { mailgunUrl } from "../client";
 import { mailgunActions } from ".";
 
@@ -11,6 +13,8 @@ function action(id: string) {
   if (!found) throw new Error(`no write action ${id}`);
   return found;
 }
+
+const formSchema = (schema: z.ZodType) => z.toJSONSchema(schema, { io: "input" }) as JsonSchema;
 
 /** Validates input with the action's schemas, as the execute route does, then builds. */
 function build(id: string, input: ActionInput = {}) {
@@ -255,6 +259,24 @@ describe("Mailgun messages.send", () => {
     ]);
     expect(errors("messages.send", "body", { to: "jo@b.com", template: "hi" })).toEqual([]);
     expect(errors("messages.send", "body", { ...MAIL, text: undefined, extra_fields: { "amp-html": "<html>" } })).toEqual([]);
+  });
+});
+
+describe("Mailgun multi-line fields", () => {
+  it("MG-3.8 marks exactly the content fields as multi-line", () => {
+    const found = writes.flatMap((a) =>
+      a.params.body ? fieldsOf(formSchema(a.params.body)).filter((f) => f.kind === "multiline").map((f) => `${a.id} ${f.name}`) : [],
+    );
+    const templates = ["templates", "account_templates"].flatMap((id) => [".create", ".versions.create", ".versions.update"].map((s) => `${id}${s} template`));
+    expect(found.sort()).toEqual(
+      ["messages.send text", "messages.send html", "domains.tracking.unsubscribe html_footer", "domains.tracking.unsubscribe text_footer", ...templates].sort(),
+    );
+  });
+
+  it("MG-3.8 the server keeps the text as typed and refuses blank text", () => {
+    const body = { template: "  <p>\n\tHi\n</p>\n" };
+    expect(build("templates.versions.update", { path: { ...D, ...V }, body }).body).toEqual(body);
+    expect(errors("templates.versions.update", "body", { template: " \n" })).toEqual(["Content is required"]);
   });
 });
 

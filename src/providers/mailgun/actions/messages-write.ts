@@ -3,7 +3,7 @@ import { z } from "zod";
 import { fileSchema } from "@/core/files";
 import type { ActionDef } from "@/core/provider";
 import { STORAGE_HOSTS } from "../client";
-import { domain, jsonObject, jsonTexts, optionalText, text } from "../schemas";
+import { domain, jsonObject, jsonTexts, multiline, optionalText, text } from "../schemas";
 import { destroy } from "./builders";
 
 const category = "Messages";
@@ -28,8 +28,8 @@ const sendBody = z
     cc: optionalText("Copy to these addresses, separated by commas"),
     bcc: optionalText("Blind copy to these addresses, separated by commas"),
     subject: optionalText("Subject. Required unless the template sets it"),
-    text: optionalText("Plain text content"),
-    html: optionalText("HTML content"),
+    text: multiline("Text", "Plain text content").optional(),
+    html: multiline("HTML", "HTML content").optional(),
     ...options,
     attachment: fileSchema("A file to attach, at most 10 MB").optional(),
   })

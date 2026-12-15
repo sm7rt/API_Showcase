@@ -31,5 +31,5 @@ Status: Approved 2026-12-15
 
 Status: Approved 2026-12-15.
 
-- [ ] M3.1 Mark the fields in design §5 as multi-line and drop their trimming. Tests: text with line breaks and indentation arrives unchanged apart from `\r\n` in the multipart body; blank text is refused. (MG-3.8)
+- [x] M3.1 Mark the fields in design §5 as multi-line and drop their trimming. Tests: text with line breaks and indentation arrives unchanged apart from `\r\n` in the multipart body; blank text is refused. (MG-3.8)
 - [ ] M3.2 Labels for the `o:` and `t:` parameters; README calls test mode by its new label. (MG-3.8)

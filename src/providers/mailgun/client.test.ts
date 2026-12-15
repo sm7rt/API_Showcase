@@ -89,6 +89,14 @@ describe("Mailgun form bodies", () => {
     ]);
   });
 
+  it.each([
+    ["multipart", "  Hi Jo,\r\n\r\n\tBye \r\n"],
+    ["form", "  Hi Jo,\n\n\tBye \n"],
+  ] as const)("MG-3.8 %s keeps line breaks and indentation", async (encoding, received) => {
+    const { entries } = await sent(encoding, { text: "  Hi Jo,\n\n\tBye \n" });
+    expect(entries).toEqual([["text", received]]);
+  });
+
   it("MG-3.3 sends a file part with its name, type and bytes", async () => {
     const { entries } = await sent("multipart", { file: { name: "b.csv", type: "text/csv", size: 3, data: "YWJj" } });
     const file = entries[0][1] as File;
