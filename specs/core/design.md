@@ -259,6 +259,7 @@ bodyEncoding?: 'json' | 'multipart' | 'form';
 
 - **List hints.** The registry check allows `listPath`, `columns` and `pagination` on any action of kind `read`, so a query served over POST gets a table and paging too (§3).
 - **`nextCursor`.** The execute pipeline passes the request as sent, after `applyCursor`. `applyCursor` may change the path, query or body.
+- **Path values.** `buildRequest` refuses `.` and `..` as a path value. URL parsers resolve them even when encoded, so "delete one item" could reach the "delete all" endpoint.
 - **`form`.** `buildRequest` sets `encoding: 'form'` and the provider's `send` encodes the body. The preview labels it, as it does multipart.
 
 ## 7. Project layout

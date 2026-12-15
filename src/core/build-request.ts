@@ -36,7 +36,9 @@ export function buildRequest(action: RequestTemplate, input: ActionInput = {}): 
   } else if (own !== undefined) {
     request.body = own;
   }
-  if (action.bodyEncoding === "multipart" && request.body !== undefined) request.encoding = "multipart";
+  if (action.bodyEncoding && action.bodyEncoding !== "json" && request.body !== undefined) {
+    request.encoding = action.bodyEncoding;
+  }
   return request;
 }
 
@@ -59,6 +61,10 @@ function fillPath(template: string, values: Record<string, unknown>): string {
     }
     if (typeof value === "object") {
       throw new BuildRequestError(`Path parameter "${name}" must be a single value`);
+    }
+    // URL parsers resolve these even when encoded, so /items/{id} would become /items/ or its parent.
+    if (value === "." || value === "..") {
+      throw new BuildRequestError(`Path parameter "${name}" cannot be "${value}"`);
     }
     return encodeURIComponent(String(value));
   });
