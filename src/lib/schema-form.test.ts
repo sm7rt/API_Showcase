@@ -84,6 +84,8 @@ describe("labelFor", () => {
     expect(labelFor("created_at.gte")).toBe("Created at (from)");
     expect(labelFor("created_at.lte")).toBe("Created at (to)");
     expect(labelFor("is_void")).toBe("Is void");
+    expect(labelFor("url")).toBe("URL");
+    expect(labelFor("line1")).toBe("Line 1");
   });
 });
 
