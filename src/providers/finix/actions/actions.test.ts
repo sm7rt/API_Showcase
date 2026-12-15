@@ -12,8 +12,15 @@ import { finixActions } from ".";
 const DESTRUCTIVE = [
   "authorizations.capture",
   "authorizations.void",
+  "balance_adjustments.create",
   "disputes.accept",
+  "fees.create",
   "merchants.terminate",
+  "settlement_queue_entries.release",
+  "settlements.close",
+  "settlements.entries.delete",
+  "settlements.funding_attempts.create",
+  "settlements.transfers.delete",
   "subscriptions.cancel",
   "transfers.card_present",
   "transfers.create",
@@ -157,7 +164,7 @@ describe("Finix catalog rules", () => {
       expect(a.result?.columns?.length, a.id).toBeGreaterThan(1);
       const limit = a.params.query?.shape.limit;
       expect(limit, a.id).toBeDefined();
-      expect(a.params.query?.parse({}).limit, a.id).toBe(20);
+      expect(limit?.parse(undefined), a.id).toBe(20);
     }
   });
 });
@@ -639,6 +646,86 @@ describe("Finix Phase C: identities and merchants (task F4.4)", () => {
       path: "/compliance_forms/cf_1",
       query: {},
       body,
+    });
+  });
+});
+
+describe("Finix Phase C: settlements, balances and fees (task F4.5)", () => {
+  const path = { settlement_id: "ST1" };
+
+  it("FINIX-7.1 closes a settlement with STOP_ACCRUAL", () => {
+    expect(build("settlements.close", { path })).toEqual({
+      method: "PUT",
+      path: "/settlements/ST1",
+      query: {},
+      body: { action: "STOP_ACCRUAL" },
+    });
+  });
+
+  it("FINIX-7.1 removes settlement entries and transfers with a DELETE body", () => {
+    expect(build("settlements.entries.delete", { path, body: { settlement_entry_ids: ["se_1", "se_2"] } })).toEqual({
+      method: "DELETE",
+      path: "/settlements/ST1/entries",
+      query: {},
+      body: { settlement_entry_ids: ["se_1", "se_2"] },
+    });
+    expect(bodyErrors("settlements.transfers.delete", { transfers: [] })).toEqual(["transfers: Too small: expected array to have >=1 items"]);
+    expect(build("settlements.transfers.delete", { path, body: { transfers: ["TR1"] } }).body).toEqual({ transfers: ["TR1"] });
+  });
+
+  it("FINIX-7.1 lists settlement entries, fees, transfers and funding attempts", () => {
+    expect(build("settlements.entries.list", { path }).path).toBe("/settlements/ST1/entries");
+    expect(action("settlements.fees.list").result?.pagination).toBeUndefined();
+    expect(action("settlements.transfers.list").result?.pagination).toBe("cursor");
+    expect(build("settlements.funding_attempts.create", { path, body: { amount: 100 } })).toEqual({
+      method: "POST",
+      path: "/settlements/ST1/funding_transfer_attempts",
+      query: {},
+      body: { amount: 100 },
+    });
+  });
+
+  it("FINIX-7.1 releases settlement queue entries", () => {
+    expect(build("settlement_queue_entries.release", { body: { ids: ["q1"] } })).toEqual({
+      method: "PUT",
+      path: "/settlement_queue_entries",
+      query: {},
+      body: { ids: ["q1"], action: "RELEASE" },
+    });
+    expect(build("settlement_queue_entries.get", { path: { settlement_queue_entry_id: "q1" } }).path).toBe("/settlement_queue_entries/q1");
+  });
+
+  it("FINIX-7.1 tops up a balance with the only values Finix accepts as defaults", () => {
+    const body = build("balance_adjustments.create", { body: { amount: 500, description: "Top up", instrument_id: "PI1" } }).body as Record<string, unknown>;
+    expect(body).toMatchObject({ amount: 500, currency: "USD", processor: "DUMMY_V1", rail: "ACH", type: "TOP_UP", instrument_id: "PI1" });
+    expect(build("balances.get", { path: { balance_id: "b1" } }).path).toBe("/balances/b1");
+    expect(build("balance_entries.get", { path: { balance_entry_id: "be1" } }).path).toBe("/balance_entries/be1");
+  });
+
+  it("FINIX-7.1 custom fees always send CUSTOM type and subtype", () => {
+    expect(build("fees.create", { body: { merchant: "MU1", amount: 100, fee_type: "OTHER" } })).toEqual({
+      method: "POST",
+      path: "/fees",
+      query: {},
+      body: { merchant: "MU1", amount: 100, currency: "USD", fee_type: "CUSTOM", fee_subtype: "CUSTOM" },
+    });
+    expect(build("fees.update_tags", { path: { fee_id: "FE1" }, body: { tags: { a: "b" } } })).toMatchObject({
+      method: "PUT",
+      path: "/fees/FE1",
+      body: { tags: { a: "b" } },
+    });
+  });
+
+  it("FINIX-7.3 a fee profile merges More fees into the body; named fields win", () => {
+    const body = { fixed_fee: 30, basis_points: 290, more_fees: { visa_basis_points: 10, fixed_fee: 99 } };
+    expect(build("fee_profiles.create", { body }).body).toEqual({ fixed_fee: 30, basis_points: 290, visa_basis_points: 10 });
+  });
+
+  it("FINIX-7.1 disbursement rules and usages need linked_to", () => {
+    expect(action("disbursement_rules.list").params.query!.safeParse({}).success).toBe(false);
+    expect(build("disbursement_rules.usages.list", { query: { linked_to: "AP1" } })).toMatchObject({
+      path: "/disbursement_rules/current_usages",
+      query: { linked_to: "AP1", limit: "20" },
     });
   });
 });
