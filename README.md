@@ -1,6 +1,6 @@
 # API Showcase
 
-Pick a platform, enter its API keys, browse every action those keys allow, run one and see the result. Finix and Mailgun (read-only so far) are supported today; more platforms plug in as provider modules (see `specs/`).
+Pick a platform, enter its API keys, browse every action those keys allow, run one and see the result. Finix and Mailgun are supported today; more platforms plug in as provider modules (see `specs/`).
 
 ## Run it
 
@@ -17,7 +17,7 @@ Open http://localhost:3000, choose **Finix**, and connect with Sandbox keys.
 
 If you don't have Finix keys yet, Finix's API reference (https://docs.finix.com/api, "Authentication") publishes a public Sandbox username and password for testing.
 
-For **Mailgun**, use an account API key (Mailgun Dashboard → Account Settings → API keys) and pick the region your domains are in. Mailgun has no separate sandbox, so you always see the real account.
+For **Mailgun**, use an account API key (Mailgun Dashboard → Account Settings → API keys) and pick the region your domains are in. Mailgun has no separate sandbox, so every action runs on the real account: emails are really sent and deletions are final. Actions that send or delete ask you to type the region first. To try a send without delivering it, set `o:testmode` to `yes`.
 
 Your keys are checked against the platform, then kept only in an encrypted, HttpOnly session cookie. They are never stored or logged. The session ends after 30 minutes without activity or when you close the browser.
 

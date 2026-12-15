@@ -1,6 +1,6 @@
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
-import { basicAuth, send } from "./client";
+import { basicAuth, mailgunUrl, send } from "./client";
 import { BASE_URLS, type MailgunRegion } from "./credentials";
 import { US_URL, setupMailgunServer } from "./test-server";
 
@@ -56,5 +56,55 @@ describe("Mailgun client", () => {
   it("MG-1.5 does not follow redirects, so the key stays on Mailgun's host", async () => {
     server.use(http.get(`${US_URL}/v4/domains`, () => HttpResponse.redirect("https://elsewhere.example/")));
     await expect(send({ method: "GET", path: "/v4/domains", query: {} }, creds, signal)).rejects.toThrow(TypeError);
+  });
+});
+
+describe("Mailgun form bodies", () => {
+  async function sent(encoding: "multipart" | "form", body: unknown) {
+    let type = "";
+    let entries: [string, FormDataEntryValue][] = [];
+    server.use(
+      http.post(`${US_URL}/v3/x`, async ({ request }) => {
+        type = request.headers.get("content-type") ?? "";
+        entries = [...(await request.formData()).entries()];
+        return HttpResponse.json({});
+      }),
+    );
+    await send({ method: "POST", path: "/v3/x", query: {}, body, encoding }, creds, signal);
+    return { type, entries };
+  }
+
+  it.each([
+    ["multipart", "multipart/form-data; boundary="],
+    ["form", "application/x-www-form-urlencoded"],
+  ] as const)("MG-3.3 %s repeats lists and sends objects as JSON text", async (encoding, contentType) => {
+    const { type, entries } = await sent(encoding, { "o:tag": ["a", "b"], vars: { age: 27 }, upsert: true, skip: undefined, clear: [""] });
+    expect(type).toContain(contentType);
+    expect(entries).toEqual([
+      ["o:tag", "a"],
+      ["o:tag", "b"],
+      ["vars", '{"age":27}'],
+      ["upsert", "true"],
+      ["clear", ""],
+    ]);
+  });
+
+  it("MG-3.3 sends a file part with its name, type and bytes", async () => {
+    const { entries } = await sent("multipart", { file: { name: "b.csv", type: "text/csv", size: 3, data: "YWJj" } });
+    const file = entries[0][1] as File;
+    expect([file.name, file.type, await file.text()]).toEqual(["b.csv", "text/csv", "abc"]);
+  });
+});
+
+describe("Mailgun storage hosts", () => {
+  const url = (storage_host: string) =>
+    mailgunUrl({ method: "DELETE", path: "/v3/a.com/envelopes", query: { storage_host } }, creds).href;
+
+  it("MG-1.6 calls a listed storage host and leaves the choice out of the query", () => {
+    expect(url("storage-us-west1.api.mailgun.net")).toBe("https://storage-us-west1.api.mailgun.net/v3/a.com/envelopes");
+  });
+
+  it("MG-1.6 never sends the key to any other host", () => {
+    expect(url("evil.example")).toBe(`${US_URL}/v3/a.com/envelopes`);
   });
 });

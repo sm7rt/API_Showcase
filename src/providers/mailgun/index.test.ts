@@ -88,6 +88,45 @@ describe("Mailgun end to end (mocked network)", () => {
     expect(result.error.messages[0]).toContain("Your key's role may not allow it");
   });
 
+  it("MG-3.3 sends an email as multipart and returns the request without the file's bytes", async () => {
+    const { run } = await connect();
+    let form: FormData | undefined;
+    server.use(
+      http.post(`${US_URL}/v3/a.com/messages`, async ({ request }) => {
+        form = await request.formData();
+        return HttpResponse.json({ id: "<1@a.com>", message: "Queued. Thank you." });
+      }),
+    );
+    const attachment = { name: "a.txt", type: "text/plain", size: 3, data: "YWJj" };
+    const result = await run("messages.send", {
+      params: {
+        path: { domain_name: "a.com" },
+        body: { from: "a@a.com", to: "jo@b.com", subject: "Hi", text: "Hello", "o:tag": ["x", "y"], "o:testmode": "yes", attachment },
+      },
+    });
+    expect(result).toMatchObject({ ok: true, data: { message: "Queued. Thank you." } });
+    expect(form?.getAll("o:tag")).toEqual(["x", "y"]);
+    expect(form?.get("o:testmode")).toBe("yes");
+    expect((form?.get("attachment") as File).name).toBe("a.txt");
+    expect(JSON.stringify(result)).not.toContain(attachment.data);
+  });
+
+  it("MG-6.1 sends a new SMTP password in full but returns it masked", async () => {
+    const { run, logLines } = await connect();
+    let sent: FormDataEntryValue | null | undefined;
+    server.use(
+      http.put(`${US_URL}/v3/domains/a.com/credentials/jo`, async ({ request }) => {
+        sent = (await request.formData()).get("password");
+        return HttpResponse.json({ message: "Password changed" });
+      }),
+    );
+    const params = { path: { domain_name: "a.com", spec: "jo" }, body: { password: "correct-horse-9876" } };
+    const result = await run("credentials.update", { params });
+    expect(sent).toBe("correct-horse-9876");
+    expect(result.request.body).toEqual({ password: "••••9876" });
+    expect(JSON.stringify(result) + logLines.join("")).not.toContain("correct-horse");
+  });
+
   it("CORE-3.4 never returns the key or the Basic auth value", async () => {
     const { run, logLines } = await connect();
     const basic = basicAuth({ apiKey: CREDS.apiKey });

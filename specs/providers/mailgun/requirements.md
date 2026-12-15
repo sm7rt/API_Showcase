@@ -12,6 +12,7 @@ Depends on: [core requirements](../../core/requirements.md), including the addit
 3. THE PROVIDER SHALL call `https://api.mailgun.net` for US, `https://api.eu.mailgun.net` for EU and `https://api.au.mailgun.net` for AU.
 4. Every region SHALL count as a production environment (CORE-5.6). Mailgun has no separate sandbox: its "sandbox domains" live in the real account.
 5. THE PROVIDER SHALL authenticate every call with HTTP Basic auth, username `api` and the key as the password.
+6. WHERE an endpoint only works on the host that stores the mail (deleting scheduled mail) THE PROVIDER SHALL let the user pick one of Mailgun's three documented storage hosts. It SHALL never send the key to any other host.
 
 ## MG-2 Credential verification
 

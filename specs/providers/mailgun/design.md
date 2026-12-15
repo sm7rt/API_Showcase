@@ -118,7 +118,13 @@ Body notes:
 
 - Sending, templates, domains, lists and most other writes use `multipart/form-data`. Routes, v4 domain webhooks and account features use `application/x-www-form-urlencoded` (core addition 3 below). The rest use JSON. A list value is sent as a repeated field.
 - The send action shows `from`, `to`, `cc`, `bcc`, `subject`, `text`, `html`, `template`, `t:variables`, `o:tag`, `o:testmode`, `o:deliverytime`, `o:tracking` and one `attachment` as fields. Everything else (other `o:` options, `h:` headers, `v:` variables) goes in an "extra fields" JSON editor through `extraBodyField`.
-- CSV imports use the file field (CORE-5.9).
+- CSV imports use the file field (CORE-5.9), so they are limited to 10 MB here; Mailgun accepts 25 MB.
+- Adding bounces, unsubscribes and complaints sends one record per run. Mailgun's JSON form takes a bare array, which the core can't send yet; the CSV import covers many at once.
+- The reference lists the inputs for creating and updating forwards and for `members.json` as query parameters, but its own examples for forwards send form fields. Those three are sent as `multipart/form-data`, which also keeps up to 1000 members out of the URL. **Not yet confirmed with a real key.**
+- `PATCH /v3/ips/subaccounts` has its inputs only in its description, which says form data.
+- The reference calls one field `reply_reference` when updating a mailing list, but `reply_preference` everywhere else. The app sends `reply_preference`. **Not yet confirmed.**
+- `DELETE /v3/{domain_name}/envelopes` must go to the host that stores the mail. The form has a `storage_host` choice; the client uses it as the host and leaves it out of the query. The preview shows it as a query value.
+- Passwords, the Slack token and the DKIM private key don't come back in the returned request: text is masked (CORE-3.7), and files keep only name, type and size (CORE-5.9).
 
 ## 4. Paging (CORE-6.4)
 
