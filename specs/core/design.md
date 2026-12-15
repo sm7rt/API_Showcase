@@ -132,7 +132,7 @@ The core, not each provider, builds the request from an `ActionDef` (`buildReque
 export const providers: Provider[] = [finix];
 ```
 
-A registry test (CORE-7.4) loops over every action and checks: unique ids; each `{placeholder}` in `path` has a matching key in `params.path` and the other way round; `z.toJSONSchema` succeeds on each schema; `listPath`, `columns` and `pagination` appear only together with `GET`.
+A registry test (CORE-7.4) loops over every action and checks: unique ids; each `{placeholder}` in `path` has a matching key in `params.path` and the other way round; `z.toJSONSchema` succeeds on each schema; `listPath`, `columns` and `pagination` appear only on `read` actions (CORE-6.10).
 
 ## 4. Sessions and credential safety (CORE-2, CORE-3)
 
@@ -245,6 +245,21 @@ download?: true;
 - **Extra fields.** `buildRequest` merges the `extraBodyField` object into the body and drops the key. It does this in the browser preview and on the server, so both show the same body. A named field wins over the same key in the extra object.
 - **Sensitive fields (CORE-3.7).** After the call, the execute pipeline replaces each `sensitive` path in `result.request.body` with `••••` plus the value's last 4 characters. The log never includes bodies, as before.
 - **Downloads (CORE-6.8).** `RawResponse.file` carries `{ name, type, size, data }` (base64, the same shape as an upload) when the action sets `download`. The pipeline refuses files over 10 MB with an `upstream` error. `ActionResult.file` carries the same fields to the browser. The result view shows a **File** tab with name, type, size and a **Save** button that downloads from a Blob URL. History keeps the file without `data` (20 files of 10 MB would be too much memory), so it can show what came back but not save it.
+
+### Query actions over POST, skip paging and form bodies (CORE-5.11, 6.4, 6.10)
+
+Status: Approved 2026-12-15, for Mailgun. Three additions:
+
+```ts
+// Provider: also receives the request, for APIs that page by offset. Existing providers ignore it.
+nextCursor?(res: RawResponse, req: ProviderRequest): { next?: string; prev?: string };
+// ActionDef: 'form' sends application/x-www-form-urlencoded.
+bodyEncoding?: 'json' | 'multipart' | 'form';
+```
+
+- **List hints.** The registry check allows `listPath`, `columns` and `pagination` on any action of kind `read`, so a query served over POST gets a table and paging too (§3).
+- **`nextCursor`.** The execute pipeline passes the request as sent, after `applyCursor`. `applyCursor` may change the path, query or body.
+- **`form`.** `buildRequest` sets `encoding: 'form'` and the provider's `send` encodes the body. The preview labels it, as it does multipart.
 
 ## 7. Project layout
 
