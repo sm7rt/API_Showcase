@@ -11,30 +11,6 @@ const key = (method: string, path: string) => `${method} ${path.replace(/\{[^}]+
 
 /** Operations without an action yet. This list may only shrink; it is empty when Phase C is done. */
 const KNOWN_GAPS: string[] = [
-  "GET /devices",
-  "GET /devices/{}",
-  "PUT /devices/{}",
-  "GET /devices/{}",
-  "GET /devices/{}/device_metrics",
-  "GET /gateway_integrations",
-  "POST /gateway_integrations",
-  "GET /gateway_integrations/{}",
-  "POST /merchants/{}/devices",
-  "POST /receipts",
-  "GET /receipts/{}",
-  "GET /receipts/{}/delivery_attempts",
-  "POST /receipts/{}/delivery_attempts",
-  "GET /users/{}",
-  "PUT /users/{}",
-  "GET /verifications/{}",
-  "POST /subscriptions",
-  "PUT /subscriptions/{}",
-  "GET /subscriptions/{}/subscription_balance_entries",
-  "POST /subscriptions/{}/subscription_balance_entries",
-  "PUT /subscriptions/{}/subscription_balance_entries/{}",
-  "POST /subscription_plans",
-  "GET /subscription_plans/{}",
-  "PUT /subscription_plans/{}",
 ];
 
 describe("Finix API coverage", () => {

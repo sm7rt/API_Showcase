@@ -14,7 +14,7 @@ const WEBHOOK_EXAMPLE = "WHxxxxxxxxxxxxxxxxxxxxxx";
 const SUBSCRIPTION_EXAMPLE = "subscription_cH1tBsoaxDEM1vDwFK4nd";
 
 /** How Finix authenticates to the webhook URL (design §3 Phase B). */
-const webhookAuthentication = z
+export const webhookAuthentication = z
   .discriminatedUnion("type", [
     z.object({ type: z.literal("NONE") }),
     z.object({
@@ -24,6 +24,13 @@ const webhookAuthentication = z
     z.object({ type: z.literal("BEARER"), bearer: z.object({ token: z.string().min(1) }) }),
   ])
   .describe('e.g. {"type": "BASIC", "basic": {"username": "…", "password": "…"}}; leave empty for none');
+
+/** Which events a webhook receives; edited as JSON. */
+export const enabledEvents = z
+  .array(z.object({ entity: z.string().min(1), types: z.array(z.string().min(1)).min(1) }))
+  .min(1)
+  .describe('Leave empty for every event, or e.g. [{"entity": "transfer", "types": ["created", "updated"]}]')
+  .meta({ "x-widget": "json" });
 
 export const webhookActions: ActionDef[] = [
   listAction({
@@ -59,12 +66,7 @@ export const webhookActions: ActionDef[] = [
       body: z.object({
         url: z.url({ protocol: /^https?$/ }).describe("Where Finix sends events, e.g. https://example.com/finix"),
         nickname: z.string().trim().min(1).optional().describe("A name to recognise the webhook by"),
-        enabled_events: z
-          .array(z.object({ entity: z.string().min(1), types: z.array(z.string().min(1)).min(1) }))
-          .min(1)
-          .optional()
-          .describe('Leave empty for every event, or e.g. [{"entity": "transfer", "types": ["created", "updated"]}]')
-          .meta({ "x-widget": "json" }),
+        enabled_events: enabledEvents.optional(),
         authentication: webhookAuthentication.optional(),
       }),
     },

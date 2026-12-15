@@ -23,6 +23,7 @@ const DESTRUCTIVE = [
   "settlements.funding_attempts.create",
   "settlements.transfers.delete",
   "subscriptions.cancel",
+  "subscriptions.create",
   "transfers.card_present",
   "transfers.create",
   "transfers.payout",
@@ -795,5 +796,99 @@ describe("Finix Phase C: disputes and files (task F4.6)", () => {
     expect(build("files.external_links.get", { path: { file_id: "file_1", external_link_id: "link_1" } }).path).toBe(
       "/files/file_1/external_links/link_1",
     );
+  });
+});
+
+describe("Finix Phase C: devices, receipts, subscriptions and more (task F4.7)", () => {
+  it("FINIX-7.1 devices: get with connection, update, metrics, create", () => {
+    const path = { device_id: "DV1" };
+    expect(build("devices.get", { path, query: { include_connection: true } })).toMatchObject({
+      path: "/devices/DV1",
+      query: { include_connection: "true" },
+    });
+    expect(build("devices.update", { path, body: { action: "DEACTIVATE" } })).toMatchObject({ method: "PUT", body: { action: "DEACTIVATE" } });
+    expect(bodyErrors("devices.update", {})).toEqual([": Change at least one field"]);
+    expect(build("devices.metrics.list", { path }).path).toBe("/devices/DV1/device_metrics");
+    const device = { name: "Front desk", model: "PAX_A920PRO", serial_number: "1850" };
+    expect(build("merchants.devices.create", { path: { merchant_id: "MU1" }, body: device })).toEqual({
+      method: "POST",
+      path: "/merchants/MU1/devices",
+      query: {},
+      body: device,
+    });
+  });
+
+  it("FINIX-7.1 gateway integrations need linked_to to list", () => {
+    expect(action("gateway_integrations.list").params.query!.safeParse({}).success).toBe(false);
+    expect(build("gateway_integrations.create", { body: { email: "ops@example.com" } }).body).toEqual({
+      type: "CYBERSOURCE",
+      email: "ops@example.com",
+    });
+    expect(build("gateway_integrations.get", { path: { gateway_integration_id: "g1" } }).path).toBe("/gateway_integrations/g1");
+  });
+
+  it("FINIX-7.1 receipts and delivery attempts", () => {
+    const methods = [{ type: "EMAIL", destinations: ["jo@example.com"] }];
+    expect(build("receipts.create", { body: { entity_id: "TR1", send_receipt_to_buyer: true, requested_delivery_methods: methods } })).toEqual({
+      method: "POST",
+      path: "/receipts",
+      query: {},
+      body: { entity_id: "TR1", send_receipt_to_buyer: true, requested_delivery_methods: methods },
+    });
+    expect(build("receipts.delivery_attempts.create", { path: { receipt_id: "r1" }, body: { requested_delivery_methods: methods } })).toMatchObject({
+      path: "/receipts/r1/delivery_attempts",
+      body: { requested_delivery_methods: methods },
+    });
+    expect(build("receipts.get", { path: { receipt_id: "r1" } }).path).toBe("/receipts/r1");
+  });
+
+  it("FINIX-7.8 creating a subscription is destructive and needs a plan or its own terms", () => {
+    expect(action("subscriptions.create").kind).toBe("destructive");
+    const base = { linked_to: "MU1", buyer_details: { identity_id: "ID1" } };
+    expect(build("subscriptions.create", { body: { ...base, subscription_plan_id: "plan_1" } }).body).toEqual({
+      ...base,
+      subscription_plan_id: "plan_1",
+      linked_type: "MERCHANT",
+    });
+    expect(bodyErrors("subscriptions.create", { ...base, amount: 100 })).toEqual([
+      ": Give a plan ID, or the amount, currency, billing interval and subscription details",
+    ]);
+    const own = { ...base, amount: 100, currency: "USD", billing_interval: "MONTHLY", subscription_details: { collection_method: "BILL_AUTOMATICALLY" } };
+    expect(bodyErrors("subscriptions.create", own)).toEqual([]);
+  });
+
+  it("FINIX-7.1 updates subscriptions, credits them and manages plans", () => {
+    const path = { subscription_id: "sub_1" };
+    expect(build("subscriptions.update", { path, body: { billing_cycle_day: 15 } })).toMatchObject({ method: "PUT", path: "/subscriptions/sub_1" });
+    expect(build("subscriptions.balance_entries.create", { path, body: { amount: 200 } }).body).toEqual({
+      amount: 200,
+      currency: "USD",
+      type: "CREDIT",
+    });
+    expect(
+      build("subscriptions.balance_entries.update_tags", { path: { ...path, subscription_balance_entry_id: "sbe_1" }, body: { tags: {} } }).path,
+    ).toBe("/subscriptions/sub_1/subscription_balance_entries/sbe_1");
+    const plan = { plan_name: "Gold", linked_to: "MU1", amount: 999, billing_interval: "MONTHLY", billing_defaults: { send_invoice: false } };
+    expect(build("subscription_plans.create", { body: plan }).body).toEqual({ ...plan, currency: "USD", linked_type: "MERCHANT" });
+    expect(build("subscription_plans.update", { path: { subscription_plan_id: "plan_1" }, body: { state: "INACTIVE" } })).toMatchObject({
+      method: "PUT",
+      path: "/subscription_plans/plan_1",
+      body: { state: "INACTIVE" },
+    });
+  });
+
+  it("FINIX-7.1 users, verifications and webhook updates", () => {
+    expect(build("users.update", { path: { user_id: "US1" }, body: { enabled: false } }).body).toEqual({ enabled: false });
+    expect(build("verifications.get", { path: { verification_id: "VI1" } }).path).toBe("/verifications/VI1");
+    expect(build("users.get", { path: { user_id: "US1" } }).path).toBe("/users/US1");
+    const path = { webhook_id: "WH1" };
+    expect(build("webhooks.update", { path, body: { generate_new_secret: true, previous_secret_active_hours: 2 } }).body).toEqual({
+      generate_new_secret: true,
+      previous_secret_active_hours: 2,
+    });
+    expect(bodyErrors("webhooks.update", { generate_new_secret: true })).toEqual([
+      "previous_secret_active_hours: Say how many hours the old secret keeps working",
+    ]);
+    expect(bodyErrors("webhooks.update", { previous_secret_active_hours: 25 })[0]).toMatch(/^previous_secret_active_hours: /);
   });
 });

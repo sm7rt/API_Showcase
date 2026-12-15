@@ -12,6 +12,13 @@ import { disputeActions, paymentInstrumentActions, settlementActions } from "./f
 import { instrumentAssociationActions, instrumentWriteActions, microdepositActions } from "./instruments";
 import { complianceFormActions, identityActions, merchantActions, onboardingFormActions, verificationActions } from "./onboarding";
 import { authorizationActions, threeDSecureActions, transferActions } from "./payments";
+import {
+  accountActions,
+  deviceActions,
+  gatewayIntegrationActions,
+  receiptActions,
+  subscriptionWriteActions,
+} from "./services";
 import { balanceActions, feeActions, otherActions, subscriptionActions, webhookActions } from "./platform";
 
 /** The Finix action catalog (FINIX-3). See specs/providers/finix/design.md §3. */
@@ -38,8 +45,13 @@ export const finixActions: ActionDef[] = withLinks([
   ...feeActions,
   ...feeWriteActions,
   ...subscriptionActions,
+  ...subscriptionWriteActions,
   ...balanceActions,
   ...balanceExtraActions,
   ...disbursementRuleActions,
   ...otherActions,
+  ...accountActions,
+  ...deviceActions,
+  ...gatewayIntegrationActions,
+  ...receiptActions,
 ]);
