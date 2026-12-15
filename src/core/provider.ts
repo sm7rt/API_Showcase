@@ -94,6 +94,8 @@ export interface ActionDef {
    * level, for endpoints with many rarely used fields. Named fields win.
    */
   extraBodyField?: string;
+  /** Body paths (dot-separated) masked to their last 4 characters in results and history (CORE-3.7). */
+  sensitive?: string[];
   result?: ActionResultHints;
   /** CORE-4.4. Omit to make the action available to every session. */
   availableTo?(session: SessionInfo): Availability;

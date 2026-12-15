@@ -8,7 +8,7 @@ import { z } from "zod";
 import { BuildRequestError, buildRequest } from "@/core/build-request";
 import { ACTION_TIMEOUT_MS, errorFromThrown, withTimeout } from "@/core/errors";
 import type { ActionDef, ActionInput, ProviderRequest, RawResponse } from "@/core/provider";
-import { redact } from "@/core/redact";
+import { maskPaths, redact } from "@/core/redact";
 import { getAtPath, type ActionResult } from "@/core/result";
 import { authenticate } from "../auth";
 import type { ServerDeps } from "../deps";
@@ -91,6 +91,10 @@ export async function executeAction(
     result = { ok: false, status: 0, durationMs: deps.now() - started, request: providerRequest, error: normalized };
   }
 
+  // CORE-3.7: card and account numbers don't go back to the browser or into history.
+  if (action.sensitive && result.request.body !== undefined) {
+    result.request = { ...result.request, body: maskPaths(result.request.body, action.sensitive) };
+  }
   const safe = redact(result, secrets);
   deps.logger.info("action.run", {
     provider: provider.id,

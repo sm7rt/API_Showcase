@@ -129,6 +129,16 @@ describe("POST /api/providers/:id/actions/:actionId/execute", () => {
     expect(text).toContain("bad key ••••");
   });
 
+  it("CORE-3.7 masks sensitive body fields in the returned request but sends them in full", async () => {
+    const create = fakeActions.find((a) => a.id === "things.create")!;
+    const { run, sent, logLines } = await setup(undefined, [{ ...create, sensitive: ["name"] }]);
+    const res = await run("things.create", { params: { body: { name: "4111111111111111" } } });
+    const result = await res.json();
+    expect(sent[0].body).toEqual({ name: "4111111111111111" });
+    expect(result.request.body).toEqual({ name: "••••1111" });
+    expect(JSON.stringify(result) + logLines.join("")).not.toContain("4111111111111111");
+  });
+
   it("NFR-5 logs provider, action, status, duration and request ID, never inputs", async () => {
     const { run, logLines } = await setup(() => ({ status: 201, headers: {}, body: {}, requestId: "req-9" }));
     await run("things.create", { params: { body: { name: "private-customer-name" } } });

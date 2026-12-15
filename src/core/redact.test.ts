@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { REDACTED, createRedactor, redact } from "./redact";
+import { REDACTED, createRedactor, maskPaths, redact } from "./redact";
 
 const PASSWORD = "s3cr3t-p@ss/word";
 const BASIC = Buffer.from(`US123:${PASSWORD}`).toString("base64");
@@ -73,3 +73,22 @@ describe("redact", () => {
     expect(createRedactor([])("text")).toBe("text");
   });
 });
+
+describe("maskPaths", () => {
+  it("CORE-3.7 keeps only the last 4 characters of sensitive values, at any depth", () => {
+    const body = { number: "4111111111111111", security_code: "123", card: { cvv: 987 }, name: "Ada" };
+    expect(maskPaths(body, ["number", "security_code", "card.cvv", "missing", "card.missing.x"])).toEqual({
+      number: "••••1111",
+      security_code: "••••",
+      card: { cvv: "••••" },
+      name: "Ada",
+    });
+    expect(body.number).toBe("4111111111111111");
+  });
+
+  it("leaves non-objects and empty path lists alone", () => {
+    expect(maskPaths("text", ["a"])).toBe("text");
+    expect(maskPaths({ a: 1 }, undefined)).toEqual({ a: 1 });
+  });
+});
+
