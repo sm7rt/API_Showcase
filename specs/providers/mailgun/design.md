@@ -73,7 +73,9 @@ Action ids are `<category>.<verb>`, e.g. `domains.list`, `bounces.get`, `templat
 Input notes:
 
 - Dates are text fields. Mailgun's analytics endpoints take RFC 2822 dates (`Mon, 08 Jul 2024 00:00:00 -0000`), and events take epoch seconds, so the core's ISO date-time field doesn't fit. The analytics forms also offer `duration`, e.g. `1d`, which needs no dates and defaults to `1d` for logs.
-- `filter`, `dimensions`, `metrics` and `events` are JSON editors.
+- `filter`, `dimensions`, `metrics` and `events` are JSON editors. `metrics` is required, because a metrics query without any returns nothing useful.
+- The OpenAPI file leaves `pagination` out of the two metrics request bodies but shows it in their responses. The forms send it. **Not yet confirmed with a real key.**
+- `skip`, `page` and other paging inputs are set by the pager and not shown in the form.
 - The reference documents the inputs of `GET /v1/dkim/keys` as a form body. A GET can't carry one in `fetch`, and Mailgun's own paging links put `page` in the query string, so they are sent as query parameters. **Not yet confirmed with a real key.**
 - `GET /v5/accounts/http_signing_key` shows the account's webhook signing key, which is a secret. It appears only in that action's result and in the in-memory history.
 
@@ -128,7 +130,7 @@ Mailgun pages in three ways. The cursor string records which one, and `applyCurs
 | Skip | domains, routes, lists, credentials, users, subaccounts, IP details; `pagination.skip` in the body for metrics and tags | `skip:` + next offset | offset reaches the total, or the page is shorter than its limit |
 | Token | logs | `token:` + `pagination.next`, sent as `pagination.token` in the body | the page is empty, or there is no token |
 
-The cursor passes through the browser, so `applyCursor` doesn't trust it. A link cursor must have the same path as the request, or that path plus one more segment (how events carry their page token). Anything else is dropped and the first page is returned. Only the path and query are used, never the host.
+The cursor passes through the browser, so `applyCursor` doesn't trust it. A link cursor must have the same path as the request, or, for events only, that path plus the page token as one more segment. Anything else is dropped and the first page is returned. Only the path and query are used, never the host.
 
 ## 5. Core additions
 
@@ -142,4 +144,5 @@ Each is optional, and Finix is unaffected. See core [design.md §6](../../core/d
 
 1. Whether a key whose role lacks access gets 401 or 403. MG-5.3 covers both.
 2. What a domain sending key gets from `GET /v4/domains`. If it is 403, MG-2.4 would accept the key with a warning, and only the send actions would work.
-3. The responses the OpenAPI file doesn't describe, and the DKIM keys input above.
+3. The responses the OpenAPI file doesn't describe, and the DKIM keys and metrics `pagination` inputs above.
+4. The shape of `GET /v3/ips/details/all`. The schema puts `address` on each item, but the example nests it under `GroupedAccountIP`. The table follows the schema.
