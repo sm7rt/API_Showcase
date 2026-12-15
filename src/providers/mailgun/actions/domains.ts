@@ -1,20 +1,10 @@
 /** Domains, their webhooks, tracking and keys, and messages (task M1.6). */
 import { z } from "zod";
 import type { ActionDef } from "@/core/provider";
-import { domain, limit, optionalFlag, optionalText, text } from "../schemas";
+import { EVENT_TYPES, domain, limit, optionalFlag, optionalText, text } from "../schemas";
 import { get } from "./builders";
 
 const DOMAIN_LINK = { name: ["domains.get", "name"] } satisfies Record<string, [string, string]>;
-const WEBHOOK_TYPES = [
-  "accepted",
-  "clicked",
-  "opened",
-  "unsubscribed",
-  "delivered",
-  "permanent_fail",
-  "temporary_fail",
-  "complained",
-] as const;
 const KEY_COLUMNS: [string, string][] = [
   ["signing_domain", "Signing domain"],
   ["selector", "Selector"],
@@ -96,7 +86,7 @@ export const domainActions: ActionDef[] = [
     description: "Show a domain's webhook URLs for one event type.",
     category: "Webhooks",
     path: "/v3/domains/{domain_name}/webhooks/{webhook_name}",
-    params: { domain_name: domain, webhook_name: z.enum(WEBHOOK_TYPES).describe("Event type") },
+    params: { domain_name: domain, webhook_name: z.enum(EVENT_TYPES).describe("Event type") },
   }),
   get({
     id: "account_webhooks.list",

@@ -1,6 +1,6 @@
-/** Builders for Mailgun's read actions, so each definition stays a few lines of data. */
+/** Builders for Mailgun's actions, so each definition stays a few lines of data. */
 import { z } from "zod";
-import type { ActionDef, ResultColumn, ResultLink } from "@/core/provider";
+import type { ActionDef, HttpMethod, ResultColumn, ResultLink } from "@/core/provider";
 
 interface ListSpec {
   /** Where the array is, e.g. "items". */
@@ -63,3 +63,41 @@ function hints({ list, links }: ReadSpec): ActionDef["result"] {
       : {}),
   };
 }
+
+/** A plain shape, or a z.object() with rules across fields. */
+type Fields = z.ZodRawShape | z.ZodObject;
+const toObject = (fields: Fields): z.ZodObject => (fields instanceof z.ZodObject ? fields : z.object(fields));
+
+type ChangeSpec = Pick<ActionDef, "id" | "name" | "description" | "category" | "path"> & {
+  params?: z.ZodRawShape;
+  query?: Fields;
+  body?: Fields;
+  /** How the body is sent; multipart unless the reference says otherwise (design §3). */
+  as?: "json" | "multipart" | "form";
+  /** CORE-3.7 */
+  sensitive?: string[];
+  extraBodyField?: string;
+};
+
+function change(kind: "write" | "destructive", method: HttpMethod, spec: ChangeSpec): ActionDef {
+  const { params, query, body, as = "multipart", sensitive, extraBodyField, ...rest } = spec;
+  return {
+    ...rest,
+    kind,
+    method,
+    params: {
+      ...(params ? { path: z.object(params) } : {}),
+      ...(query ? { query: toObject(query) } : {}),
+      ...(body ? { body: toObject(body) } : {}),
+    },
+    ...(body && as !== "json" ? { bodyEncoding: as } : {}),
+    ...(sensitive ? { sensitive } : {}),
+    ...(extraBodyField ? { extraBodyField } : {}),
+  };
+}
+
+type Method = Exclude<HttpMethod, "GET">;
+/** Asks for confirmation (CORE-5.5). */
+export const write = (method: Exclude<Method, "DELETE">, spec: ChangeSpec) => change("write", method, spec);
+/** MG-3.4: cannot be undone, so the region must be typed to confirm (CORE-5.6). */
+export const destroy = (method: Method, spec: ChangeSpec) => change("destructive", method, spec);

@@ -20,3 +20,22 @@ export const jsonTexts = (description: string) =>
   z.array(z.string().min(1)).min(1).describe(description).meta({ "x-widget": "json" });
 
 export const sortOrder = z.enum(["ascending", "descending"]).optional().describe("Sort direction");
+
+/** A JSON list that may hold only these values. */
+export const jsonChoices = <const T extends readonly [string, ...string[]]>(description: string, values: T) =>
+  z.array(z.enum(values)).min(1).describe(`${description}, as a JSON list. Values: ${values.join(", ")}`).meta({ "x-widget": "json" });
+
+export const EVENT_TYPES = [
+  "accepted",
+  "clicked",
+  "opened",
+  "unsubscribed",
+  "delivered",
+  "permanent_fail",
+  "temporary_fail",
+  "complained",
+] as const;
+
+/** The spec's update forms: every field optional, but an empty update is refused. */
+export const atLeastOne = <T extends z.ZodRawShape>(shape: T) =>
+  z.object(shape).refine((v) => Object.values(v).some((x) => x !== undefined), { error: "Change at least one field" });
