@@ -450,3 +450,111 @@ describe("Finix Phase C: payments (task F4.2)", () => {
   });
 });
 
+
+describe("Finix Phase C: payment instruments (task F4.3)", () => {
+  const sandbox = { environment: "sandbox", label: "US…1", attributes: {} };
+  const live = { ...sandbox, environment: "live" };
+  const card = { identity: "ID1", name: "Jo Smith", number: "4895 1424 9999 9998", expiration_month: 12, expiration_year: 2029, security_code: "022" };
+
+  it("FINIX-7.4 raw card numbers are Sandbox only, with a reason on Live", () => {
+    for (const id of ["payment_instruments.create_card", "payment_instruments.create_wallet_passthrough"]) {
+      expect(action(id).availableTo?.(sandbox)).toEqual({ ok: true });
+      expect(action(id).availableTo?.(live)).toEqual({
+        ok: false,
+        reason:
+          "Raw card numbers are only accepted on Sandbox. On Live, tokenize the card with Finix.js and use Create a payment instrument from a token.",
+      });
+    }
+    expect(action("payment_instruments.create_from_token").availableTo).toBeUndefined();
+  });
+
+  it("FINIX-7.4 creates a card with fixed type, stripping spaces from the number", () => {
+    expect(build("payment_instruments.create_card", { body: card })).toEqual({
+      method: "POST",
+      path: "/payment_instruments",
+      query: {},
+      body: { ...card, number: "4895142499999998", type: "PAYMENT_CARD" },
+    });
+    expect(bodyErrors("payment_instruments.create_card", { ...card, number: "4111" })).toEqual(["number: 12 to 19 digits"]);
+  });
+
+  it("FINIX-7.5 marks card numbers, codes, cryptograms and account numbers sensitive", () => {
+    expect(action("payment_instruments.create_card").sensitive).toEqual(["number", "security_code"]);
+    expect(action("payment_instruments.create_wallet_passthrough").sensitive).toEqual(["number", "cryptogram"]);
+    expect(action("payment_instruments.create_bank_account").sensitive).toEqual(["account_number"]);
+    expect(action("payment_instruments.create_bank_account_ca").sensitive).toEqual(["account_number"]);
+    expect(action("payment_instruments.verify").sensitive).toEqual(["security_code"]);
+  });
+
+  it("FINIX-7.1 each create variant sends its fixed fields", () => {
+    expect(build("payment_instruments.create_from_token", { body: { identity: "ID1", token: "TK1" } }).body).toEqual({
+      identity: "ID1",
+      token: "TK1",
+      type: "TOKEN",
+    });
+    const us = { identity: "ID1", account_number: "123123123", bank_code: "123123123", account_type: "PERSONAL_CHECKING" };
+    expect(build("payment_instruments.create_bank_account", { body: us }).body).toEqual({ ...us, type: "BANK_ACCOUNT" });
+    expect(bodyErrors("payment_instruments.create_bank_account", { ...us, bank_code: "12" })).toEqual(["bank_code: 9 digits"]);
+    const ca = { identity: "ID1", account_number: "1234567", institution_number: "001", transit_number: "12345", account_type: "BUSINESS_CHECKING" };
+    expect(build("payment_instruments.create_bank_account_ca", { body: ca }).body).toEqual({
+      ...ca,
+      type: "BANK_ACCOUNT",
+      country: "CAN",
+      currency: "CAD",
+    });
+    expect(build("payment_instruments.create_from_plaid", { body: { identity: "ID1", third_party_token: "p1" } }).body).toEqual({
+      identity: "ID1",
+      third_party_token: "p1",
+      type: "BANK_ACCOUNT",
+      third_party: "PLAID",
+    });
+    const wallet = { type: "GOOGLE_PAY", identity: "ID1", merchant_identity: "ID2", third_party_token: "{}" };
+    expect(build("payment_instruments.create_wallet", { body: wallet }).body).toEqual(wallet);
+  });
+
+  it("FINIX-7.1 updates and verifies an instrument with PUT", () => {
+    const path = { payment_instrument_id: "PI1" };
+    expect(build("payment_instruments.update", { path, body: { enabled: false } })).toEqual({
+      method: "PUT",
+      path: "/payment_instruments/PI1",
+      query: {},
+      body: { enabled: false },
+    });
+    expect(bodyErrors("payment_instruments.update", {})).toEqual([": Change at least one field"]);
+    expect(build("payment_instruments.verify", { path, body: { merchant: "MU1", security_code: "123" } }).body).toEqual({
+      merchant: "MU1",
+      security_code: "123",
+      verify_payment_card: true,
+    });
+    expect(bodyErrors("payment_instruments.verify", { merchant: "MU1" })).toEqual([
+      ": Give a security code, an address or name details to check",
+    ]);
+    expect(build("payment_instruments.verify_microdeposits", { path, body: { verification_code: "AB12" } }).body).toEqual({
+      verification_code: "AB12",
+      verify_microdeposits: true,
+    });
+    expect(build("payment_instruments.verify_push_to_card", { path, body: { processor: "DUMMY_V1" } })).toEqual({
+      method: "POST",
+      path: "/payment_instruments/PI1/verifications",
+      query: {},
+      body: { processor: "DUMMY_V1" },
+    });
+    expect(build("payment_instruments.history.list", { path }).path).toBe("/payment_instruments/PI1/instrument_history");
+  });
+
+  it("FINIX-7.1 Apple Pay sessions, associations and microdeposits", () => {
+    expect(build("apple_pay_sessions.create", { body: { domain: "shop.example.com" } })).toEqual({
+      method: "POST",
+      path: "/apple_pay_sessions",
+      query: {},
+      body: { domain: "shop.example.com" },
+    });
+    const assoc = { merchant_id: "MU1", payment_instrument_id: "PI1" };
+    expect(build("payment_instrument_associations.create", { body: assoc }).body).toEqual(assoc);
+    expect(
+      build("payment_instrument_associations.update", { path: { payment_instrument_association_id: "pia_1" }, body: { enabled: false } }),
+    ).toMatchObject({ method: "PUT", path: "/payment_instrument_associations/pia_1", body: { enabled: false } });
+    expect(build("payment_instrument_associations.list", { query: { merchant_id: "MU1" } }).query).toMatchObject({ merchant_id: "MU1" });
+    expect(build("microdeposits.get", { path: { microdeposit_id: "md_1" } }).path).toBe("/microdeposits/md_1");
+  });
+});
