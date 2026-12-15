@@ -65,6 +65,9 @@ export interface ActionDef<P extends z.ZodTypeAny = z.ZodTypeAny> {
     query?: z.ZodObject<any>;
     body?: z.ZodTypeAny;
   };
+  /** Body fields the action always sends, not shown in the form, e.g. { void_me: true }.
+      buildRequest merges them over the user's body; they appear in the request preview. */
+  fixedBody?: Record<string, unknown>;
   result?: {
     listPath?: string;        // where the array is, e.g. '_embedded.transfers'
     columns?: { key: string; label: string }[];   // CORE-6.3
@@ -207,6 +210,7 @@ A layout header shows provider, environment badge (Live in red with the text "LI
 | `object` with `additionalProperties: string` | key–value editor (tags) |
 | `object` with known properties | fieldset, nested up to 2 levels |
 | deeper, `oneOf`, or `x-widget: 'json'` | JSON editor, validated against the schema |
+| `string` + `x-generate: 'uuid'` | text input prefilled with a new random UUID (e.g. idempotency IDs) |
 
 Path and query parameters appear as separate sections above the body. Field descriptions come from `.describe()` on the Zod schema.
 
