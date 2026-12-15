@@ -2,7 +2,7 @@
 import { z } from "zod";
 import { fileSchema } from "@/core/files";
 import type { ActionDef } from "@/core/provider";
-import { EVENT_TYPES, atLeastOne, domain, jsonChoices, jsonTexts, optionalFlag, optionalText, text } from "../schemas";
+import { EVENT_TYPES, atLeastOne, domain, jsonChoices, jsonTexts, optionalFlag, multiline, optionalText, text } from "../schemas";
 import { destroy, write } from "./builders";
 
 const url = text("URL", "https://example.com/mailgun");
@@ -110,8 +110,8 @@ export const domainWriteActions: ActionDef[] = [
     params: { name: domain },
     body: atLeastOne({
       active: optionalFlag("Add unsubscribe links"),
-      html_footer: optionalText("Footer for HTML emails"),
-      text_footer: optionalText("Footer for plain text emails"),
+      html_footer: multiline("HTML footer", "Footer for HTML emails").optional(),
+      text_footer: multiline("Text footer", "Footer for plain text emails").optional(),
     }),
   }),
   write("POST", {

@@ -1,7 +1,7 @@
 /** Changing domain and account templates (task M2.5). */
 import { z } from "zod";
 import type { ActionDef } from "@/core/provider";
-import { atLeastOne, domain, jsonObject, jsonTexts, optionalText, text } from "../schemas";
+import { atLeastOne, domain, jsonObject, jsonTexts, multiline, optionalText, text } from "../schemas";
 import { destroy, write } from "./builders";
 
 const template_name = text("Template name", "welcome");
@@ -38,7 +38,7 @@ function templateWrites({ id, base, noun, a, category, params }: TemplateSpec): 
       body: {
         name: template_name,
         description: optionalText("Description"),
-        template: optionalText("Content, usually HTML"),
+        template: multiline("Content", "Content, usually HTML").optional(),
         tag: optionalText("Name of the first version; initial when left empty"),
         comment: optionalText("Comment on the first version"),
         headers,
@@ -96,7 +96,7 @@ function templateWrites({ id, base, noun, a, category, params }: TemplateSpec): 
       path: `${one}/versions`,
       params: { ...params, template_name },
       body: {
-        template: text("Content", "<p>Hello {{name}}</p>"),
+        template: multiline("Content", "Content, e.g. <p>Hello {{name}}</p>"),
         tag: version_name,
         comment: optionalText("Comment"),
         active,
@@ -110,7 +110,7 @@ function templateWrites({ id, base, noun, a, category, params }: TemplateSpec): 
       category,
       path: version,
       params: { ...params, template_name, version_name },
-      body: atLeastOne({ template: optionalText("New content"), comment: optionalText("Comment"), active, headers }),
+      body: atLeastOne({ template: multiline("Content", "New content").optional(), comment: optionalText("Comment"), active, headers }),
     }),
     destroy("DELETE", {
       id: `${id}.versions.delete`,

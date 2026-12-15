@@ -106,6 +106,19 @@ describe("labelFor", () => {
   });
 });
 
+describe("field labels", () => {
+  const schema = json(z.object({ "o:testmode": z.enum(["yes"]).meta({ title: "Test mode" }), "o:tag": z.string().optional() }));
+
+  it("CORE-5.13 uses the schema's title, else the parameter's name", () => {
+    expect(fieldsOf(schema).map((f) => f.label)).toEqual(["Test mode", "O:tag"]);
+  });
+
+  it("CORE-5.13 keeps the parameter's name in the request and in error keys", () => {
+    expect(toInput(fieldsOf(schema), { "o:testmode": "yes" })).toEqual({ "o:testmode": "yes" });
+    expect(Object.keys(validate(schema, {}, "body"))).toEqual(["body.o:testmode"]);
+  });
+});
+
 describe("initialValues and toInput", () => {
   const fields = fieldsOf(sample);
 
@@ -158,6 +171,20 @@ describe("initialValues and toInput", () => {
     } catch (error) {
       expect((error as InputError).field).toBe("either");
     }
+  });
+});
+
+describe("multi-line text", () => {
+  const schema = json(z.object({ text: z.string().optional().meta({ "x-widget": "multiline" }) }));
+  const fields = fieldsOf(schema);
+
+  it("CORE-5.12 maps x-widget: multiline to its own field kind", () => {
+    expect(fields).toMatchObject([{ name: "text", kind: "multiline", required: false }]);
+  });
+
+  it("CORE-5.12 keeps the text as typed and leaves out a blank one", () => {
+    expect(toInput(fields, { text: "  Hi Jo,\n\n\tBye \n" })).toEqual({ text: "  Hi Jo,\n\n\tBye \n" });
+    expect(toInput(fields, { text: " \n\t " })).toEqual({});
   });
 });
 

@@ -159,6 +159,27 @@ describe("ResultView with a file", () => {
   });
 });
 
+describe("SchemaForm multi-line field", () => {
+  it("CORE-5.12 NFR-3 shows a text box tied to its label, help and error, and keeps line breaks", () => {
+    const onChange = vi.fn();
+    render(
+      <SchemaForm
+        section="body"
+        fields={[{ name: "text", label: "Text", kind: "multiline", required: true, description: "Plain text content" }]}
+        values={{ text: "Hi" }}
+        errors={{ "body.text": ["is too long"] }}
+        onChange={onChange}
+      />,
+    );
+    const box = screen.getByLabelText(/Text/);
+    expect(box.tagName).toBe("TEXTAREA");
+    expect(box).toHaveAccessibleDescription("Plain text content is too long");
+    expect(box).toBeInvalid();
+    fireEvent.change(box, { target: { value: "Hi\n  Jo" } });
+    expect(onChange).toHaveBeenCalledWith({ text: "Hi\n  Jo" });
+  });
+});
+
 describe("SchemaForm file field", () => {
   const fields = [{ name: "file", label: "File", kind: "file" as const, required: true }];
 

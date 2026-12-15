@@ -31,7 +31,7 @@ Depends on: [core requirements](../../core/requirements.md), including the addit
 5. THE PROVIDER SHALL list every action for every key. Mailgun gives no way to read the connected key's own role, so access is decided when the action runs (MG-5.3).
 6. THE PROVIDER SHALL leave out 21 operations: the 19 Mailgun marks deprecated, and 2 that need a subaccount header this app doesn't send.
 7. Actions with path or query values SHALL use Mailgun's own parameter names, with help text and an example.
-8. *(Draft)* Email content, template content and the unsubscribe footers SHALL be multi-line fields (CORE-5.12). Parameters with a prefix (`o:`, `t:`) SHALL have a readable label (CORE-5.13).
+8. Email content, template content and the unsubscribe footers SHALL be multi-line fields (CORE-5.12). Parameters with a prefix (`o:`, `t:`) SHALL have a readable label (CORE-5.13).
 
 ## MG-4 Results
 

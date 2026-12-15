@@ -14,6 +14,7 @@ export type JsonSchema = {
   additionalProperties?: boolean | JsonSchema;
   enum?: unknown[];
   format?: string;
+  title?: string;
   description?: string;
   default?: unknown;
   minimum?: number;
@@ -28,6 +29,7 @@ export type JsonSchema = {
 
 export type FieldKind =
   | "text"
+  | "multiline"
   | "integer"
   | "number"
   | "boolean"
@@ -65,7 +67,7 @@ export interface FormValues {
 
 const MAX_DEPTH = 2;
 
-/** CORE-5.1: one FieldSpec per property, in schema order. */
+/** CORE-5.1: one FieldSpec per property, in schema order. A schema title becomes the label (CORE-5.13). */
 export function fieldsOf(schema: JsonSchema | undefined, depth = 0): FieldSpec[] {
   if (!schema?.properties) return [];
   const required = new Set(schema.required ?? []);
@@ -73,7 +75,7 @@ export function fieldsOf(schema: JsonSchema | undefined, depth = 0): FieldSpec[]
 }
 
 function fieldOf(name: string, prop: JsonSchema, required: boolean, depth: number): FieldSpec {
-  const base: FieldSpec = { name, label: labelFor(name), kind: "json", required };
+  const base: FieldSpec = { name, label: prop.title || labelFor(name), kind: "json", required };
   if (prop.description) base.description = prop.description;
   if (prop.default !== undefined) base.default = prop.default;
   if (typeof prop["x-unit"] === "string") base.unit = prop["x-unit"];
@@ -82,6 +84,7 @@ function fieldOf(name: string, prop: JsonSchema, required: boolean, depth: numbe
   if (prop["x-generate"] === "uuid") base.generate = "uuid";
 
   if (prop["x-widget"] === "file") return { ...base, kind: "file" };
+  if (prop["x-widget"] === "multiline") return { ...base, kind: "multiline" };
   if (prop["x-widget"] === "json" || prop.anyOf || prop.oneOf) return base;
   if (Array.isArray(prop.enum) && prop.enum.every((v) => typeof v === "string")) {
     return { ...base, kind: "enum", enumValues: prop.enum as string[] };
@@ -170,6 +173,8 @@ function convert(f: FieldSpec, raw: FieldValue, key: string): unknown {
     return raw === "true" ? true : raw === "false" ? false : undefined;
   }
   if (typeof raw !== "string" || raw.trim() === "") return undefined;
+  // CORE-5.12: sent as typed, with its indentation and line breaks.
+  if (f.kind === "multiline") return raw;
   const text = raw.trim();
   switch (f.kind) {
     case "integer":

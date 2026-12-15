@@ -6,6 +6,14 @@ export const text = (label: string, example: string) =>
   z.string().trim().min(1, { error: `${label} is required` }).describe(`${label}, e.g. ${example}`);
 
 export const optionalText = (description: string) => z.string().trim().min(1).optional().describe(description);
+/** Text with line breaks, sent as typed (CORE-5.12), so no trim() here: blank text is refused instead. */
+export const multiline = (label: string, description: string) =>
+  z
+    .string()
+    .refine((s) => s.trim() !== "", { error: `${label} is required` })
+    .describe(description)
+    .meta({ "x-widget": "multiline" });
+
 export const optionalFlag = (description: string) => z.boolean().optional().describe(description);
 
 export const limit = (max: number) =>
