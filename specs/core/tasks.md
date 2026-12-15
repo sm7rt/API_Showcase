@@ -45,7 +45,7 @@ Each task is done when its tests pass. Tests name the requirement IDs they cover
 
 ## M5 Files, extra fields and sensitive fields (for Finix Phase C)
 
-Status: Draft, awaiting approval. Design: [design.md](design.md) §6 "Files, extra fields and sensitive fields".
+Status: Approved 2026-12-15. Design: [design.md](design.md) §6 "Files, extra fields and sensitive fields".
 
 - [ ] 5.1 `extraBodyField`: merged into the body by `buildRequest`; the named field wins.
 - [ ] 5.2 `sensitive`: body paths masked to their last 4 characters in the returned request and history. (CORE-3.7)

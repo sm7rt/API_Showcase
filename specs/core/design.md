@@ -227,7 +227,7 @@ Tabs: **Table** (only for list results), **JSON** (collapsible tree, copy), **Re
 
 ### Files, extra fields and sensitive fields (CORE-3.7, 5.9, 6.8)
 
-Status: Draft, for Finix Phase C. Four additions to `ActionDef`, all optional:
+Status: Approved 2026-12-15, for Finix Phase C. Four additions to `ActionDef`, all optional:
 
 ```ts
 /** Body is sent as multipart/form-data instead of JSON. */

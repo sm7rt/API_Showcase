@@ -141,7 +141,7 @@ Bodies checked against the Finix API reference (operation pages under https://do
 
 ### Phase C: the rest of the API (FINIX-7)
 
-Status: Draft, awaiting approval.
+Status: Approved 2026-12-15.
 
 Fields come from the OpenAPI bundle (see [operations.json](operations.json)). `*` = required. "JSON" = a JSON editor validated against the reference schema. Kinds: **R** read, **W** write, **D** destructive. Every list action takes `limit` and the documented filters, with the list key and columns read from the reference response schema.
 
