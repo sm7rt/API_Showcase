@@ -1,0 +1,677 @@
+{
+ "source": "https://docs.finix.com/_bundle/api/index.yaml",
+ "read": "2026-12-15",
+ "finixVersion": "2022-02-01",
+ "operations": [
+  {
+   "method": "POST",
+   "path": "/3d_secure_sessions",
+   "summary": "Create a 3D Secure Session"
+  },
+  {
+   "method": "GET",
+   "path": "/3d_secure_sessions/{3d_secure_session_id}",
+   "summary": "Retrieve a 3D Secure Session"
+  },
+  {
+   "method": "GET",
+   "path": "/authorizations",
+   "summary": "List Authorizations"
+  },
+  {
+   "method": "POST",
+   "path": "/authorizations",
+   "summary": "Create an Authorization"
+  },
+  {
+   "method": "GET",
+   "path": "/authorizations/{authorization_id}",
+   "summary": "Retrieve an Authorization"
+  },
+  {
+   "method": "PUT",
+   "path": "/authorizations/{authorization_id}",
+   "summary": "Capture an Authorization"
+  },
+  {
+   "method": "PUT",
+   "path": "/authorizations/{authorization_id_void_to}",
+   "summary": "Void an Authorization"
+  },
+  {
+   "method": "GET",
+   "path": "/balances",
+   "summary": "List Balances"
+  },
+  {
+   "method": "GET",
+   "path": "/balances/{balance_id}",
+   "summary": "Retrieve a Balance"
+  },
+  {
+   "method": "GET",
+   "path": "/balances/{balance_id}/balance_entries",
+   "summary": "List Balance Entries"
+  },
+  {
+   "method": "GET",
+   "path": "/balance_entries/{balance_entry_id}",
+   "summary": "Retrieve a Balance Entry"
+  },
+  {
+   "method": "GET",
+   "path": "/balance_adjustments",
+   "summary": "List Balance Adjustments"
+  },
+  {
+   "method": "POST",
+   "path": "/balance_adjustments",
+   "summary": "Create a Balance Adjustment"
+  },
+  {
+   "method": "GET",
+   "path": "/devices",
+   "summary": "List Devices"
+  },
+  {
+   "method": "GET",
+   "path": "/devices/{device_id}",
+   "summary": "Retrieve a Device"
+  },
+  {
+   "method": "PUT",
+   "path": "/devices/{device_id}",
+   "summary": "Update Device"
+  },
+  {
+   "method": "GET",
+   "path": "/devices/{device_id_connection}",
+   "summary": "Check Device Connection"
+  },
+  {
+   "method": "GET",
+   "path": "/devices/{device_id}/device_metrics",
+   "summary": "List Device Metrics"
+  },
+  {
+   "method": "GET",
+   "path": "/disbursement_rules",
+   "summary": "List Disbursement Rules"
+  },
+  {
+   "method": "GET",
+   "path": "/disbursement_rules/current_usages",
+   "summary": "List Current Usages"
+  },
+  {
+   "method": "GET",
+   "path": "/disputes",
+   "summary": "List Disputes"
+  },
+  {
+   "method": "GET",
+   "path": "/disputes/{dispute_id}",
+   "summary": "Retrieve a Dispute"
+  },
+  {
+   "method": "PUT",
+   "path": "/disputes/{dispute_id}",
+   "summary": "Update Dispute"
+  },
+  {
+   "method": "GET",
+   "path": "/disputes/{dispute_id}/evidence",
+   "summary": "List Dispute Evidence"
+  },
+  {
+   "method": "POST",
+   "path": "/disputes/{dispute_id}/evidence",
+   "summary": "Upload Files as Dispute Evidence"
+  },
+  {
+   "method": "GET",
+   "path": "/disputes/{dispute_id}/evidence/{evidence_id}",
+   "summary": "Retrieve Dispute Evidence"
+  },
+  {
+   "method": "PUT",
+   "path": "/disputes/{dispute_id}/evidence/{evidence_id}",
+   "summary": "Update Dispute Evidence"
+  },
+  {
+   "method": "DELETE",
+   "path": "/disputes/{dispute_id}/evidence/{evidence_id}",
+   "summary": "Delete Dispute Evidence"
+  },
+  {
+   "method": "GET",
+   "path": "/fee_profiles",
+   "summary": "List Fee Profiles"
+  },
+  {
+   "method": "POST",
+   "path": "/fee_profiles",
+   "summary": "Create a Fee Profile"
+  },
+  {
+   "method": "GET",
+   "path": "/fee_profiles/{fee_profile_id}",
+   "summary": "Retrieve a Fee Profile"
+  },
+  {
+   "method": "GET",
+   "path": "/fees",
+   "summary": "List Fees"
+  },
+  {
+   "method": "POST",
+   "path": "/fees",
+   "summary": "Create a Custom Fee"
+  },
+  {
+   "method": "GET",
+   "path": "/fees/{fee_id}",
+   "summary": "Retrieve a Fee"
+  },
+  {
+   "method": "PUT",
+   "path": "/fees/{fee_id}",
+   "summary": "Update Fee"
+  },
+  {
+   "method": "GET",
+   "path": "/gateway_integrations",
+   "summary": "List Gateway Integrations"
+  },
+  {
+   "method": "POST",
+   "path": "/gateway_integrations",
+   "summary": "Create a Gateway Integration"
+  },
+  {
+   "method": "GET",
+   "path": "/gateway_integrations/{gateway_integration_id}",
+   "summary": "Retrieve a Gateway Integration"
+  },
+  {
+   "method": "GET",
+   "path": "/identities",
+   "summary": "List Identities"
+  },
+  {
+   "method": "POST",
+   "path": "/identities",
+   "summary": "Create an Identity"
+  },
+  {
+   "method": "GET",
+   "path": "/identities/{identity_id}",
+   "summary": "Retrieve an Identity"
+  },
+  {
+   "method": "PUT",
+   "path": "/identities/{identity_id}",
+   "summary": "Update an Identity"
+  },
+  {
+   "method": "GET",
+   "path": "/identities/{identity_id}/associated_identities",
+   "summary": "List Associated Identities"
+  },
+  {
+   "method": "POST",
+   "path": "/identities/{identity_id}/associated_identities",
+   "summary": "Create an Associated Identity"
+  },
+  {
+   "method": "GET",
+   "path": "/identities/{identity_id}/merchants",
+   "summary": "Retrieve an Identity's Merchant"
+  },
+  {
+   "method": "POST",
+   "path": "/identities/{identity_id}/merchants",
+   "summary": "Create a Merchant"
+  },
+  {
+   "method": "POST",
+   "path": "/identities/{identity_id}/verifications",
+   "summary": "Verify an Identity"
+  },
+  {
+   "method": "GET",
+   "path": "/merchants",
+   "summary": "List Merchants"
+  },
+  {
+   "method": "POST",
+   "path": "/merchants/{merchant_id}/devices",
+   "summary": "Create a Merchant Device"
+  },
+  {
+   "method": "GET",
+   "path": "/merchants/{merchant_id}",
+   "summary": "Retrieve a Merchant"
+  },
+  {
+   "method": "PUT",
+   "path": "/merchants/{merchant_id}",
+   "summary": "Update a Merchant"
+  },
+  {
+   "method": "GET",
+   "path": "/merchants/{merchant_id}/verifications",
+   "summary": "List Merchant Verifications"
+  },
+  {
+   "method": "POST",
+   "path": "/merchants/{merchant_id}/verifications",
+   "summary": "Verify a Merchant"
+  },
+  {
+   "method": "GET",
+   "path": "/microdeposits",
+   "summary": "List Microdeposits"
+  },
+  {
+   "method": "GET",
+   "path": "/microdeposits/{microdeposit_id}",
+   "summary": "Retrieve a Microdeposit"
+  },
+  {
+   "method": "GET",
+   "path": "/payment_instruments",
+   "summary": "List Payment Instruments"
+  },
+  {
+   "method": "POST",
+   "path": "/payment_instruments",
+   "summary": "Create a Payment Instrument"
+  },
+  {
+   "method": "GET",
+   "path": "/payment_instruments/{payment_instrument_id}",
+   "summary": "Retrieve a Payment Instrument"
+  },
+  {
+   "method": "PUT",
+   "path": "/payment_instruments/{payment_instrument_id}",
+   "summary": "Update a Payment Instrument"
+  },
+  {
+   "method": "GET",
+   "path": "/payment_instruments/{payment_instrument_id}/instrument_history",
+   "summary": "List Instrument History Entries"
+  },
+  {
+   "method": "PUT",
+   "path": "/payment_instruments/{payment_instrument_id_verify}",
+   "summary": "Verify CVV, AVS, and Name"
+  },
+  {
+   "method": "POST",
+   "path": "/payment_instruments/{payment_instrument_id_verify}/verifications",
+   "summary": "Verify Push-to-Card Eligibility"
+  },
+  {
+   "method": "GET",
+   "path": "/payment_instrument_associations",
+   "summary": "List Payment Instrument Associations"
+  },
+  {
+   "method": "POST",
+   "path": "/payment_instrument_associations",
+   "summary": "Create a Payment Instrument Association"
+  },
+  {
+   "method": "GET",
+   "path": "/payment_instrument_associations/{payment_instrument_association_id}",
+   "summary": "Retrieve a Payment Instrument Association"
+  },
+  {
+   "method": "PUT",
+   "path": "/payment_instrument_associations/{payment_instrument_association_id}",
+   "summary": "Update a Payment Instrument Association"
+  },
+  {
+   "method": "POST",
+   "path": "/receipts",
+   "summary": "Create a Receipt"
+  },
+  {
+   "method": "GET",
+   "path": "/receipts/{receipt_id}",
+   "summary": "Retrieve a Receipt"
+  },
+  {
+   "method": "GET",
+   "path": "/receipts/{receipt_id}/delivery_attempts",
+   "summary": "List Receipt Delivery Attempts"
+  },
+  {
+   "method": "POST",
+   "path": "/receipts/{receipt_id}/delivery_attempts",
+   "summary": "Create a Delivery Attempt"
+  },
+  {
+   "method": "GET",
+   "path": "/settlements",
+   "summary": "List Settlements"
+  },
+  {
+   "method": "GET",
+   "path": "/settlements/{settlement_id}",
+   "summary": "Retrieve a Settlement"
+  },
+  {
+   "method": "PUT",
+   "path": "/settlements/{settlement_id}",
+   "summary": "Close a Settlement"
+  },
+  {
+   "method": "GET",
+   "path": "/settlements/{settlement_id}/entries",
+   "summary": "List all Entries in a Settlement"
+  },
+  {
+   "method": "DELETE",
+   "path": "/settlements/{settlement_id}/entries",
+   "summary": "Delete Settlement Entries"
+  },
+  {
+   "method": "GET",
+   "path": "/settlements/{settlement_id}/fees",
+   "summary": "List Settlement Fees"
+  },
+  {
+   "method": "GET",
+   "path": "/settlements/{settlement_id}/funding_transfers",
+   "summary": "List Settlement Funding Transfers"
+  },
+  {
+   "method": "GET",
+   "path": "/settlements/{settlement_id}/transfers",
+   "summary": "List all Transfers in a Settlement"
+  },
+  {
+   "method": "DELETE",
+   "path": "/settlements/{settlement_id}/transfers",
+   "summary": "Delete Settlement Transfers"
+  },
+  {
+   "method": "GET",
+   "path": "/settlements/{settlement_id}/funding_transfer_attempts",
+   "summary": "List Settlement Funding Transfer Attempts"
+  },
+  {
+   "method": "POST",
+   "path": "/settlements/{settlement_id}/funding_transfer_attempts",
+   "summary": "Create Settlement Funding Transfer Attempt"
+  },
+  {
+   "method": "GET",
+   "path": "/settlement_queue_entries",
+   "summary": "List Settlement Queue Entries"
+  },
+  {
+   "method": "PUT",
+   "path": "/settlement_queue_entries",
+   "summary": "Release Settlement Queue Entries"
+  },
+  {
+   "method": "GET",
+   "path": "/settlement_queue_entries/{settlement_queue_entry_id}",
+   "summary": "Retrieve a Settlement Queue Entry"
+  },
+  {
+   "method": "GET",
+   "path": "/transfers",
+   "summary": "List Transfers"
+  },
+  {
+   "method": "POST",
+   "path": "/transfers",
+   "summary": "Create a Transfer"
+  },
+  {
+   "method": "GET",
+   "path": "/transfers/{transfer_id}",
+   "summary": "Retrieve a Transfer"
+  },
+  {
+   "method": "PUT",
+   "path": "/transfers/{transfer_id}",
+   "summary": "Update a Transfer"
+  },
+  {
+   "method": "GET",
+   "path": "/transfers/{transfer_id}/reversals",
+   "summary": "List Transfer Reversals"
+  },
+  {
+   "method": "POST",
+   "path": "/transfers/{transfer_id}/reversals",
+   "summary": "Refund or Reverse a Transfer"
+  },
+  {
+   "method": "GET",
+   "path": "/transfer_attempts",
+   "summary": "List Transfer Attempts"
+  },
+  {
+   "method": "GET",
+   "path": "/transfer_attempts/{transfer_attempt_id}",
+   "summary": "Retrieve a Transfer Attempt"
+  },
+  {
+   "method": "GET",
+   "path": "/users",
+   "summary": "List Users"
+  },
+  {
+   "method": "GET",
+   "path": "/users/{user_id}",
+   "summary": "Retrieve a User by ID"
+  },
+  {
+   "method": "PUT",
+   "path": "/users/{user_id}",
+   "summary": "Update a User"
+  },
+  {
+   "method": "GET",
+   "path": "/verifications",
+   "summary": "List Verifications"
+  },
+  {
+   "method": "GET",
+   "path": "/verifications/{verification_id}",
+   "summary": "Retrieve a Verification"
+  },
+  {
+   "method": "GET",
+   "path": "/webhooks",
+   "summary": "List Webhooks"
+  },
+  {
+   "method": "POST",
+   "path": "/webhooks",
+   "summary": "Create a Webhook"
+  },
+  {
+   "method": "GET",
+   "path": "/webhooks/{webhook_id}",
+   "summary": "Retrieve a Webhook"
+  },
+  {
+   "method": "PUT",
+   "path": "/webhooks/{webhook_id}",
+   "summary": "Update Webhook"
+  },
+  {
+   "method": "GET",
+   "path": "/files",
+   "summary": "List Files"
+  },
+  {
+   "method": "POST",
+   "path": "/files",
+   "summary": "Create a File"
+  },
+  {
+   "method": "GET",
+   "path": "/files/{file_id}",
+   "summary": "Retrieve a File"
+  },
+  {
+   "method": "GET",
+   "path": "/files/{file_id}/external_links",
+   "summary": "List External Links"
+  },
+  {
+   "method": "POST",
+   "path": "/files/{file_id}/external_links",
+   "summary": "Create an External Link"
+  },
+  {
+   "method": "POST",
+   "path": "/files/{file_id}/upload",
+   "summary": "Upload a File"
+  },
+  {
+   "method": "GET",
+   "path": "/files/{file_id}/download",
+   "summary": "Download a File"
+  },
+  {
+   "method": "GET",
+   "path": "/files/{file_id}/external_links/{external_link_id}",
+   "summary": "Retrieve an External Link"
+  },
+  {
+   "method": "POST",
+   "path": "/apple_pay_sessions",
+   "summary": "Create an Apple Pay Session"
+  },
+  {
+   "method": "GET",
+   "path": "/disputes/{dispute_id}/adjustment_transfers",
+   "summary": "List Dispute Adjustment Transfers"
+  },
+  {
+   "method": "GET",
+   "path": "/compliance_forms/{compliance_form_id}",
+   "summary": "Retrieve a Compliance Form"
+  },
+  {
+   "method": "PUT",
+   "path": "/compliance_forms/{compliance_form_id}",
+   "summary": "Complete a Compliance Form"
+  },
+  {
+   "method": "GET",
+   "path": "/compliance_forms",
+   "summary": "List Compliance Forms"
+  },
+  {
+   "method": "POST",
+   "path": "/onboarding_forms",
+   "summary": "Create an Onboarding Form"
+  },
+  {
+   "method": "GET",
+   "path": "/onboarding_forms/{onboarding_form_id}",
+   "summary": "Retrieve an Onboarding Form"
+  },
+  {
+   "method": "POST",
+   "path": "/onboarding_forms/{onboarding_form_id}/links",
+   "summary": "Create an Onboarding Form Link"
+  },
+  {
+   "method": "POST",
+   "path": "/disputes/{dispute_id}/submit",
+   "summary": "Submit Dispute Evidence"
+  },
+  {
+   "method": "POST",
+   "path": "/disputes/{dispute_id}/accept",
+   "summary": "Accept a Dispute"
+  },
+  {
+   "method": "GET",
+   "path": "/disputes/{dispute_id}/evidence/{evidence_id}/download",
+   "summary": "Download Dispute Evidence"
+  },
+  {
+   "method": "GET",
+   "path": "/split_transfers",
+   "summary": "List Split Transfers"
+  },
+  {
+   "method": "GET",
+   "path": "/split_transfers/{split_transfer_id}",
+   "summary": "Retrieve a Split Transfer"
+  },
+  {
+   "method": "GET",
+   "path": "/subscriptions",
+   "summary": "List Subscriptions"
+  },
+  {
+   "method": "POST",
+   "path": "/subscriptions",
+   "summary": "Create a Subscription"
+  },
+  {
+   "method": "GET",
+   "path": "/subscriptions/{subscription_id}",
+   "summary": "Retrieve a Subscription"
+  },
+  {
+   "method": "PUT",
+   "path": "/subscriptions/{subscription_id}",
+   "summary": "Update Subscription"
+  },
+  {
+   "method": "DELETE",
+   "path": "/subscriptions/{subscription_id}",
+   "summary": "Cancel a Subscription"
+  },
+  {
+   "method": "GET",
+   "path": "/subscriptions/{subscription_id}/subscription_balance_entries",
+   "summary": "List Subscription Balance Entries"
+  },
+  {
+   "method": "POST",
+   "path": "/subscriptions/{subscription_id}/subscription_balance_entries",
+   "summary": "Create a Subscription Balance Entry"
+  },
+  {
+   "method": "PUT",
+   "path": "/subscriptions/{subscription_id}/subscription_balance_entries/{subscription_balance_entry_id}",
+   "summary": "Update Subscription Balance Entry"
+  },
+  {
+   "method": "GET",
+   "path": "/subscription_plans",
+   "summary": "List Subscription Plans"
+  },
+  {
+   "method": "POST",
+   "path": "/subscription_plans",
+   "summary": "Create a Subscription Plan"
+  },
+  {
+   "method": "GET",
+   "path": "/subscription_plans/{subscription_plan_id}",
+   "summary": "Retrieve a Subscription Plan"
+  },
+  {
+   "method": "PUT",
+   "path": "/subscription_plans/{subscription_plan_id}",
+   "summary": "Update Subscription Plan"
+  }
+ ]
+}

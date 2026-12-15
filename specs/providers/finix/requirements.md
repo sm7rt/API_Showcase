@@ -49,7 +49,23 @@ The provider declares the actions in the [catalog in design.md](design.md#3-acti
 
 1. Unit tests SHALL cover auth headers, base URL by environment, error mapping, cursor handling and every action's request building, using recorded response fixtures.
 2. An opt-in smoke test SHALL run Phase A actions against the real Sandbox when `FINIX_SANDBOX_USERNAME` and `FINIX_SANDBOX_PASSWORD` are set. It shall never run against Live.
+3. The smoke test SHALL also run every Phase C list action that needs no ID. A 403 counts as a pass (FINIX-3.6).
+
+## FINIX-7 Full API coverage (Phase C)
+
+Status: Draft, awaiting approval.
+
+**Story:** As an operator, I want every operation in the Finix API available as an action, so that I never need another tool for Finix.
+
+1. Every operation in the Finix API reference (`Finix-Version: 2022-02-01`) SHALL be reachable through at least one action. [operations.json](operations.json) lists them: 134 operations, read from the OpenAPI bundle at https://docs.finix.com/_bundle/api/index.yaml on 2026-12-15. A test SHALL fail when an operation in that list has no action.
+2. WHEN one operation does clearly different jobs depending on its body (e.g. `POST /transfers` for a sale, a payout or a pull; `POST /payment_instruments` for a card, a bank account or a token) THE PROVIDER MAY split it into several actions, each with its own form and fixed fields.
+3. Top-level scalar fields SHALL be form fields. Nested objects and arrays the reference documents as free-form or deep (e.g. `entity` for sellers, `split_transfers`, `additional_purchase_data`) SHALL be JSON editors validated against the field's schema.
+4. Creating a payment instrument from a raw card number, or from a wallet passthrough card number, SHALL only be available on Sandbox. On Live the action is listed but unavailable, with the reason "Raw card numbers are only accepted on Sandbox. On Live, tokenize the card with Finix.js and use Create a payment instrument from a token." (PCI scope.)
+5. Card numbers, security codes and bank account numbers SHALL NOT come back to the browser in the request shown with a result or kept in history. They are masked to their last 4 characters (CORE-3.7).
+6. File upload actions (dispute evidence, files) SHALL take a file from the user's computer (CORE-5.9). Download actions SHALL offer the returned file to save (CORE-6.8).
+7. List actions SHALL accept the filters the reference documents for them, as in FINIX-3.3.
+8. The FINIX-3.4 rule for `destructive` also covers deleting, terminating, closing and releasing for settlement.
 
 ## Not in v1
 
-Dispute evidence and file uploads, devices (terminal hardware), onboarding forms, Apple Pay sessions, 3D Secure, creating payment instruments from raw card numbers (PCI scope; tokenize with Finix.js instead), and webhook signature checks.
+Webhook signature checks (they happen on the receiving server, not in this app).

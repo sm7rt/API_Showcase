@@ -53,6 +53,7 @@ There are no app accounts in v1. Anyone who can open the app can use it with the
 4. THE SYSTEM SHALL redact credential values from any provider error or response before showing or logging it.
 5. THE SYSTEM SHALL send credentials to the provider only over HTTPS.
 6. THE SYSTEM SHALL reject state-changing app requests that do not come from the app's own origin.
+7. (Draft, Phase C) WHEN an action declares body fields as sensitive (e.g. card numbers) THE SYSTEM SHALL mask them to their last 4 characters in the request returned with a result and kept in history, and SHALL NOT log them.
 
 ## CORE-4 Browse actions
 
@@ -75,6 +76,7 @@ There are no app accounts in v1. Anyone who can open the app can use it with the
 6. WHEN the action kind is `destructive` and the environment is a live (production) environment THE SYSTEM SHALL require the user to type a confirmation word before running it.
 7. WHILE an action is running THE SYSTEM SHALL show progress and stop the user from submitting it twice.
 8. THE SYSTEM SHALL give up on a provider call after 60 seconds and report a timeout.
+9. (Draft, Phase C) THE SYSTEM SHALL support a file field: the user picks a file (at most 10 MB), and the action sends it as `multipart/form-data`.
 
 ## CORE-6 See results
 
@@ -87,6 +89,7 @@ There are no app accounts in v1. Anyone who can open the app can use it with the
 5. WHEN the action fails THE SYSTEM SHALL show the provider's error messages in plain language, plus the raw error body.
 6. WHEN a result contains the ID of another resource the provider can fetch (e.g. a merchant ID in a transfer) THE SYSTEM SHOULD link it to the matching "Get" action with the ID filled in.
 7. THE SYSTEM SHALL keep the results of the current session's last 20 runs in a history panel in browser memory only, and clear it on disconnect.
+8. (Draft, Phase C) WHEN a response is a file rather than JSON THE SYSTEM SHALL show its type and size and offer to save it (files up to 10 MB).
 
 ## CORE-7 Add providers without changing the core
 
