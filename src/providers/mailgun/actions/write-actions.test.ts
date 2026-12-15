@@ -280,6 +280,26 @@ describe("Mailgun multi-line fields", () => {
   });
 });
 
+describe("Mailgun field labels", () => {
+  it.each(["messages.send", "messages.send_mime"])("MG-3.8 %s gives every prefixed parameter a readable label, and keeps its help", (id) => {
+    const fields = fieldsOf(formSchema(action(id).params.body!)).filter((f) => f.name.includes(":"));
+    expect(Object.fromEntries(fields.map((f) => [f.name, f.label]))).toEqual({
+      "t:variables": "Template variables",
+      "o:tag": "Tags",
+      "o:testmode": "Test mode",
+      "o:deliverytime": "Delivery time",
+      "o:tracking": "Tracking",
+    });
+    expect(fields.every((f) => f.description)).toBe(true);
+    expect(fields.filter((f) => f.kind === "json").map((f) => f.name)).toEqual(["t:variables", "o:tag"]);
+  });
+
+  it("MG-3.8 no other write action has a prefixed parameter without a label", () => {
+    const bare = writes.flatMap((a) => (a.params.body ? fieldsOf(formSchema(a.params.body)) : [])).filter((f) => f.label.includes(":"));
+    expect(bare).toEqual([]);
+  });
+});
+
 describe("Mailgun rules across fields", () => {
   it.each<[string, "query" | "body", unknown, string]>([
     ["domains.update", "body", {}, "Change at least one field"],
