@@ -1,6 +1,7 @@
 /** Failures with a 2xx status, GraphQL masking, and redaction of tokens fetched during a call. */
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
+import { CHECK_FIRST, TimeoutError } from "@/core/errors";
 import type { ActionDef, Provider, RawResponse } from "@/core/provider";
 import { FAKE_GOOD_CREDENTIALS, createFakeProvider } from "@/core/testing/fake-provider";
 import { apiRequest, cookieFrom, testDeps } from "../testing";
@@ -20,8 +21,8 @@ const action: ActionDef = {
   sensitive: ["card"],
 };
 
-async function run(overrides: Partial<Provider>, respond: () => RawResponse) {
-  const provider = { ...createFakeProvider({ actions: [action], respond }), ...overrides } as Provider;
+async function run(overrides: Partial<Provider>, respond: () => RawResponse, kind: ActionDef["kind"] = "write") {
+  const provider = { ...createFakeProvider({ actions: [{ ...action, kind }], respond }), ...overrides } as Provider;
   const t = testDeps({ providers: [provider] });
   const connected = await startSession(
     apiRequest("/api/session", { method: "POST", body: { providerId: "fake", credentials: FAKE_GOOD_CREDENTIALS } }),
@@ -41,6 +42,26 @@ describe("execute pipeline for GraphQL", () => {
     expect(failed).toMatchObject({ ok: false, status: 200, error: { raw: { errors: ["no"] } } });
     expect(failed).not.toHaveProperty("data");
     expect(await run({ isFailure }, () => ok({ data: 1 }))).toMatchObject({ ok: true, data: { data: 1 } });
+  });
+
+  it("CORE-5.15 says to check before repeating a change whose outcome is unclear", async () => {
+    const timeout = () => {
+      throw new TimeoutError(60_000);
+    };
+    const offline = () => {
+      throw new TypeError("fetch failed");
+    };
+    const normalizeError: Provider["normalizeError"] = (res) => ({ category: res.status >= 500 ? "upstream" : "validation", messages: ["m"] });
+    const status = (code: number) => () => ({ ...ok({}), status: code });
+    for (const kind of ["write", "destructive"] as const) {
+      for (const unclear of [timeout, offline, status(503)]) {
+        expect((await run({ normalizeError }, unclear, kind)).error.messages.at(-1)).toBe(CHECK_FIRST);
+      }
+      expect((await run({ normalizeError }, status(422), kind)).error.messages).toEqual(["m"]);
+    }
+    for (const read of [timeout, offline, status(503)]) {
+      expect((await run({ normalizeError }, read, "read")).error.messages).not.toContain(CHECK_FIRST);
+    }
   });
 
   it("CORE-3.7 masks sensitive variables in the returned request", async () => {
