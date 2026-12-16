@@ -61,7 +61,8 @@ export function ResultView({ result, action, providerId }: { result: ActionResul
         )}
         {hasJson && (
           <TabsContent value="json">
-            <JsonPanel value={result.data} ctx={ctx} />
+            {/* GraphQL wraps a record in { data: { <operation>: … } }, so one more level starts open. */}
+            <JsonPanel value={result.data} ctx={ctx} openLevels={action.graphql ? 3 : 2} />
           </TabsContent>
         )}
         {!result.ok && result.error && (
@@ -194,7 +195,7 @@ function ResultTable({ items, columns, ctx }: { items: unknown[]; columns: Resul
   );
 }
 
-function JsonPanel({ value, ctx }: { value: unknown; ctx: LinkContext }) {
+function JsonPanel({ value, ctx, openLevels = 2 }: { value: unknown; ctx: LinkContext; openLevels?: number }) {
   const [copied, setCopied] = useState(false);
   return (
     <div className="relative rounded-lg border bg-muted/30 p-3">
@@ -211,14 +212,14 @@ function JsonPanel({ value, ctx }: { value: unknown; ctx: LinkContext }) {
         {copied ? <Check /> : <Copy />} {copied ? "Copied" : "Copy JSON"}
       </Button>
       <div className="overflow-x-auto pr-28 font-mono text-xs leading-relaxed">
-        <JsonNode value={value} ctx={ctx} depth={0} />
+        <JsonNode value={value} ctx={ctx} openLevels={openLevels} />
       </div>
     </div>
   );
 }
 
-/** A collapsible JSON tree; the first two levels start open. */
-function JsonNode({ name, value, ctx, depth }: { name?: string; value: unknown; ctx: LinkContext; depth: number }) {
+/** A collapsible JSON tree; the first `openLevels` levels start open. */
+function JsonNode({ name, value, ctx, openLevels }: { name?: string; value: unknown; ctx: LinkContext; openLevels: number }) {
   const label = name !== undefined && <span className="text-sky-800 dark:text-sky-300">&quot;{name}&quot;: </span>;
   if (value !== null && typeof value === "object") {
     const entries = Array.isArray(value) ? value.map((v, i) => [String(i), v] as const) : Object.entries(value);
@@ -233,14 +234,14 @@ function JsonNode({ name, value, ctx, depth }: { name?: string; value: unknown; 
       );
     }
     return (
-      <details open={depth < 2} className="[&>summary]:cursor-pointer">
+      <details open={openLevels > 0} className="[&>summary]:cursor-pointer">
         <summary className="list-none marker:hidden">
           {label}
           {open} <span className="text-muted-foreground">{entries.length} {Array.isArray(value) ? "items" : "keys"}</span>
         </summary>
         <div className="border-l border-border pl-4">
           {entries.map(([k, v]) => (
-            <JsonNode key={k} name={Array.isArray(value) ? undefined : k} value={v} ctx={ctx} depth={depth + 1} />
+            <JsonNode key={k} name={Array.isArray(value) ? undefined : k} value={v} ctx={ctx} openLevels={openLevels - 1} />
           ))}
         </div>
         <div>{close}</div>

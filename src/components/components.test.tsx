@@ -125,6 +125,24 @@ describe("ResultView", () => {
   });
 });
 
+describe("ResultView for GraphQL", () => {
+  it("CORE-6.2 opens the record itself, which GraphQL nests one level deeper", () => {
+    const result: ActionResult = {
+      ok: true,
+      status: 200,
+      durationMs: 1,
+      request: { method: "POST", path: "/graphql.json", query: {} },
+      data: { data: { thing: { title: "Shirt" } } },
+    };
+    const base = summarizeAction(createFakeProvider().actions[1], { environment: "test", label: "", attributes: {} });
+    const { unmount } = render(<ResultView result={result} action={{ ...base, graphql: "{ thing { title } }" }} providerId="fake" />);
+    expect(screen.getByText('"Shirt"').closest("details")).toHaveAttribute("open");
+    unmount();
+    render(<ResultView result={result} action={base} providerId="fake" />);
+    expect(screen.getByText('"Shirt"').closest("details")).not.toHaveAttribute("open");
+  });
+});
+
 describe("ResultView with a file", () => {
   const session = { environment: "test", label: "x", attributes: {} };
   const action = summarizeAction(createFakeProvider().actions[1], session);
