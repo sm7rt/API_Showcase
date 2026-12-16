@@ -61,8 +61,8 @@ export function ResultView({ result, action, providerId }: { result: ActionResul
         )}
         {hasJson && (
           <TabsContent value="json">
-            {/* GraphQL wraps a record in { data: { <operation>: … } }, so one more level starts open. */}
-            <JsonPanel value={result.data} ctx={ctx} openLevels={action.graphql ? 3 : 2} />
+            {/* GraphQL wraps a record in { data: { <operation>: … } }, and a mutation in one more object, next to its errors. */}
+            <JsonPanel value={result.data} ctx={ctx} openLevels={!action.graphql ? 2 : action.kind === "read" ? 3 : 4} />
           </TabsContent>
         )}
         {!result.ok && result.error && (

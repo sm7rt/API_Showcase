@@ -143,6 +143,25 @@ describe("ResultView for GraphQL", () => {
   });
 });
 
+describe("ResultView for a GraphQL mutation", () => {
+  it("CORE-6.2 CORE-6.6 shows the changed record and its link without opening anything", () => {
+    const result: ActionResult = {
+      ok: true,
+      status: 200,
+      durationMs: 1,
+      request: { method: "POST", path: "/graphql.json", query: {} },
+      data: { data: { thingCreate: { thing: { id: "TH7" }, userErrors: [] } } },
+    };
+    const base = summarizeAction(createFakeProvider().actions[1], { environment: "test", label: "", attributes: {} });
+    const links = [{ field: "id", actionId: "things.get", param: "id" }];
+    const action = { ...base, kind: "write" as const, graphql: "mutation { thingCreate { thing { id } } }", result: { links } };
+    render(<ResultView result={result} action={action} providerId="fake" />);
+    const link = screen.getByRole("link", { name: /TH7/ });
+    expect(link.closest("details")).toHaveAttribute("open");
+    expect(link).toHaveAttribute("href", "/fake/things.get?id=TH7");
+  });
+});
+
 describe("ResultView with a file", () => {
   const session = { environment: "test", label: "x", attributes: {} };
   const action = summarizeAction(createFakeProvider().actions[1], session);
