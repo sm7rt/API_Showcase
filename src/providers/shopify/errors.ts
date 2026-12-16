@@ -48,6 +48,14 @@ function userErrors(body: unknown): Json[] {
     .flatMap(([key, value]) => (/userErrors$/i.test(key) && Array.isArray(value) ? value.filter(isObject) : []));
 }
 
+/** SHOP-5.7: a mutation answered without user errors, so it ran, whatever `errors` says about its fields. */
+function ranAnyway(body: unknown): boolean {
+  if (!isObject(body) || !isObject(body.data) || userErrors(body).length > 0) return false;
+  return Object.values(body.data).some((answer) => isObject(answer) && Object.keys(answer).some((key) => /userErrors$/i.test(key)));
+}
+
+const RAN = "Shopify made this change, but could not return all of the result. Don't run it again before checking.";
+
 /** SHOP-5.1 */
 export function isFailure(res: RawResponse): boolean {
   return (isObject(res.body) && !!res.body.errors) || userErrors(res.body).length > 0;
@@ -70,7 +78,7 @@ export function normalizeError(res: RawResponse): NormalizedError {
     const category = categories.find((c) => c !== "validation") ?? "validation";
     const messages = [...new Set(errors.map((e) => text(e.message) ?? "Shopify reported an error without a message."))];
     const denied = errors.some((e) => isObject(e.extensions) && e.extensions.code === "ACCESS_DENIED");
-    return { category, messages: denied ? [ACCESS_HINT, ...messages] : messages, ...raw };
+    return { category, messages: [...(ranAnyway(body) ? [RAN] : []), ...(denied ? [ACCESS_HINT] : []), ...messages], ...raw };
   }
 
   const refused = userErrors(body);

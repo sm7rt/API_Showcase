@@ -17,9 +17,9 @@ Implements: [requirements.md](requirements.md) · [design.md](design.md)
 
 ## M2 Phase B, writes (branch `feat/shopify-m2-write`)
 
-- [ ] M2.1 Generator: mutations, with input objects as fieldsets. Measure the catalog's load time with all 760 actions (NFR-4); if it is over 1 second, load an action's form only when it is opened, through a core spec change first. (SHOP-3.3)
-- [ ] M2.2 Products, collections, inventory, locations, publishing, metafields.
-- [ ] M2.3 Orders, draft orders, returns and refunds, fulfillment, shipping, payments. (SHOP-5.5)
-- [ ] M2.4 Customers, companies, segments, discounts, gift cards, subscriptions, marketing.
-- [ ] M2.5 Online store, files, markets, languages, checkout, point of sale, webhooks, bulk operations, apps, general. (SHOP-6)
-- [ ] M2.6 Run a GraphQL mutation. The coverage test has no gaps left. (SHOP-3.1, 3.4, 3.7)
+- [x] M2.1 Generator: mutations, with input objects as fieldsets. Measure the catalog's load time with all 760 actions (NFR-4); if it is over 1 second, load an action's form only when it is opened, through a core spec change first. (SHOP-3.3) Measured at under 1 second (design §4), so forms still load with the catalog.
+- [x] M2.2 Products, collections, inventory, locations, publishing, metafields.
+- [x] M2.3 Orders, draft orders, returns and refunds, fulfillment, shipping, payments. (SHOP-5.5)
+- [x] M2.4 Customers, companies, segments, discounts, gift cards, subscriptions, marketing.
+- [x] M2.5 Online store, files, markets, languages, checkout, point of sale, webhooks, bulk operations, apps, general. (SHOP-6)
+- [x] M2.6 Run a GraphQL mutation. The coverage test has no gaps left. (SHOP-3.1, 3.4, 3.7)

@@ -6,7 +6,7 @@
  */
 import { z } from "zod";
 import { BuildRequestError, buildRequest } from "@/core/build-request";
-import { ACTION_TIMEOUT_MS, errorFromThrown, withTimeout } from "@/core/errors";
+import { ACTION_TIMEOUT_MS, errorFromThrown, withTimeout, withUnclearOutcome } from "@/core/errors";
 import type { ActionDef, ActionInput, ProviderRequest, RawResponse } from "@/core/provider";
 import { MAX_FILE_BYTES, withoutFileData } from "@/core/files";
 import { maskPaths, redact } from "@/core/redact";
@@ -91,6 +91,8 @@ export async function executeAction(
     }
     result = { ok: false, status: 0, durationMs: deps.now() - started, request: providerRequest, error: normalized };
   }
+
+  if (result.error && action.kind !== "read") result.error = withUnclearOutcome(result.error); // CORE-5.15
 
   // CORE-3.7: card and account numbers don't go back to the browser or into history.
   if (result.request.body !== undefined) {

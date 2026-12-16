@@ -81,6 +81,7 @@ There are no app accounts in v1. Anyone who can open the app can use it with the
 12. WHERE an action marks a text field as multi-line THE SYSTEM SHALL show a multi-line text box, and SHALL send the text as typed, including line breaks, indentation and spaces at either end. A box holding only blank space counts as empty.
 13. WHERE an action gives a field a display name THE SYSTEM SHALL use it as the field's label. Otherwise the label is made from the parameter's name, as now.
 14. WHERE a provider's API is GraphQL THE SYSTEM SHALL let an action declare a GraphQL document, SHALL send the form's values as its variables, and SHALL show the document as readable text in the request preview.
+15. WHEN a `write` or `destructive` action ends in a timeout, a network error, a provider server error or an unexpected error THE SYSTEM SHALL tell the user that the change may have been made anyway, and to check before running it again.
 
 ## CORE-6 See results
 

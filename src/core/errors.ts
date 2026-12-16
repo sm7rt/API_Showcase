@@ -84,6 +84,15 @@ export function unknownError(): NormalizedError {
   return { category: "unknown", messages: ["Something went wrong. Please try again."] };
 }
 
+/** CORE-5.15: failures after which nobody knows whether the provider made the change. */
+const UNCLEAR: ReadonlySet<ErrorCategory> = new Set(["timeout", "network", "upstream", "unknown"]);
+
+export const CHECK_FIRST = "The change may have been made anyway. Check before running it again.";
+
+export function withUnclearOutcome(error: NormalizedError): NormalizedError {
+  return UNCLEAR.has(error.category) ? { ...error, messages: [...error.messages, CHECK_FIRST] } : error;
+}
+
 /** Raised by withTimeout when the time limit passes. */
 export class TimeoutError extends Error {
   constructor(public readonly ms: number) {

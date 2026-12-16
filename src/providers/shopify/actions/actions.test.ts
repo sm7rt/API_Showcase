@@ -8,11 +8,12 @@ import { fieldsOf, initialValues, toInput, type JsonSchema } from "@/lib/schema-
 import { summarizeAction } from "@/server/handlers/actions";
 import { GRAPHQL_PATH } from "../client";
 import generated from "../generated.json";
+import type { GeneratedInput } from "./inputs";
 import { OVERRIDES } from "./overrides";
-import { queryProblem } from "./raw";
+import { documentProblem } from "./raw";
 import { shopifyActions } from ".";
 
-const DELIVERED = ["A"];
+const DELIVERED = ["A", "B"];
 const ready = shopifyActions.filter((a) => a.graphql);
 const action = (id: string) => shopifyActions.find((a) => a.id === id)!;
 
@@ -40,12 +41,20 @@ describe("Shopify coverage", () => {
 
   it("SHOP-3.1 SHOP-3.2 SHOP-3.5 has one action for each operation in a delivered phase, and no others", () => {
     expect(ready.map((a) => rootField(a).field.name.value).sort()).toEqual(delivered.map((o) => o.name).sort());
-    expect(delivered).toHaveLength(278);
+    expect(delivered).toHaveLength(760);
   });
 
-  it("SHOP-3.2 every Phase A action is a read and runs a query", () => {
-    expect(new Set(shopifyActions.map((a) => a.kind))).toEqual(new Set(["read"]));
-    expect(new Set(ready.map((a) => rootField(a).operation.operation))).toEqual(new Set(["query"]));
+  it("SHOP-3.2 SHOP-3.3 SHOP-3.4 reads run queries, and every mutation has the kind the snapshot gives it", () => {
+    for (const a of ready) expect(a.kind === "read", a.id).toBe(rootField(a).operation.operation === "query");
+    const kinds = new Map(delivered.map((o) => [o.name, o.kind]));
+    for (const a of ready) expect(a.kind, a.id).toBe(kinds.get(rootField(a).field.name.value));
+    const count = (kind: string) => ready.filter((a) => a.kind === kind).length;
+    expect([count("read"), count("write"), count("destructive")]).toEqual([278, 315, 167]);
+  });
+
+  it("has a different name for every action", () => {
+    const names = shopifyActions.map((a) => a.name.toLowerCase());
+    expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
   });
 
   it("SHOP-3.8 offers every action to every app", () => {
@@ -82,11 +91,14 @@ describe("Shopify requests", () => {
   });
 
   it("SHOP-3.9 every input has help, and ID inputs show the format", () => {
-    for (const op of generated.operations) {
-      for (const input of op.inputs ?? []) {
-        expect(input.help, `${op.id}.${input.name}`).toBeTruthy();
-        if (input.type === "ID") expect(input.help, `${op.id}.${input.name}`).toContain("gid://shopify/");
-      }
+    const check = (at: string, input: GeneratedInput) => {
+      // A group is a frame around fields that have their own help.
+      if (input.kind !== "group") expect(input.help, at).toBeTruthy();
+      if (input.type === "ID") expect(input.help, at).toContain("gid://shopify/");
+      for (const f of input.fields ?? []) check(`${at}.${f.name}`, f);
+    };
+    for (const op of generated.operations as { id: string; inputs?: GeneratedInput[] }[]) {
+      for (const input of op.inputs ?? []) check(`${op.id}.${input.name}`, input);
     }
   });
 
@@ -102,6 +114,84 @@ describe("Shopify requests", () => {
     expect(selects(order, ["totalPriceSet", "shopMoney", "amount"])).toBe(true);
     for (const other of ["customer", "lineItems", "app"]) expect(selects(order, [other])).toBe(false);
     expect(selects(rootField(action("draft_order")).field.selectionSet, ["purchasingEntity", "displayName"])).toBe(false);
+  });
+});
+
+describe("Shopify mutations", () => {
+  const writes = ready.filter((a) => a.kind !== "read");
+  const fields = (id: string) => fieldsOf(summarizeAction(action(id), { environment: "live", label: "", attributes: {} }).params.body as JsonSchema);
+
+  it("SHOP-5.1 every mutation asks for its user errors", () => {
+    for (const a of writes) {
+      const asked = rootField(a).field.selectionSet!.selections.flatMap((s) => (s.kind === Kind.FIELD ? [s] : []));
+      const errors = asked.find((s) => /userErrors$/i.test(s.name.value));
+      expect(selects(errors?.selectionSet, ["message"]) && selects(errors?.selectionSet, ["field"]), a.id).toBe(true);
+    }
+  });
+
+  it("SHOP-3.6 leaves the store out of a mutation's answer", () => {
+    expect(writes.filter((a) => selects(rootField(a).field.selectionSet, ["shop"])).map((a) => a.id)).toEqual([]);
+  });
+
+  it("design §4 shows an input object as a group, and what it contains as JSON", () => {
+    const [product] = fields("product_create");
+    expect(product).toMatchObject({ name: "product", kind: "object" });
+    const kind = (name: string) => product.fields!.find((f) => f.name === name)?.kind;
+    expect([kind("title"), kind("status"), kind("giftCard"), kind("descriptionHtml"), kind("seo"), kind("tags")]).toEqual([
+      "text", "enum", "boolean", "multiline", "json", "json",
+    ]);
+    const input = toInput([product], { product: { title: "Shirt", seo: '{"title":"S"}' } });
+    expect(buildRequest(action("product_create"), { body: input }).body).toEqual({
+      query: action("product_create").graphql,
+      variables: { product: { title: "Shirt", seo: { title: "S" } } },
+    });
+  });
+
+  it("SHOP-6.3 sends a new idempotency key where Shopify requires one", () => {
+    const keyed = writes.filter((a) => a.graphql!.includes("@idempotent(key: $idempotencyKey)"));
+    expect(keyed.map((a) => a.id).sort()).toEqual([
+      "inventory_activate", "inventory_adjust_quantities", "inventory_set_quantities",
+      "inventory_shipment_add_items", "inventory_shipment_create", "inventory_shipment_create_in_transit", "inventory_shipment_receive",
+      "inventory_transfer_create", "inventory_transfer_create_as_ready_to_ship", "inventory_transfer_duplicate", "inventory_transfer_set_items",
+      "location_activate", "location_deactivate", "refund_create",
+    ]);
+    for (const a of [...keyed, action("order_create_mandate_payment")]) {
+      const key = fields(a.id).find((f) => f.name === "idempotencyKey");
+      expect(key, a.id).toMatchObject({ required: true, generate: "uuid" });
+    }
+    const first = initialValues(fields("refund_create")).idempotencyKey;
+    expect(first).toMatch(/^[0-9a-f-]{36}$/);
+    expect(initialValues(fields("refund_create")).idempotencyKey).not.toBe(first);
+  });
+
+  it("SHOP-6.2 masks every secret the user types", () => {
+    const found: string[] = [];
+    const look = (id: string, path: string, input: GeneratedInput) => {
+      if (/token$|secret|password|^sessionId$|^encrypted/i.test(input.name)) found.push(`${id}:${path}`);
+      for (const f of input.fields ?? []) look(id, `${path}.${f.name}`, f);
+    };
+    for (const op of generated.operations as { id: string; kind: string; inputs?: GeneratedInput[] }[]) {
+      if (op.kind !== "read") for (const input of op.inputs ?? []) look(op.id, input.name, input);
+    }
+    const masked = writes.flatMap((a) => (a.sensitive ?? []).map((path) => `${a.id}:${path}`));
+    expect(masked.sort()).toEqual([...found, "gift_card_create:input.code"].sort());
+    expect(action("graphql.mutation").sensitive).toEqual(expect.arrayContaining(["variables.sessionId", "variables.input.sessionToken"]));
+    // A path that doesn't exist in the form would mask nothing.
+    for (const a of writes) {
+      for (const path of a.sensitive ?? []) {
+        const at = path.split(".").reduce<ReturnType<typeof fields> | undefined>((level, key) => {
+          const field = level?.find((f) => f.name === key);
+          return field && (field.fields ?? []);
+        }, fields(a.id));
+        expect(at, `${a.id}: ${path}`).toBeDefined();
+      }
+    }
+  });
+
+  it("SHOP-4.3 links the changed record only when its ID can't be another record's", () => {
+    const link = (id: string) => action(id).result?.links?.[0]?.actionId;
+    expect([link("product_update"), link("order_close"), link("customer_create")]).toEqual(["product", "order", "customer"]);
+    expect(link("refund_create")).toBeUndefined();
   });
 });
 
@@ -139,7 +229,7 @@ describe("Shopify results", () => {
   });
 });
 
-describe("Run a GraphQL query", () => {
+describe("Run a GraphQL query or mutation", () => {
   const check = (query: string) => action("graphql.query").params.body!.safeParse({ query });
 
   it("SHOP-3.7 accepts one query, with its fragments and variables", () => {
@@ -159,7 +249,17 @@ describe("Run a GraphQL query", () => {
     ["{ shop { name }", "isn't valid GraphQL"],
     ["", "isn't valid GraphQL"],
   ])("SHOP-3.7 refuses %j", (text, words) => {
-    expect(queryProblem(text)).toContain(words);
+    expect(documentProblem(text, "query")).toContain(words);
     expect(check(text).success).toBe(false);
+  });
+
+  it("SHOP-3.7 runs one mutation as a destructive action, and nothing else", () => {
+    const mutation = action("graphql.mutation");
+    const accepts = (query: string) => mutation.params.body!.safeParse({ query }).success;
+    expect(mutation.kind).toBe("destructive");
+    expect(accepts("mutation { productDelete(input: {id: 1}) { deletedProductId } }")).toBe(true);
+    expect(documentProblem("{ shop { name } }", "mutation")).toContain("Only mutations");
+    expect(documentProblem("mutation a { x } mutation b { y }", "mutation")).toContain("exactly one mutation");
+    for (const text of ["{ shop { name } }", "subscription { x }", "mutation a { x } mutation b { y }", ""]) expect(accepts(text), text).toBe(false);
   });
 });

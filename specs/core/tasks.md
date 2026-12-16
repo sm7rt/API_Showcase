@@ -75,3 +75,9 @@ Status: Approved 2026-12-16. Design: [design.md](design.md) §6 "GraphQL actions
 - [x] 9.2 The preview shows the document as text. Links can fill a variable. (CORE-5.14, 6.6)
 - [x] 9.3 `Provider.isFailure`: a 2xx response can be a failure, shown with its real status. Same as FizTrade's 6.3. (CORE-6.9)
 - [x] 9.4 `secretsOf` is read after the call when running an action and when connecting, also when the call throws. (CORE-3.4)
+
+## M10 Unclear outcomes of a write (for Shopify)
+
+Needed for SHOP-5.5, which is approved. Applies to every provider. Branch `feat/shopify-m2-write`.
+
+- [x] 10.1 The execute pipeline adds the advice to timeouts, network, server and unexpected errors of `write` and `destructive` actions. (CORE-5.15)

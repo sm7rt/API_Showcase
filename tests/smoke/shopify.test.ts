@@ -34,6 +34,7 @@ function inputFor(action: ActionDef): unknown {
 }
 
 const runnable = shopify.actions.flatMap((action) => {
+  if (action.kind !== "read") return [];
   const input = action.result?.listPath || action.id === "shop" ? inputFor(action) : undefined;
   return input ? [[action.id, action, input] as const] : [];
 });

@@ -98,7 +98,7 @@ The script checks every document against the schema and writes nothing if one is
 
 `overrides.ts` holds the hand-made parts: table columns, links, and plainer names for some actions. The generator holds the list of fields to leave out because they probably need another access scope (e.g. `resourcePublicationsCount` on products). The smoke test finds more of these.
 
-A record sits under `data` and the operation's name, so the JSON tab opens one level deeper for GraphQL actions than for others.
+A record sits under `data` and the operation's name, so the JSON tab opens one level deeper for GraphQL actions than for others, and two for mutations, which wrap the record once more.
 
 ### Inputs
 
@@ -109,14 +109,30 @@ A record sits under `data` and the operation's name, so the JSON tab opens one l
 | `Boolean` | yes / no |
 | `DateTime` | date-time |
 | enum | select |
+| HTML, body and note texts, and the query text of a bulk operation | multi-line text (CORE-5.12) |
+| idempotency key | text, prefilled with a new random UUID |
 | list, `JSON` | JSON editor, with the item type in the help text |
-| input object | Phase A: JSON editor. Phase B: a fieldset for its own fields, JSON editor below that |
+| input object | Phase A: JSON editor. Phase B: a fieldset for its own fields (ID and title first, then required, plain and JSON fields), JSON editor below that |
 
 `first` defaults to 20 and is limited to 100. `after` is set by the pager. `last`, `before` and deprecated arguments aren't shown.
 
-### Raw query
+### Idempotency keys (SHOP-6.3)
+
+14 mutations need `@idempotent(key: …)` since `2026-04`. The schema doesn't mark them; only their descriptions say so, and the generator reads that. It adds an `idempotencyKey` variable that isn't one of the mutation's own arguments. Three others take a key as a normal argument, which gets the same prefilled field.
+
+### What mutations return
+
+The store (`shop`), which some mutations return next to the record, is left out. The fields of the returned record are the same as for its Get action. If Shopify refuses one of them, the change was still made: the response then has both `errors` and the mutation's own answer, and the error says so (SHOP-5.7).
+
+### Catalog size
+
+Measured 2026-12-16 with all 762 actions: 1.6 MB, 157 KB compressed. A production build showed the whole catalog 0.3 to 0.8 seconds after opening the page, on a local machine, which is within NFR-4. Forms are therefore loaded with the catalog, as for the other providers.
+
+### Raw query and mutation
 
 **Run a GraphQL query** takes a multi-line query (CORE-5.12) and JSON variables. The server parses it and accepts it only when every operation in it is a `query`. A text that doesn't parse is refused with the parser's message. It has no table, because the result's shape isn't known in advance.
+
+**Run a GraphQL mutation** works the same way and accepts exactly one `mutation`. It is always `destructive`, whatever the text does, so a live store asks for the typed confirmation. It is also the way to clear a value with `null`, because an empty form field is left out of the request. Secrets put in the variables under the names the ready-made actions use are masked; secrets written into the text are not, and the help text says so.
 
 ## 5. Paging (CORE-6.4)
 
