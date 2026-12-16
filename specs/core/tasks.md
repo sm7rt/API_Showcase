@@ -71,7 +71,7 @@ Status: Approved 2026-12-15. Design: [design.md](design.md) §6 "Multi-line text
 
 Status: Approved 2026-12-16. Design: [design.md](design.md) §6 "GraphQL actions". Branch `feat/core-m9-graphql`.
 
-- [ ] 9.1 `ActionDef.graphql`: `buildRequest` sends document and variables; masking; the registry check rejects bad combinations. (CORE-5.14, 3.7)
-- [ ] 9.2 The preview shows the document as text. Links can fill a variable. (CORE-5.14, 6.6)
-- [ ] 9.3 `Provider.isFailure`: a 2xx response can be a failure, shown with its real status. Same as FizTrade's 6.3. (CORE-6.9)
-- [ ] 9.4 `secretsOf` is read after the call when running an action and when connecting, also when the call throws. (CORE-3.4)
+- [x] 9.1 `ActionDef.graphql`: `buildRequest` sends document and variables; masking; the registry check rejects bad combinations. (CORE-5.14, 3.7)
+- [x] 9.2 The preview shows the document as text. Links can fill a variable. (CORE-5.14, 6.6)
+- [x] 9.3 `Provider.isFailure`: a 2xx response can be a failure, shown with its real status. Same as FizTrade's 6.3. (CORE-6.9)
+- [x] 9.4 `secretsOf` is read after the call when running an action and when connecting, also when the call throws. (CORE-3.4)

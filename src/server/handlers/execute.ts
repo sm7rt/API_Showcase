@@ -68,7 +68,6 @@ export async function executeAction(
     providerRequest = provider.applyCursor(providerRequest, cursor);
   }
 
-  const secrets = provider.secretsOf(session.creds);
   const started = deps.now();
   let result: ActionResult;
   try {
@@ -77,7 +76,8 @@ export async function executeAction(
       ACTION_TIMEOUT_MS,
       request.signal,
     );
-    result = toResult(action, providerRequest, res, deps.now() - started, (r) =>
+    const ok = res.status >= 200 && res.status < 300 && !provider.isFailure?.(res); // CORE-6.9
+    result = toResult(action, providerRequest, res, ok, deps.now() - started, (r) =>
       provider.normalizeError(r, session.info),
     );
     if (result.ok && action.result?.pagination && provider.nextCursor) {
@@ -96,9 +96,10 @@ export async function executeAction(
   if (result.request.body !== undefined) {
     // CORE-5.9: file bytes stay out of the result; name, type and size remain.
     const body = withoutFileData(result.request.body);
-    result.request = { ...result.request, body: maskPaths(body, action.sensitive) };
+    result.request = { ...result.request, body: maskPaths(body, sensitivePaths(action)) };
   }
-  const safe = redact(result, secrets);
+  // Read after the call: a provider may have fetched a token while sending (CORE-3.4).
+  const safe = redact(result, provider.secretsOf(session.creds));
   deps.logger.info("action.run", {
     provider: provider.id,
     action: action.id,
@@ -131,14 +132,19 @@ function validateInput(action: ActionDef, raw: ActionInput): Validated {
   return Object.keys(fields).length > 0 ? { ok: false, fields } : { ok: true, input };
 }
 
+/** Sensitive paths are named as in the form; a GraphQL body holds those fields under "variables". */
+function sensitivePaths(action: ActionDef): string[] | undefined {
+  return action.graphql ? action.sensitive?.map((path) => `variables.${path}`) : action.sensitive;
+}
+
 function toResult(
   action: ActionDef,
   request: ProviderRequest,
   res: RawResponse,
+  ok: boolean,
   durationMs: number,
   normalizeError: (res: RawResponse) => ActionResult["error"],
 ): ActionResult {
-  const ok = res.status >= 200 && res.status < 300;
   const result: ActionResult = { ok, status: res.status, durationMs, request };
   if (res.requestId) result.requestId = res.requestId;
   if (!ok) {
