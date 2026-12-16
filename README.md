@@ -1,6 +1,6 @@
 # API Showcase
 
-Pick a platform, enter its API keys, browse every action those keys allow, run one and see the result. Finix, Mailgun and Shopify (read-only so far) are supported today; more platforms plug in as provider modules (see `specs/`).
+Pick a platform, enter its API keys, browse every action those keys allow, run one and see the result. Finix, Mailgun and Shopify are supported today; more platforms plug in as provider modules (see `specs/`).
 
 ## Run it
 
@@ -24,7 +24,7 @@ For **Shopify**, enter the store's `myshopify.com` name and the credentials of a
 - **Client ID and secret**, from Shopify's Dev Dashboard (your app → Settings). The app and the store must belong to the same Shopify organization. This is the way for any app created since January 2026.
 - **Access token**, for an app created in the Shopify admin before that.
 
-The app can only read what its access scopes allow. If an action is refused, add the scope it names to the app and approve it on the store.
+The app can only do what its access scopes allow. If an action is refused, add the scope it names to the app and approve it on the store. On a live store, changes are real: deleting, refunding, charging or emailing customers asks you to type `live` first. Try changes on a development store.
 
 Your keys are checked against the platform, then kept only in an encrypted, HttpOnly session cookie. They are never stored or logged. The session ends after 30 minutes without activity or when you close the browser.
 
