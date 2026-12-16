@@ -1,6 +1,6 @@
 # Shopify provider: Requirements
 
-Status: Draft
+Status: Approved 2026-12-16
 Depends on: [core requirements](../../core/requirements.md), including the additions CORE-5.14 and CORE-6.9 and the change to CORE-6.6
 
 Connects one Shopify store and runs operations of its **GraphQL Admin API**, version `2026-10`.

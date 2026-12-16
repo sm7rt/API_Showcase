@@ -80,7 +80,7 @@ There are no app accounts in v1. Anyone who can open the app can use it with the
 11. WHERE an API expects `application/x-www-form-urlencoded` THE SYSTEM SHALL let an action send its body that way.
 12. WHERE an action marks a text field as multi-line THE SYSTEM SHALL show a multi-line text box, and SHALL send the text as typed, including line breaks, indentation and spaces at either end. A box holding only blank space counts as empty.
 13. WHERE an action gives a field a display name THE SYSTEM SHALL use it as the field's label. Otherwise the label is made from the parameter's name, as now.
-14. *(Draft)* WHERE a provider's API is GraphQL THE SYSTEM SHALL let an action declare a GraphQL document, SHALL send the form's values as its variables, and SHALL show the document as readable text in the request preview.
+14. WHERE a provider's API is GraphQL THE SYSTEM SHALL let an action declare a GraphQL document, SHALL send the form's values as its variables, and SHALL show the document as readable text in the request preview.
 
 ## CORE-6 See results
 
@@ -94,7 +94,7 @@ There are no app accounts in v1. Anyone who can open the app can use it with the
 6. WHEN a result contains the ID of another resource the provider can fetch (e.g. a merchant ID in a transfer) THE SYSTEM SHOULD link it to the matching "Get" action with the ID filled in.
 7. THE SYSTEM SHALL keep the results of the current session's last 20 runs in a history panel in browser memory only, and clear it on disconnect.
 8. WHEN a response is a file rather than JSON THE SYSTEM SHALL show its type and size and offer to save it (files up to 10 MB).
-9. *(Draft)* WHERE a provider reports failures with a 2xx HTTP status THE SYSTEM SHALL let the provider mark such a response as failed, and SHALL show it as a failure with its real HTTP status.
+9. WHERE a provider reports failures with a 2xx HTTP status THE SYSTEM SHALL let the provider mark such a response as failed, and SHALL show it as a failure with its real HTTP status.
 10. WHERE an API serves a read-only query over POST THE SYSTEM SHALL offer the same table view and paging as for a GET list.
 
 ## CORE-7 Add providers without changing the core

@@ -1,6 +1,6 @@
 # Shopify provider: Tasks
 
-Status: Draft
+Status: Approved 2026-12-16
 Implements: [requirements.md](requirements.md) · [design.md](design.md)
 
 ## M1 Phase A, read-only (branch `feat/shopify-m1-read`, needs core M9)

@@ -69,7 +69,7 @@ Status: Approved 2026-12-15. Design: [design.md](design.md) §6 "Multi-line text
 
 ## M9 GraphQL actions and failures with a 2xx status (for Shopify)
 
-Status: Draft. Design: [design.md](design.md) §6 "GraphQL actions". Branch `feat/core-m9-graphql`.
+Status: Approved 2026-12-16. Design: [design.md](design.md) §6 "GraphQL actions". Branch `feat/core-m9-graphql`.
 
 - [ ] 9.1 `ActionDef.graphql`: `buildRequest` sends document and variables; masking; the registry check rejects bad combinations. (CORE-5.14, 3.7)
 - [ ] 9.2 The preview shows the document as text. Links can fill a variable. (CORE-5.14, 6.6)

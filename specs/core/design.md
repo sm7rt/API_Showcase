@@ -283,7 +283,7 @@ Existing fields don't change unless their action opts in. No Finix action does s
 
 ### GraphQL actions (CORE-3.4, 5.14, 6.6, 6.9)
 
-Status: Draft, for Shopify. Two optional additions:
+Status: Approved 2026-12-16, for Shopify. Two optional additions:
 
 ```ts
 // ActionDef: the GraphQL document to send. The body schema describes its variables.
