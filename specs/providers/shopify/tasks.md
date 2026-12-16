@@ -5,8 +5,8 @@ Implements: [requirements.md](requirements.md) · [design.md](design.md)
 
 ## M1 Phase A, read-only (branch `feat/shopify-m1-read`, needs core M9)
 
-- [ ] M1.1 Credentials: store name, store type, both credential types, help text. (SHOP-1.1–1.4, 1.6)
-- [ ] M1.2 Token exchange, cache and renewal; client with version, header and no redirects. (SHOP-1.4, 1.5, 5.6)
+- [x] M1.1 Credentials: store name, store type, both credential types, help text. (SHOP-1.1–1.4, 1.6)
+- [x] M1.2 Token exchange, cache and renewal; client with version, header and no redirects. (SHOP-1.4, 1.5, 5.6)
 - [ ] M1.3 Errors: failures with HTTP 200, codes, user errors. (SHOP-5.1–5.4; 5.5 is about writes and comes with M2.3)
 - [ ] M1.4 Verification, with the store type check and the no-scopes warning. (SHOP-2)
 - [x] M1.5 Generator script and `generated.json` for the queries, each checked against the schema. (SHOP-3.6, 7.2)
