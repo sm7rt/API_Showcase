@@ -55,11 +55,13 @@ Connects one Shopify store and runs operations of its **GraphQL Admin API**, ver
 4. THE PROVIDER SHALL map `THROTTLED` to `rate_limited`, `MAX_COST_EXCEEDED` and user errors to `validation`, and `INTERNAL_SERVER_ERROR` to `upstream`. HTTP statuses map as in the core, plus 402 and 423 (store frozen or locked) to `forbidden` with the reason.
 5. WHEN a mutation fails with a server error or a timeout THE PROVIDER SHALL tell the user to check whether the change happened before running it again. Shopify says it may have.
 6. THE PROVIDER SHALL never repeat a mutation by itself, except after a 401, which Shopify gives before running anything.
+7. WHEN Shopify ran a mutation but refused to return part of its result THE PROVIDER SHALL say that the change was made, so the user doesn't repeat it. One refused field makes Shopify report an error for the whole request (SHOP-3.6).
 
 ## SHOP-6 Safety of Phase B
 
 1. Access tokens that Shopify returns (storefront and delegate tokens) SHALL appear only in that action's result and in the in-memory history.
 2. Payment session IDs and similar secrets the user types SHALL be masked in the returned request and history (CORE-3.7).
+3. WHERE Shopify requires an idempotency key THE PROVIDER SHALL send one: a new random key in the form, which the user can change. Shopify acts on a key only once, so running the action again with the same key doesn't repeat the change. Since version `2026-04` this covers 14 inventory, location and refund mutations.
 
 ## SHOP-7 Testing
 
