@@ -11,6 +11,8 @@ export interface GeneratedInput {
   required?: boolean;
   values?: string[];
   help?: string;
+  /** For kind "group". */
+  fields?: GeneratedInput[];
 }
 
 /** SHOP-4.2 */
@@ -32,6 +34,10 @@ function base(input: GeneratedInput): z.ZodType {
       return z.iso.date({ error: "Enter a date like 2026-12-31" });
     case "enum":
       return z.enum(input.values as [string, ...string[]]);
+    case "multiline":
+      return z.string();
+    case "group":
+      return inputsSchema(input.fields ?? []);
     case "list":
       return z.array(z.unknown()).min(1);
     case "object":
@@ -43,12 +49,22 @@ function base(input: GeneratedInput): z.ZodType {
   }
 }
 
-const IS_JSON = new Set(["list", "object", "json"]);
+const WIDGETS: Record<string, Record<string, unknown>> = {
+  list: jsonField,
+  object: jsonField,
+  json: jsonField,
+  multiline: { "x-widget": "multiline" },
+  key: { "x-generate": "uuid" },
+};
+
+export function inputsSchema(inputs: GeneratedInput[]): z.ZodObject {
+  return z.object(Object.fromEntries(inputs.map((i) => [i.name, inputSchema(i)])));
+}
 
 export function inputSchema(input: GeneratedInput): z.ZodType {
   if (input.name === "first") return PAGE_SIZE;
   let schema = base(input);
   if (!input.required) schema = schema.optional();
   if (input.help) schema = schema.describe(input.help);
-  return schema.meta({ title: input.label, ...(IS_JSON.has(input.kind) ? jsonField : {}) });
+  return schema.meta({ title: input.label, ...WIDGETS[input.kind] });
 }

@@ -6,6 +6,8 @@ interface Override {
   name?: string;
   description?: string;
   columns?: Columns;
+  /** Inputs to mask in the returned request and history (SHOP-6.2), e.g. "input.sessionToken". */
+  sensitive?: string[];
 }
 
 const ORDER_COLUMNS: Columns = [
@@ -33,7 +35,44 @@ const STOCK_DOCUMENT: Columns = [
   ["status", "Status"],
 ];
 
+/** Phase B: names the generator can't make readable, and secrets the user types. */
+const WRITES: Record<string, Override> = {
+  app_purchase_one_time_create: { name: "Create one-time app purchase" },
+  cash_drawer_find_or_create: { name: "Find or create cash drawer" },
+  channel_full_sync: { name: "Sync whole channel" },
+  comment_not_spam: { name: "Mark comment as not spam" },
+  comment_spam: { name: "Mark comment as spam" },
+  company_contact_remove_from_company: { name: "Remove contact from company" },
+  customer_payment_method_create_from_duplication_data: {
+    name: "Create customer payment method from another store's",
+    sensitive: ["encryptedDuplicationData"],
+  },
+  customer_payment_method_credit_card_create: { sensitive: ["sessionId"] },
+  customer_payment_method_credit_card_update: { sensitive: ["sessionId"] },
+  data_sale_opt_out: { name: "Opt a customer out of data sale" },
+  delegate_access_token_destroy: { sensitive: ["accessToken"] },
+  delivery_customization_activation: { name: "Activate or deactivate delivery customizations" },
+  draft_order_calculate: { sensitive: ["input.sessionToken"] },
+  draft_order_create: { sensitive: ["input.sessionToken"] },
+  draft_order_create_from_order: { name: "Create draft order from order" },
+  draft_order_update: { sensitive: ["input.sessionToken"] },
+  file_acknowledge_update_failed: { name: "Acknowledge failed file update" },
+  flow_trigger_receive: { name: "Send a trigger to Shopify Flow" },
+  fulfillment_order_line_items_prepared_for_pickup: { name: "Mark fulfillment orders as ready for pickup" },
+  gift_card_create: { sensitive: ["input.code"] },
+  payment_customization_activation: { name: "Activate or deactivate payment customizations" },
+  point_of_sale_device_payment_session_count: { name: "Count cash in point of sale device payment session" },
+  product_full_sync: { name: "Sync all products" },
+  publishable_publish: { name: "Publish to sales channels" },
+  publishable_unpublish: { name: "Unpublish from sales channels" },
+  remove_from_return: { name: "Remove items from return" },
+  reverse_delivery_create_with_shipping: { name: "Create reverse delivery with shipping" },
+  url_redirect_bulk_delete_by_saved_search: { name: "Bulk delete by saved search (URL redirect)" },
+  url_redirect_bulk_delete_by_search: { name: "Bulk delete by search (URL redirect)" },
+};
+
 export const OVERRIDES: Record<string, Override> = {
+  ...WRITES,
   shop: { name: "Get store details", description: "The connected store: name, plan, currency, time zone and settings." },
   products: {
     columns: [

@@ -1,11 +1,10 @@
 /** Builds the catalog from generated.json, with the hand-made parts on top (SHOP-3). */
-import { z } from "zod";
 import type { ActionDef, ActionKind } from "@/core/provider";
 import { GRAPHQL_PATH } from "../client";
 import generated from "../generated.json";
-import { inputSchema, type GeneratedInput } from "./inputs";
+import { inputsSchema, type GeneratedInput } from "./inputs";
 import { OVERRIDES } from "./overrides";
-import { rawQuery } from "./raw";
+import { rawMutation, rawQuery } from "./raw";
 
 interface GeneratedOperation {
   operation: string;
@@ -37,7 +36,8 @@ function toAction(op: GeneratedOperation): ActionDef {
     method: "POST",
     path: GRAPHQL_PATH,
     graphql: op.document,
-    params: op.inputs ? { body: z.object(Object.fromEntries(op.inputs.map((i) => [i.name, inputSchema(i)]))) } : {},
+    ...(own.sensitive ? { sensitive: own.sensitive } : {}),
+    params: op.inputs ? { body: inputsSchema(op.inputs) } : {},
     ...(op.list
       ? {
           result: {
@@ -47,7 +47,9 @@ function toAction(op: GeneratedOperation): ActionDef {
             ...(op.link ? { links: [{ field: "id", actionId: op.link, param: "id" }] } : {}),
           },
         }
-      : {}),
+      : op.link
+        ? { result: { links: [{ field: "id", actionId: op.link, param: "id" }] } }
+        : {}),
   };
 }
 
@@ -55,4 +57,6 @@ const operations = (generated.operations as GeneratedOperation[])
   .map(toAction)
   .sort((a, b) => rank(a.category) - rank(b.category) || a.category.localeCompare(b.category));
 
-export const shopifyActions: ActionDef[] = [rawQuery, ...operations];
+const secrets = [...new Set(operations.flatMap((a) => a.sensitive ?? []))];
+
+export const shopifyActions: ActionDef[] = [rawQuery, rawMutation(secrets), ...operations];

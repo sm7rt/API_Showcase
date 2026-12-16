@@ -25,7 +25,7 @@ import {
   validate,
 } from "graphql";
 
-const PHASES = ["A"];
+const PHASES = ["A", "B"];
 const root = new URL("../", import.meta.url);
 const snapshot = JSON.parse(await readFile(new URL("specs/providers/shopify/operations.json", root), "utf8"));
 const schema = buildClientSchema(await loadSchema(process.argv[2]), {
@@ -38,6 +38,9 @@ const HIDDEN_ARGS = new Set(["last", "before", "after"]);
 
 /** Plain fields that probably need another access scope than the record itself (design §4). */
 const LEAVE_OUT = new Set(["resourcePublicationsCount", "availablePublicationsCount", "sellingPlanGroupsCount", "feedback"]);
+
+/** Parts of a mutation's answer that are about another resource: the store itself. */
+const LEAVE_OUT_OF_ANSWERS = new Set(["shop"]);
 
 /** Types without plain fields of their own. */
 const FIXED_SELECTION = {
@@ -109,19 +112,44 @@ function connectionNode(type) {
     : { at: "edges", type: getNamedType(getNamedType(edges.type).getFields().node.type) };
 }
 
-function documentFor(field, args) {
+/** What a mutation returns: plain values, each returned record's plain fields, and its user errors. */
+function selectPayload(type) {
+  const out = [];
+  for (const field of Object.values(type.getFields())) {
+    if (!usable(field) || LEAVE_OUT_OF_ANSWERS.has(field.name)) continue;
+    const named = getNamedType(field.type);
+    if (isLeaf(named)) out.push(field.name);
+    else if (/userErrors$/i.test(field.name)) {
+      out.push(`${field.name} { ${["field", "message", "code"].filter((n) => named.getFields()[n]).join(" ")} }`);
+    } else if (!isConnection(named)) out.push(`${field.name} ${select(named, 1) || "{ __typename }"}`);
+  }
+  return `{ ${out.join(" ")} }`;
+}
+
+/** Since 2026-04 Shopify refuses some mutations without a key in this directive. Only their description says so. */
+const needsKey = (field) => /`@idempotent`/.test(field.description ?? "");
+const KEY = "idempotencyKey";
+
+/** An argument with a default may be left empty, so its variable can't be required even if the argument is. */
+const variableType = (arg) => (isNonNullType(arg.type) && arg.default !== undefined ? arg.type.ofType : arg.type);
+
+function documentFor(field, args, operation) {
   const type = getNamedType(field.type);
   let body = "";
-  if (isConnection(type)) {
+  if (operation === "mutation") body = selectPayload(type);
+  else if (isConnection(type)) {
     const node = connectionNode(type);
     const inner = isLeaf(node.type) ? "" : select(node.type, 1);
     body = `{ ${node.at} ${node.at === "edges" ? `{ node ${inner} }` : inner} pageInfo { hasNextPage endCursor } }`;
   } else if (!isLeaf(type)) body = select(type, 1) || "{ __typename }";
   // The cursor is a variable too, but the form doesn't show it.
   const all = field.args.some((a) => a.name === "after") ? [...args, field.args.find((a) => a.name === "after")] : args;
-  const declared = all.length > 0 ? `(${all.map((a) => `$${a.name}: ${a.type}`).join(", ")})` : "";
+  const keyed = operation === "mutation" && needsKey(field);
+  const variables = [...all.map((a) => `$${a.name}: ${variableType(a)}`), ...(keyed ? [`$${KEY}: String!`] : [])];
+  const declared = variables.length > 0 ? `(${variables.join(", ")})` : "";
   const passed = all.length > 0 ? `(${all.map((a) => `${a.name}: $${a.name}`).join(", ")})` : "";
-  return print(parse(`query ${field.name}${declared} { ${field.name}${passed} ${body} }`));
+  const directive = keyed ? ` @idempotent(key: $${KEY})` : "";
+  return print(parse(`${operation} ${field.name}${declared} { ${field.name}${passed}${directive} ${body} }`));
 }
 
 // ---- Help text ----
@@ -157,18 +185,87 @@ function defaultNote(arg) {
 
 const ID_ARG = /^(.*?)Ids?$/;
 
+const recordNamed = (name) => {
+  const guess = name[0].toUpperCase() + name.slice(1);
+  return [guess, guess.replace(/s$/, ""), guess.replace(/ies$/, "y")].find((g) => isRecord(schema.getType(g)));
+};
+
+/** "productVariantsBulkCreate" → "ProductVariant": the record a mutation is about, when only a verb follows it. */
+function recordOf(operation) {
+  const parts = operation.split(/(?=[A-Z])/);
+  for (let n = parts.length - 1; n > 0; n--) {
+    const next = parts[n].toLowerCase();
+    const found = (next === "bulk" || VERBS.has(next)) && recordNamed(parts.slice(0, n).join(""));
+    if (found) return found;
+  }
+  return undefined;
+}
+
+/** "destinationLocation" → "Location": the longest end of an input's name that is a record. */
+function recordAtEnd(word) {
+  const parts = word.split(/(?=[A-Z])/);
+  for (let n = 0; n < parts.length; n++) {
+    const found = recordNamed(parts.slice(n).join(""));
+    if (found) return found;
+  }
+  return undefined;
+}
+
+/** Where Shopify's input names and record names differ. */
+const ID_TYPES = [
+  [/^discountAutomatic\w*\.ids?$/, "DiscountAutomaticNode"],
+  [/^discountCode\w*\.ids?$/, "DiscountCodeNode"],
+  [/^discountBulkTags\w*\.ids$/, "DiscountNode"],
+  [/^discount(Code)?RedeemCode\w*\.discountId$/, "DiscountCodeNode"],
+  [/^theme\w*\.(id|themeId)$/, "OnlineStoreTheme"],
+  [/^draftOrder(Bulk|Invoice)\w*\.ids?$/, "DraftOrder"],
+  [/^subscription\w*\.contractId$/, "SubscriptionContract"],
+  [/^subscription\w*\.draftId$/, "SubscriptionDraft"],
+  [/^metafieldDefinition\w*\.definitionId$/, "MetafieldDefinition"],
+  [/^customer\w*\.addressId$/, "MailingAddress"],
+  [/^customerMerge\./, "Customer"],
+  [/^orderInvoice\w*\.id$/, "Order"],
+  [/^comment\w*\.id$/, "Comment"],
+  [/\.parentTransactionId$/, "OrderTransaction"],
+  [/\.variants?(Ids?|sIds|IdsToDelete|ToAssociate|ToDissociate)$/, "ProductVariant"],
+  [/ByVariantId$/, "ProductVariant"],
+  [/\.(origin|destination)Id$/, "Location"],
+  [/^orderCreate\.userId$/, "StaffMember"],
+  [/^product\w+\.category$/, "TaxonomyCategory"],
+  [/^publishable\w+\.id$/, "Product"],
+  [/^(tagsAdd|tagsRemove)\.id$/, "Product"],
+];
+
 /** The record type an ID argument is about, when the operation makes it clear. */
-function idExample(field, arg) {
+function idExample(field, arg, operation) {
   const type = getNamedType(field.type);
   const target = isConnection(type) ? connectionNode(type).type : type;
   const word = ID_ARG.exec(arg.name)?.[1];
-  const guess = arg.name === "id" ? target.name : word && word[0].toUpperCase() + word.slice(1);
-  const known = guess && schema.getType(guess);
-  if (isObjectType(known) && known.getFields().id) return `gid://shopify/${guess}/123`;
+  let guess;
+  if (operation === "mutation") {
+    guess = ID_TYPES.find(([at]) => at.test(`${field.name}.${arg.name}`))?.[1];
+    guess ??= /^ids?$/.test(arg.name) ? recordOf(field.name) : recordAtEnd(word || arg.name.replace(/To[A-Z][a-z]+$/, ""));
+  } else {
+    guess = arg.name === "id" ? target.name : word && word[0].toUpperCase() + word.slice(1);
+  }
+  if (guess && isRecord(schema.getType(guess))) return `gid://shopify/${guess}/123`;
   return target.name === "Node" ? "gid://shopify/Product/123" : "gid://shopify/<Type>/123";
 }
 
-function inputFor(field, arg) {
+const fieldList = (type) =>
+  Object.values(type.getFields()).filter((f) => !f.deprecationReason).map((f) => `${f.name} (${f.type})`).join(", ");
+
+const KEY_HELP = "Shopify acts on a key only once: keep it to retry safely, change it to run again";
+
+/** Texts with line breaks that aren't HTML. */
+const LONG_TEXT = new Set(["bulkOperationRunQuery.query", "bulkOperationRunMutation.mutation"]);
+
+/** Within a group: what identifies the record, what Shopify requires, other plain fields, then JSON. */
+const formRank = (input) =>
+  /^(id|title|name)$/.test(input.name) ? 0 : input.required ? 1 : ["list", "object", "json"].includes(input.kind) ? 3 : 2;
+
+/** `operation`: "query" or "mutation". `groups`: an input object becomes a group of fields one level down, and JSON below that (design §4 "Inputs"). */
+function inputFor(field, arg, { operation = "query", groups = false } = {}) {
   const required = isNonNullType(arg.type) && arg.default === undefined;
   const type = isNonNullType(arg.type) ? arg.type.ofType : arg.type;
   const named = getNamedType(type);
@@ -178,19 +275,25 @@ function inputFor(field, arg) {
 
   if (isListType(type)) {
     input.kind = "list";
-    notes.push(named.name === "ID" ? `A JSON list, e.g. ["${idExample(field, arg)}"]` : `A JSON list of ${named.name}`);
+    notes.push(named.name === "ID" ? `A JSON list, e.g. ["${idExample(field, arg, operation)}"]` : named.name === "String" ? 'A JSON list, e.g. ["first", "second"]' : `A JSON list of ${named.name}${isInputObjectType(named) ? `, each with: ${fieldList(named)}` : ""}`);
     if (isEnumType(named)) notes.push(`Values: ${named.getValues().map((v) => v.name).join(", ")}`);
   } else if (isEnumType(named)) {
     input.kind = "enum";
     input.values = named.getValues().filter((v) => !v.deprecationReason).map((v) => v.name);
+  } else if (isInputObjectType(named) && groups && !named.isOneOf) {
+    input.kind = "group";
+    input.fields = Object.values(named.getFields()).filter((f) => !f.deprecationReason).map((f) => inputFor(field, f, { operation })).sort((a, b) => formRank(a) - formRank(b));
   } else if (isInputObjectType(named)) {
     input.kind = "object";
-    const inner = Object.values(named.getFields()).filter((f) => !f.deprecationReason);
-    const oneOf = named.isOneOf ? "Fill in one of" : "Fields";
-    notes.push(`JSON. ${oneOf}: ${inner.map((f) => `${f.name} (${f.type})`).join(", ")}`);
+    notes.push(`JSON. ${named.isOneOf ? "Fill in one of" : "Fields"}: ${fieldList(named)}`);
+  } else if (arg.name === KEY) {
+    input.kind = "key";
+    notes.push(KEY_HELP);
+  } else if (named.name === "HTML" || (named.name === "String" && /Html$|^(body|note)$/.test(arg.name)) || LONG_TEXT.has(`${field.name}.${arg.name}`)) {
+    input.kind = "multiline";
   } else {
     input.kind = { Int: "integer", Float: "number", Boolean: "boolean", DateTime: "datetime", Date: "date", JSON: "json" }[named.name] ?? "text";
-    if (named.name === "ID") notes.push(`Format: ${idExample(field, arg)}`);
+    if (named.name === "ID") notes.push(`Format: ${idExample(field, arg, operation)}`);
   }
   const note = defaultNote(arg);
   if (note && arg.name !== "first") notes.push(note);
@@ -201,7 +304,7 @@ function inputFor(field, arg) {
 
 // ---- Names, columns and links ----
 
-const SPELLING = { id: "ID", ids: "IDs", url: "URL", api: "API", kyc: "KYC", pos: "POS", sku: "SKU", shopify: "Shopify", shopifyql: "ShopifyQL" };
+const SPELLING = { id: "ID", ids: "IDs", url: "URL", api: "API", kyc: "KYC", pos: "POS", sku: "SKU", shopify: "Shopify", shopifyql: "ShopifyQL", sms: "SMS", paypal: "PayPal", html: "HTML", seo: "SEO" };
 const words = (name) =>
   name
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
@@ -210,6 +313,42 @@ const words = (name) =>
     .map((w) => SPELLING[w] ?? w)
     .join(" ");
 const snake = (name) => name.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase();
+
+/** Shopify puts the verb last or in the middle: productCreate, orderEditAddVariant. */
+const VERBS = new Set(
+  `accept acknowledge activate add adjust append apply approve assign begin cancel capture change charge close commit complete
+  concatenate configure copy create credit deactivate debit decline delete destroy detach disable dispose duplicate edit enable
+  expire extend fail generate get hold install join leave make mark merge move open opt pause pin process publish purchase
+  receive register reject release remove reopen reorder replace report request reroute reschedule resolve revoke run search send
+  set skip split submit sync toggle uninstall unpin unpublish unskip update upsert void calculate preview`.split(/\s+/),
+);
+
+/** Verbs that are also nouns, so an earlier verb wins: "fulfillmentOrderReleaseHold". */
+const ALSO_NOUNS = new Set(["request", "hold", "search", "edit"]);
+
+/** Shopify's word order, e.g. "discount automatic basic", in plain English. */
+const subjectWords = (text) =>
+  text
+    .replace(/^discount (automatic|code)(?: (app|basic|bxgy|free shipping))?$/, (_, how, what) =>
+      [{ bxgy: "buy X get Y" }[what] ?? what, how === "code" ? "discount code" : "automatic discount"].filter(Boolean).join(" "),
+    )
+    .replace("whats app", "WhatsApp")
+    .replace("pub sub", "Pub/Sub");
+
+/** "productVariantsBulkCreate" → "Bulk create product variants", "orderEditAddVariant" → "Add variant (order edit)". */
+function mutationName(name) {
+  const raw = words(name).split(" ");
+  const bulk = raw.includes("bulk") && !raw.join(" ").startsWith("bulk operation");
+  const parts = bulk ? raw.filter((w) => w !== "bulk") : raw;
+  const last = parts.length - 1;
+  const first = parts.findIndex((w) => VERBS.has(w) && !ALSO_NOUNS.has(w));
+  const at = VERBS.has(parts[last]) && (first < 0 || !ALSO_NOUNS.has(parts[last])) ? last : first;
+  const subject = subjectWords(parts.slice(0, at < 0 ? undefined : at).join(" "));
+  const rest = at < 0 ? "" : parts.slice(at + 1).join(" ");
+  const verb = `${bulk ? "bulk " : ""}${at < 0 ? "" : parts[at]}`;
+  const text = [verb, rest || subject].filter(Boolean).join(" ") + (rest && subject ? ` (${subject})` : "");
+  return text[0].toUpperCase() + text.slice(1);
+}
 
 function nameFor(field) {
   const text = words(field.name);
@@ -254,23 +393,46 @@ for (const op of snapshot.operations) {
   }
 }
 
+/** The Get action for the one record a mutation returns. With several kinds, an `id` could be any of them. */
+function changedRecord(field) {
+  const types = new Set(
+    Object.values(getNamedType(field.type).getFields())
+      .filter((f) => usable(f) && !LEAVE_OUT_OF_ANSWERS.has(f.name))
+      .map((f) => getNamedType(f.type))
+      .filter((t) => !isLeaf(t) && (isRecord(t) || isInterfaceType(t) || isUnionType(t)))
+      .map((t) => t.name),
+  );
+  return types.size === 1 ? getters.get([...types][0]) : undefined;
+}
+
 // ---- Output ----
 
 const problems = [];
 const operations = [];
 for (const op of snapshot.operations) {
   if (!PHASES.includes(op.phase)) continue;
-  const field = schema.getQueryType().getFields()[op.name];
+  const isMutation = op.type === "mutation";
+  const field = (isMutation ? schema.getMutationType() : schema.getQueryType()).getFields()[op.name];
   if (!field) {
     problems.push(`${op.name}: not in the schema`);
     continue;
   }
   const args = field.args.filter((a) => !a.deprecationReason && !HIDDEN_ARGS.has(a.name));
-  const document = documentFor(field, args);
+  const document = documentFor(field, args, op.type);
   for (const e of validate(schema, parse(document))) problems.push(`${op.name}: ${e.message}`);
 
-  const entry = { operation: op.name, id: snake(op.name), name: nameFor(field), description: plain(op.summary), category: op.category, kind: op.kind, document };
-  if (args.length > 0) entry.inputs = args.map((a) => inputFor(field, a));
+  const entry = { operation: op.name, id: snake(op.name), name: isMutation ? mutationName(op.name) : nameFor(field), description: plain(op.summary), category: op.category, kind: op.kind, document };
+  const inputs = args.map((a) => inputFor(field, a, { operation: op.type, groups: isMutation }));
+  if (isMutation && needsKey(field)) {
+    inputs.push({ name: KEY, label: label(KEY), type: "String", required: true, kind: "key", help: KEY_HELP });
+  }
+  if (inputs.length > 0) entry.inputs = inputs;
+  if (isMutation) {
+    const record = changedRecord(field);
+    if (record) entry.link = record;
+    operations.push(entry);
+    continue;
+  }
 
   const type = getNamedType(field.type);
   const unwrapped = isNonNullType(field.type) ? field.type.ofType : field.type;
