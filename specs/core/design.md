@@ -281,6 +281,23 @@ text: z.string().refine((s) => s.trim() !== "").optional()
 
 Existing fields don't change unless their action opts in. No Finix action does so here.
 
+### GraphQL actions (CORE-3.4, 5.14, 6.6, 6.9)
+
+Status: Draft, for Shopify. Two optional additions:
+
+```ts
+// ActionDef: the GraphQL document to send. The body schema describes its variables.
+graphql?: string;
+// Provider: true when a 2xx response is really a failure, e.g. {"errors": [...]}.
+isFailure?(res: RawResponse): boolean;
+```
+
+- **`graphql` (CORE-5.14).** The form shows the variables as ordinary body fields. `buildRequest` sends `{ query: <document>, variables: <form values> }`, in the browser preview and on the server. It can't be combined with `fixedBody`, `extraBodyField` or another `bodyEncoding`; the registry check rejects that. `sensitive` paths start at the variables, as they do in the form.
+- **Preview.** When the body has a `query` from `graphql`, the preview shows the document with its line breaks, then the variables as JSON.
+- **Links (CORE-6.6).** `ResultLink.param` may name a top-level body field of a target action that has `graphql`. The action page already fills body fields from the address, so only the registry check changes.
+- **`isFailure` (CORE-6.9).** The execute pipeline treats a result as ok when the status is 2xx and `isFailure` is absent or false. Otherwise it calls `normalizeError`. `ActionResult.status` keeps the real status, so a failure can show "HTTP 200". The FizTrade draft (PR #15) has the same addition as its task 6.3; whichever is built first covers both.
+- **Redaction (CORE-3.4).** The execute pipeline and the connect route call `secretsOf` after calling the provider instead of before, so a token the provider fetched during the call is also redacted.
+
 ## 7. Project layout
 
 ```

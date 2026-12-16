@@ -1,0 +1,6687 @@
+{
+ "source": "https://shopify.dev/admin-graphql-direct-proxy/2026-10",
+ "apiVersion": "2026-10",
+ "read": "2026-12-16",
+ "operations": [
+  {
+   "name": "abandonedCheckouts",
+   "type": "query",
+   "category": "Marketing and analytics",
+   "summary": "Returns a list of abandoned checkouts.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "abandonedCheckoutsCount",
+   "type": "query",
+   "category": "Marketing and analytics",
+   "summary": "Returns the count of abandoned checkouts for the given shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "abandonment",
+   "type": "query",
+   "category": "Marketing and analytics",
+   "summary": "Returns a Abandonment resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "abandonmentByAbandonedCheckoutId",
+   "type": "query",
+   "category": "Marketing and analytics",
+   "summary": "Returns an Abandonment by the Abandoned Checkout ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "analyticsTargets",
+   "type": "query",
+   "category": "Marketing and analytics",
+   "summary": "Returns a paginated list of analytics targets for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "app",
+   "type": "query",
+   "category": "Apps and access",
+   "summary": "Retrieves an App by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "appByHandle",
+   "type": "query",
+   "category": "Apps and access",
+   "summary": "Retrieves an app by its unique handle.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "appByKey",
+   "type": "query",
+   "category": "Apps and access",
+   "summary": "Retrieves an App by its client ID (API key).",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "appDiscountType",
+   "type": "query",
+   "category": "Apps and access",
+   "summary": "An app discount type.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "appDiscountTypes",
+   "type": "query",
+   "category": "Apps and access",
+   "summary": "A list of app discount types installed by apps.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "appDiscountTypesNodes",
+   "type": "query",
+   "category": "Apps and access",
+   "summary": "A list of app discount types installed by apps.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "appInstallation",
+   "type": "query",
+   "category": "Apps and access",
+   "summary": "Retrieves an AppInstallation by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "appInstallations",
+   "type": "query",
+   "category": "Apps and access",
+   "summary": "A paginated list of AppInstallation objects across multiple stores where your app is installed.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "article",
+   "type": "query",
+   "category": "Online store",
+   "summary": "Returns a Article resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "articleAuthors",
+   "type": "query",
+   "category": "Online store",
+   "summary": "List of article authors for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "articleTags",
+   "type": "query",
+   "category": "Online store",
+   "summary": "List of all article tags.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "articles",
+   "type": "query",
+   "category": "Online store",
+   "summary": "Returns a paginated list of articles from the shop's blogs.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "assignedFulfillmentOrders",
+   "type": "query",
+   "category": "Fulfillment",
+   "summary": "The paginated list of fulfillment orders assigned to the shop locations owned by the app.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "automaticDiscount",
+   "type": "query",
+   "category": "Discounts",
+   "summary": "Returns a DiscountAutomatic resource by ID.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "automaticDiscountNode",
+   "type": "query",
+   "category": "Discounts",
+   "summary": "Returns a DiscountAutomaticNode resource by ID.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "automaticDiscountNodes",
+   "type": "query",
+   "category": "Discounts",
+   "summary": "Returns a list of automatic discounts.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "automaticDiscountSavedSearches",
+   "type": "query",
+   "category": "Discounts",
+   "summary": "List of the shop's automatic discount saved searches.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "automaticDiscounts",
+   "type": "query",
+   "category": "Discounts",
+   "summary": "Returns a list of automatic discounts that are applied in the cart and at checkout without requiring a discount code.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "availableBackupRegions",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "The geographic regions that you can set as the Shop's backup region.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "availableCarrierServices",
+   "type": "query",
+   "category": "Shipping and delivery",
+   "summary": "Returns the carrier services that are active at checkout, with the shop locations that support each one.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "availableLocales",
+   "type": "query",
+   "category": "Languages and translations",
+   "summary": "Returns all locales that Shopify supports.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "backupRegion",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "The backup region of the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "blog",
+   "type": "query",
+   "category": "Online store",
+   "summary": "Returns a Blog resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "blogs",
+   "type": "query",
+   "category": "Online store",
+   "summary": "Returns a paginated list of the shop's Blog objects.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "blogsCount",
+   "type": "query",
+   "category": "Online store",
+   "summary": "Count of blogs.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "bulkOperation",
+   "type": "query",
+   "category": "Bulk operations",
+   "summary": "Returns a BulkOperation resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "bulkOperations",
+   "type": "query",
+   "category": "Bulk operations",
+   "summary": "Returns the app's bulk operations meeting the specified filters.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "businessEntities",
+   "type": "query",
+   "category": "Shop",
+   "summary": "Returns the list of business entities associated with the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "businessEntity",
+   "type": "query",
+   "category": "Shop",
+   "summary": "Returns a Business Entity by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "carrierService",
+   "type": "query",
+   "category": "Shipping and delivery",
+   "summary": "Returns a DeliveryCarrierService resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "carrierServices",
+   "type": "query",
+   "category": "Shipping and delivery",
+   "summary": "A paginated list of the carrier services that apps registered on the shop with the carrierServiceCreate mutation, whether they're active or not.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "cartTransforms",
+   "type": "query",
+   "category": "Checkout and customer accounts",
+   "summary": "Retrieves all cart transform functions currently deployed by your app within the merchant's store.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "cashDrawer",
+   "type": "query",
+   "category": "Point of sale",
+   "summary": "Returns a CashDrawer resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "cashDrawers",
+   "type": "query",
+   "category": "Point of sale",
+   "summary": "A list of cash drawers in the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "cashManagementLocationSummary",
+   "type": "query",
+   "category": "Point of sale",
+   "summary": "Summary of cash management data for a location.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "cashManagementReasonCodes",
+   "type": "query",
+   "category": "Point of sale",
+   "summary": "Returns the cash management reason codes for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "cashManagementShopSummary",
+   "type": "query",
+   "category": "Point of sale",
+   "summary": "Summary of cash management data across all locations with a POS Pro subscription for a shop, filtered by currency.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "cashTrackingSession",
+   "type": "query",
+   "category": "Point of sale",
+   "summary": "Returns a CashTrackingSession resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "cashTrackingSessions",
+   "type": "query",
+   "category": "Point of sale",
+   "summary": "Returns a shop's cash tracking sessions for locations with a POS Pro subscription.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "catalog",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "Retrieves a catalog by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "catalogOperations",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "Returns the most recent catalog operations for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "catalogs",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "Returns a paginated list of catalogs for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "catalogsCount",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "The count of catalogs belonging to the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "channel",
+   "type": "query",
+   "category": "Sales channels and publishing",
+   "summary": "Returns a Channel by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "channelByHandle",
+   "type": "query",
+   "category": "Sales channels and publishing",
+   "summary": "Returns a Channel by its unique string handle.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "channels",
+   "type": "query",
+   "category": "Sales channels and publishing",
+   "summary": "The list of Channel objects on the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "checkoutAndAccountsConfiguration",
+   "type": "query",
+   "category": "Checkout and customer accounts",
+   "summary": "A checkout and accounts configuration for a shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "checkoutAndAccountsConfigurations",
+   "type": "query",
+   "category": "Checkout and customer accounts",
+   "summary": "List of checkout and accounts configurations on a shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "checkoutBranding",
+   "type": "query",
+   "category": "Checkout and customer accounts",
+   "summary": "Returns the visual customizations for checkout for a given checkout profile.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "checkoutProfile",
+   "type": "query",
+   "category": "Checkout and customer accounts",
+   "summary": "Returns a CheckoutProfile.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "checkoutProfiles",
+   "type": "query",
+   "category": "Checkout and customer accounts",
+   "summary": "List of checkout profiles on a shop.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "codeDiscountNode",
+   "type": "query",
+   "category": "Discounts",
+   "summary": "Returns a code discount resource by ID.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "codeDiscountNodeByCode",
+   "type": "query",
+   "category": "Discounts",
+   "summary": "Retrieves a code discount by its discount code.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "codeDiscountNodes",
+   "type": "query",
+   "category": "Discounts",
+   "summary": "Returns a list of code-based discounts.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "codeDiscountSavedSearches",
+   "type": "query",
+   "category": "Discounts",
+   "summary": "List of the shop's code discount saved searches.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "collection",
+   "type": "query",
+   "category": "Collections",
+   "summary": "Retrieves a collection by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "collectionByHandle",
+   "type": "query",
+   "category": "Collections",
+   "summary": "Retrieves a collection by its unique handle identifier.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "collectionByIdentifier",
+   "type": "query",
+   "category": "Collections",
+   "summary": "Return a collection by an identifier.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "collectionConditionMetafieldDefinitions",
+   "type": "query",
+   "category": "Collections",
+   "summary": "Lists all metafield definitions that can be used to create collection conditions.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "collectionConditionsSources",
+   "type": "query",
+   "category": "Collections",
+   "summary": "Returns the shareable collection sources owned by the given app for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "collectionConditionsSourcesByApp",
+   "type": "query",
+   "category": "Collections",
+   "summary": "Returns the apps that publish shareable collection sources for the shop, paginated.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "collectionRulesConditions",
+   "type": "query",
+   "category": "Collections",
+   "summary": "Lists all rules that can be used to create collections.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "collectionSavedSearches",
+   "type": "query",
+   "category": "Collections",
+   "summary": "Returns a list of the shop's collection saved searches.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "collections",
+   "type": "query",
+   "category": "Collections",
+   "summary": "Retrieves a list of collections in a store.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "collectionsCount",
+   "type": "query",
+   "category": "Collections",
+   "summary": "Count of collections.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "comment",
+   "type": "query",
+   "category": "Online store",
+   "summary": "Returns a Comment resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "comments",
+   "type": "query",
+   "category": "Online store",
+   "summary": "List of the shop's comments.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "companies",
+   "type": "query",
+   "category": "Companies (B2B)",
+   "summary": "A paginated list of companies in the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "companiesCount",
+   "type": "query",
+   "category": "Companies (B2B)",
+   "summary": "The number of companies for a shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "company",
+   "type": "query",
+   "category": "Companies (B2B)",
+   "summary": "Returns a Company resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "companyContact",
+   "type": "query",
+   "category": "Companies (B2B)",
+   "summary": "Returns a CompanyContact resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "companyContactRole",
+   "type": "query",
+   "category": "Companies (B2B)",
+   "summary": "Returns a CompanyContactRole resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "companyLocation",
+   "type": "query",
+   "category": "Companies (B2B)",
+   "summary": "Returns a CompanyLocation resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "companyLocations",
+   "type": "query",
+   "category": "Companies (B2B)",
+   "summary": "A paginated list of CompanyLocation objects for B2B customers.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "consentPolicy",
+   "type": "query",
+   "category": "Checkout and customer accounts",
+   "summary": "Returns the customer privacy consent policies of a shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "consentPolicyRegions",
+   "type": "query",
+   "category": "Checkout and customer accounts",
+   "summary": "List of countries and regions for which consent policies can be created or updated.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "currentAppInstallation",
+   "type": "query",
+   "category": "Apps and access",
+   "summary": "Returns the AppInstallation for the currently authenticated app.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "currentBulkOperation",
+   "type": "query",
+   "category": "Bulk operations",
+   "summary": "Returns the current app's most recent BulkOperation.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "currentStaffMember",
+   "type": "query",
+   "category": "Shop",
+   "summary": "The staff member making the API request.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "customer",
+   "type": "query",
+   "category": "Customers",
+   "summary": "Returns a Customer resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "customerAccountPage",
+   "type": "query",
+   "category": "Checkout and customer accounts",
+   "summary": "Returns a CustomerAccountPage resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "customerAccountPages",
+   "type": "query",
+   "category": "Checkout and customer accounts",
+   "summary": "List of the shop's customer account pages.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "customerByIdentifier",
+   "type": "query",
+   "category": "Customers",
+   "summary": "Return a customer by an identifier.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "customerMergeJobStatus",
+   "type": "query",
+   "category": "Customers",
+   "summary": "Returns the status of a customer merge request job.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "customerMergePreview",
+   "type": "query",
+   "category": "Customers",
+   "summary": "Returns a preview of a customer merge request.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "customerPaymentMethod",
+   "type": "query",
+   "category": "Customers",
+   "summary": "Returns a vaulted customer payment method by its ID, including the instrument type (credit card, PayPal, etc.), billing address, and current status.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "customerSavedSearches",
+   "type": "query",
+   "category": "Customers",
+   "summary": "List of the shop's customer saved searches.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "customerSegmentMembers",
+   "type": "query",
+   "category": "Segments",
+   "summary": "A paginated list of customers that belong to an individual Segment.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "customerSegmentMembersQuery",
+   "type": "query",
+   "category": "Segments",
+   "summary": "Returns a CustomerSegmentMembersQuery resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "customerSegmentMembership",
+   "type": "query",
+   "category": "Segments",
+   "summary": "Whether a member, which is a customer, belongs to a segment.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "customers",
+   "type": "query",
+   "category": "Customers",
+   "summary": "Returns a list of customers in your Shopify store, including key information such as name, email, location, and purchase history.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "customersCount",
+   "type": "query",
+   "category": "Customers",
+   "summary": "The number of customers.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "deletionEvents",
+   "type": "query",
+   "category": "Shop",
+   "summary": "The paginated list of deletion events.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "deliveryCustomization",
+   "type": "query",
+   "category": "Shipping and delivery",
+   "summary": "The delivery customization.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "deliveryCustomizations",
+   "type": "query",
+   "category": "Shipping and delivery",
+   "summary": "The delivery customizations.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "deliveryProfile",
+   "type": "query",
+   "category": "Shipping and delivery",
+   "summary": "Retrieves a DeliveryProfile by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "deliveryProfiles",
+   "type": "query",
+   "category": "Shipping and delivery",
+   "summary": "Returns a paginated list of DeliveryProfile objects for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "deliveryPromiseParticipants",
+   "type": "query",
+   "category": "Shipping and delivery",
+   "summary": "Returns delivery promise participants.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "deliveryPromiseProvider",
+   "type": "query",
+   "category": "Shipping and delivery",
+   "summary": "Lookup a delivery promise provider.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "deliveryPromiseSettings",
+   "type": "query",
+   "category": "Shipping and delivery",
+   "summary": "Represents the delivery promise settings for a shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "discountCodesCount",
+   "type": "query",
+   "category": "Discounts",
+   "summary": "The total number of discount codes for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "discountNode",
+   "type": "query",
+   "category": "Discounts",
+   "summary": "Returns a DiscountNode resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "discountNodes",
+   "type": "query",
+   "category": "Discounts",
+   "summary": "Returns a list of discounts.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "discountNodesCount",
+   "type": "query",
+   "category": "Discounts",
+   "summary": "The total number of discounts for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "discountRedeemCodeBulkCreation",
+   "type": "query",
+   "category": "Discounts",
+   "summary": "Returns a DiscountRedeemCodeBulkCreation resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "discountRedeemCodeSavedSearches",
+   "type": "query",
+   "category": "Discounts",
+   "summary": "List of the shop's redeemed discount code saved searches.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "discountTags",
+   "type": "query",
+   "category": "Discounts",
+   "summary": "List of tags associated to discounts.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "dispute",
+   "type": "query",
+   "category": "Payments and disputes",
+   "summary": "Returns a ShopifyPaymentsDispute resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "disputeEvidence",
+   "type": "query",
+   "category": "Payments and disputes",
+   "summary": "Returns a ShopifyPaymentsDisputeEvidence resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "disputes",
+   "type": "query",
+   "category": "Payments and disputes",
+   "summary": "Returns a paginated list of all Shopify Payments disputes for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "domain",
+   "type": "query",
+   "category": "Shop",
+   "summary": "Returns a Domain resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "draftOrder",
+   "type": "query",
+   "category": "Draft orders",
+   "summary": "Retrieves a draft order by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "draftOrderAvailableDeliveryOptions",
+   "type": "query",
+   "category": "Draft orders",
+   "summary": "Available delivery options for a DraftOrder based on the provided input.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "draftOrderSavedSearches",
+   "type": "query",
+   "category": "Draft orders",
+   "summary": "List of the shop's draft order saved searches.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "draftOrderTag",
+   "type": "query",
+   "category": "Draft orders",
+   "summary": "Returns a DraftOrderTag resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "draftOrders",
+   "type": "query",
+   "category": "Draft orders",
+   "summary": "List of saved draft orders.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "draftOrdersCount",
+   "type": "query",
+   "category": "Draft orders",
+   "summary": "Returns the number of draft orders that match the query.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "event",
+   "type": "query",
+   "category": "Shop",
+   "summary": "Retrieves a single event by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "events",
+   "type": "query",
+   "category": "Shop",
+   "summary": "A paginated list of events that chronicle activities in the store.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "eventsCount",
+   "type": "query",
+   "category": "Shop",
+   "summary": "Count of events.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "fileSavedSearches",
+   "type": "query",
+   "category": "Files",
+   "summary": "A list of the shop's file saved searches.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "files",
+   "type": "query",
+   "category": "Files",
+   "summary": "Retrieves a paginated list of files that have been uploaded to a Shopify store.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "financeAppAccessPolicy",
+   "type": "query",
+   "category": "Payments and disputes",
+   "summary": "Returns the access policy for a finance app .",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "financeKycInformation",
+   "type": "query",
+   "category": "Payments and disputes",
+   "summary": "Returns Know Your Customer (KYC) information for the shop's Shopify Payments account.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "fulfillment",
+   "type": "query",
+   "category": "Fulfillment",
+   "summary": "Retrieves a Fulfillment by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "fulfillmentConstraintRules",
+   "type": "query",
+   "category": "Fulfillment",
+   "summary": "The fulfillment constraint rules that belong to a shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "fulfillmentOrder",
+   "type": "query",
+   "category": "Fulfillment",
+   "summary": "Returns a FulfillmentOrder resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "fulfillmentOrders",
+   "type": "query",
+   "category": "Fulfillment",
+   "summary": "The paginated list of all fulfillment orders.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "fulfillmentService",
+   "type": "query",
+   "category": "Fulfillment",
+   "summary": "Returns a FulfillmentService by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "giftCard",
+   "type": "query",
+   "category": "Gift cards and store credit",
+   "summary": "Retrieves a GiftCard by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "giftCardConfiguration",
+   "type": "query",
+   "category": "Gift cards and store credit",
+   "summary": "The configuration for the shop's gift cards.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "giftCards",
+   "type": "query",
+   "category": "Gift cards and store credit",
+   "summary": "Returns a paginated list of GiftCard objects issued for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "giftCardsCount",
+   "type": "query",
+   "category": "Gift cards and store credit",
+   "summary": "Returns the total count of gift cards that have been issued by the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "inventoryItem",
+   "type": "query",
+   "category": "Inventory",
+   "summary": "Retrieves an inventory item by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "inventoryItems",
+   "type": "query",
+   "category": "Inventory",
+   "summary": "Returns a list of inventory items.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "inventoryLevel",
+   "type": "query",
+   "category": "Inventory",
+   "summary": "Retrieves an inventory level by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "inventoryProperties",
+   "type": "query",
+   "category": "Inventory",
+   "summary": "Returns the shop's inventory configuration, including all inventory quantity names.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "inventoryPurchaseOrder",
+   "type": "query",
+   "category": "Inventory",
+   "summary": "Returns an InventoryPurchaseOrder object by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "inventoryPurchaseOrders",
+   "type": "query",
+   "category": "Inventory",
+   "summary": "Returns a paginated list of purchase orders.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "inventoryShipment",
+   "type": "query",
+   "category": "Inventory",
+   "summary": "Retrieves an InventoryShipment by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "inventoryShipments",
+   "type": "query",
+   "category": "Inventory",
+   "summary": "Returns a paginated list of InventoryShipment objects.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "inventoryTransfer",
+   "type": "query",
+   "category": "Inventory",
+   "summary": "Returns an InventoryTransfer by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "inventoryTransfers",
+   "type": "query",
+   "category": "Inventory",
+   "summary": "Returns a paginated list of InventoryTransfer objects between locations.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "job",
+   "type": "query",
+   "category": "Bulk operations",
+   "summary": "Returns a Job resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "location",
+   "type": "query",
+   "category": "Locations",
+   "summary": "Retrieves a Location by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "locationByIdentifier",
+   "type": "query",
+   "category": "Locations",
+   "summary": "Return a location by an identifier.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "locations",
+   "type": "query",
+   "category": "Locations",
+   "summary": "A paginated list of inventory locations where merchants can stock Product items and fulfill Order items.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "locationsAvailableForDeliveryProfiles",
+   "type": "query",
+   "category": "Shipping and delivery",
+   "summary": "Returns a list of all origin locations available for a delivery profile.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "locationsAvailableForDeliveryProfilesConnection",
+   "type": "query",
+   "category": "Shipping and delivery",
+   "summary": "Returns a list of all origin locations available for a delivery profile.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "locationsCount",
+   "type": "query",
+   "category": "Locations",
+   "summary": "Returns the count of locations for the given shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "manualHoldsFulfillmentOrders",
+   "type": "query",
+   "category": "Fulfillment",
+   "summary": "Returns a list of fulfillment orders that are on hold.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "market",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "Returns a Market resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "marketByGeography",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "Returns the applicable market for a customer based on where they are in the world.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "marketLocalizableResource",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "A resource that can have localized values for different markets.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "marketLocalizableResources",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "Resources that can have localized values for different markets.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "marketLocalizableResourcesByIds",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "Resources that can have localized values for different markets.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "marketRelationships",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "The relationships between all markets in the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "marketRelationshipsStatus",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "The state of the shop's market relationships.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "marketingActivities",
+   "type": "query",
+   "category": "Marketing and analytics",
+   "summary": "A list of marketing activities associated with the marketing app.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "marketingActivity",
+   "type": "query",
+   "category": "Marketing and analytics",
+   "summary": "Returns a MarketingActivity resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "marketingEvent",
+   "type": "query",
+   "category": "Marketing and analytics",
+   "summary": "Returns a MarketingEvent resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "marketingEvents",
+   "type": "query",
+   "category": "Marketing and analytics",
+   "summary": "A list of marketing events associated with the marketing app.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "markets",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "Returns a paginated list of Market objects configured for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "marketsResolvedValues",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "The resolved values for a buyer signal.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "menu",
+   "type": "query",
+   "category": "Online store",
+   "summary": "Returns a Menu resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "menus",
+   "type": "query",
+   "category": "Online store",
+   "summary": "Retrieves navigation menus.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "metafieldDefinition",
+   "type": "query",
+   "category": "Metafields and metaobjects",
+   "summary": "Retrieves a MetafieldDefinition by its identifier.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "metafieldDefinitionTypes",
+   "type": "query",
+   "category": "Metafields and metaobjects",
+   "summary": "The available metafield types that you can use when creating MetafieldDefinition objects.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "metafieldDefinitions",
+   "type": "query",
+   "category": "Metafields and metaobjects",
+   "summary": "Returns a list of metafield definitions.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "metaobject",
+   "type": "query",
+   "category": "Metafields and metaobjects",
+   "summary": "Retrieves a single Metaobject by its global ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "metaobjectByHandle",
+   "type": "query",
+   "category": "Metafields and metaobjects",
+   "summary": "Retrieves a Metaobject by its handle and type.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "metaobjectDefinition",
+   "type": "query",
+   "category": "Metafields and metaobjects",
+   "summary": "Retrieves a MetaobjectDefinition by its global ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "metaobjectDefinitionByType",
+   "type": "query",
+   "category": "Metafields and metaobjects",
+   "summary": "Retrieves a MetaobjectDefinition by its type.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "metaobjectDefinitions",
+   "type": "query",
+   "category": "Metafields and metaobjects",
+   "summary": "Returns a paginated list of all MetaobjectDefinition objects configured for the store.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "metaobjects",
+   "type": "query",
+   "category": "Metafields and metaobjects",
+   "summary": "Returns a paginated list of Metaobject entries for a specific type.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "mobilePlatformApplication",
+   "type": "query",
+   "category": "Apps and access",
+   "summary": "Return a mobile platform application by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "mobilePlatformApplications",
+   "type": "query",
+   "category": "Apps and access",
+   "summary": "List the mobile platform applications.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "node",
+   "type": "query",
+   "category": "General",
+   "summary": "Returns a specific node (any object that implements the Node interface) by ID, in accordance with the Relay specification.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "nodes",
+   "type": "query",
+   "category": "General",
+   "summary": "Returns the list of nodes (any objects that implement the Node interface) with the given IDs, in accordance with the Relay specification.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "onlineStore",
+   "type": "query",
+   "category": "Online store",
+   "summary": "The shop's online store channel.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "order",
+   "type": "query",
+   "category": "Orders",
+   "summary": "The order query retrieves an order by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "orderAttributionDefinitions",
+   "type": "query",
+   "category": "Marketing and analytics",
+   "summary": "Returns approved order attribution definitions for the calling app on the current shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "orderByIdentifier",
+   "type": "query",
+   "category": "Orders",
+   "summary": "Return an order by an identifier.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "orderEditSession",
+   "type": "query",
+   "category": "Orders",
+   "summary": "Returns a OrderEditSession resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "orderPaymentStatus",
+   "type": "query",
+   "category": "Payments and disputes",
+   "summary": "Retrieves the status of a deferred payment by its payment reference ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "orderSavedSearches",
+   "type": "query",
+   "category": "Orders",
+   "summary": "Returns saved searches for orders in the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "orders",
+   "type": "query",
+   "category": "Orders",
+   "summary": "Returns a list of orders placed in the store, including data such as order status, customer, and line item details.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "ordersCount",
+   "type": "query",
+   "category": "Orders",
+   "summary": "Returns the number of orders in the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "page",
+   "type": "query",
+   "category": "Online store",
+   "summary": "Returns a Page resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "pages",
+   "type": "query",
+   "category": "Online store",
+   "summary": "A paginated list of pages from the online store.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "pagesCount",
+   "type": "query",
+   "category": "Online store",
+   "summary": "Count of pages.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "paymentCustomization",
+   "type": "query",
+   "category": "Payments and disputes",
+   "summary": "The payment customization.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "paymentCustomizations",
+   "type": "query",
+   "category": "Payments and disputes",
+   "summary": "The payment customizations.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "paymentTermsTemplates",
+   "type": "query",
+   "category": "Payments and disputes",
+   "summary": "The list of payment terms templates eligible for all shops and users.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "pendingOrdersCount",
+   "type": "query",
+   "category": "Orders",
+   "summary": "The number of pending orders.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "pointOfSaleDevice",
+   "type": "query",
+   "category": "Point of sale",
+   "summary": "Returns a PointOfSaleDevice resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "pointOfSaleDevicePaymentSession",
+   "type": "query",
+   "category": "Point of sale",
+   "summary": "Lookup a point of sale device payment session by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "pointOfSaleDevicePaymentSessions",
+   "type": "query",
+   "category": "Point of sale",
+   "summary": "A list of point of sale device payment sessions in the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "priceList",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "Returns a PriceList by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "priceLists",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "All price lists for a shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "primaryMarket",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "The primary market of the shop.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "privacySettings",
+   "type": "query",
+   "category": "Checkout and customer accounts",
+   "summary": "Privacy related settings for a shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "product",
+   "type": "query",
+   "category": "Products",
+   "summary": "Retrieves a product by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "productByHandle",
+   "type": "query",
+   "category": "Products",
+   "summary": "Retrieves a Product using its handle.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "productByIdentifier",
+   "type": "query",
+   "category": "Products",
+   "summary": "Return a product by an identifier.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "productDuplicateJob",
+   "type": "query",
+   "category": "Products",
+   "summary": "Returns the product duplicate job.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "productFeed",
+   "type": "query",
+   "category": "Products",
+   "summary": "Returns a ProductFeed resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "productFeeds",
+   "type": "query",
+   "category": "Products",
+   "summary": "The product feeds for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "productOperation",
+   "type": "query",
+   "category": "Products",
+   "summary": "Returns a ProductOperation resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "productResourceFeedback",
+   "type": "query",
+   "category": "Products",
+   "summary": "Retrieves product resource feedback for the currently authenticated app, providing insights into product data quality, completeness, and optimization opportunities.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "productSavedSearches",
+   "type": "query",
+   "category": "Products",
+   "summary": "Returns a list of the shop's product saved searches.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "productTags",
+   "type": "query",
+   "category": "Products",
+   "summary": "Returns tags added to Product objects in the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "productTypes",
+   "type": "query",
+   "category": "Products",
+   "summary": "Returns a paginated list of product types assigned to products in the store.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "productVariant",
+   "type": "query",
+   "category": "Products",
+   "summary": "Retrieves a product variant by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "productVariantByIdentifier",
+   "type": "query",
+   "category": "Products",
+   "summary": "Return a product variant by an identifier.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "productVariants",
+   "type": "query",
+   "category": "Products",
+   "summary": "Retrieves a list of product variants associated with a product.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "productVariantsCount",
+   "type": "query",
+   "category": "Products",
+   "summary": "Count of product variants.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "productVendors",
+   "type": "query",
+   "category": "Products",
+   "summary": "The list of vendors added to products.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "products",
+   "type": "query",
+   "category": "Products",
+   "summary": "Retrieves a list of products in a store.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "productsCount",
+   "type": "query",
+   "category": "Products",
+   "summary": "Count of products.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "publicApiVersions",
+   "type": "query",
+   "category": "Apps and access",
+   "summary": "The list of publicly-accessible Admin API versions, including supported versions, the release candidate, and unstable versions.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "publication",
+   "type": "query",
+   "category": "Sales channels and publishing",
+   "summary": "Retrieves a Publication by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "publications",
+   "type": "query",
+   "category": "Sales channels and publishing",
+   "summary": "Returns a paginated list of Publication.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "publicationsCount",
+   "type": "query",
+   "category": "Sales channels and publishing",
+   "summary": "Count of publications.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "publishedProductsCount",
+   "type": "query",
+   "category": "Sales channels and publishing",
+   "summary": "Returns a count of published products by publication ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "refund",
+   "type": "query",
+   "category": "Returns and refunds",
+   "summary": "Retrieves a refund by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "requestedOrderEditCalculate",
+   "type": "query",
+   "category": "Orders",
+   "summary": "The calculated financial outcome of a requested order edit.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "return",
+   "type": "query",
+   "category": "Returns and refunds",
+   "summary": "Retrieves a return by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "returnCalculate",
+   "type": "query",
+   "category": "Returns and refunds",
+   "summary": "Calculates the financial outcome of a Return without creating it.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "returnPolicyProfile",
+   "type": "query",
+   "category": "Returns and refunds",
+   "summary": "Returns a return policy profile of a shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "returnPolicyProfiles",
+   "type": "query",
+   "category": "Returns and refunds",
+   "summary": "Returns the return policy profiles of a shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "returnReasonDefinitions",
+   "type": "query",
+   "category": "Returns and refunds",
+   "summary": "Returns the full library of available return reason definitions.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "returnableFulfillment",
+   "type": "query",
+   "category": "Returns and refunds",
+   "summary": "Returns a ReturnableFulfillment resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "returnableFulfillments",
+   "type": "query",
+   "category": "Returns and refunds",
+   "summary": "List of returnable fulfillments.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "reverseDelivery",
+   "type": "query",
+   "category": "Returns and refunds",
+   "summary": "Returns a ReverseDelivery resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "reverseFulfillmentOrder",
+   "type": "query",
+   "category": "Returns and refunds",
+   "summary": "Returns a ReverseFulfillmentOrder resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "rollout",
+   "type": "query",
+   "category": "Online store",
+   "summary": "A rollout on a shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "rollouts",
+   "type": "query",
+   "category": "Online store",
+   "summary": "Returns the list of rollouts in the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "scriptTag",
+   "type": "query",
+   "category": "Online store",
+   "summary": "<div class=\"note\"><h4>Theme app extensions</h4>   <p>If your app integrates with a Shopify theme and you plan to submit it to the Shopify App Store, you must use theme app extensions instead of Script tags.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "scriptTags",
+   "type": "query",
+   "category": "Online store",
+   "summary": "<div class=\"note\"><h4>Theme app extensions</h4>   <p>If your app integrates with a Shopify theme and you plan to submit it to the Shopify App Store, you must use theme app extensions instead of Script tags.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "segment",
+   "type": "query",
+   "category": "Segments",
+   "summary": "Retrieves a customer Segment by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "segmentFilterSuggestions",
+   "type": "query",
+   "category": "Segments",
+   "summary": "A list of filter suggestions associated with a segment.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "segmentFilters",
+   "type": "query",
+   "category": "Segments",
+   "summary": "A list of filters.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "segmentMigrations",
+   "type": "query",
+   "category": "Segments",
+   "summary": "A list of a shop's segment migrations.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "segmentValueSuggestions",
+   "type": "query",
+   "category": "Segments",
+   "summary": "The list of suggested values corresponding to a particular filter for a segment.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "segments",
+   "type": "query",
+   "category": "Segments",
+   "summary": "Returns a paginated list of Segment objects for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "segmentsCount",
+   "type": "query",
+   "category": "Segments",
+   "summary": "The number of segments for a shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "sellingPlanGroup",
+   "type": "query",
+   "category": "Subscriptions",
+   "summary": "Returns a SellingPlanGroup resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "sellingPlanGroups",
+   "type": "query",
+   "category": "Subscriptions",
+   "summary": "Retrieves a paginated list of SellingPlanGroup objects that belong to the app making the API call.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "serverPixel",
+   "type": "query",
+   "category": "Marketing and analytics",
+   "summary": "The server pixel configured by the app.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "shippingLabel",
+   "type": "query",
+   "category": "Fulfillment",
+   "summary": "Returns a ShippingLabel resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "shop",
+   "type": "query",
+   "category": "Shop",
+   "summary": "Returns the Shop resource corresponding to the access token used in the request.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "shopBillingPreferences",
+   "type": "query",
+   "category": "Shop",
+   "summary": "The shop's billing preferences, including the currency for paying for apps and services.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "shopLocales",
+   "type": "query",
+   "category": "Languages and translations",
+   "summary": "Returns the locales enabled on a shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "shopPayPaymentRequestReceipt",
+   "type": "query",
+   "category": "Payments and disputes",
+   "summary": "Returns a single Shop Pay payment request receipt by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "shopPayPaymentRequestReceipts",
+   "type": "query",
+   "category": "Payments and disputes",
+   "summary": "Returns a paginated list of Shop Pay payment request receipts for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "shopifyFunction",
+   "type": "query",
+   "category": "Apps and access",
+   "summary": "Returns a Shopify Function by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "shopifyFunctions",
+   "type": "query",
+   "category": "Apps and access",
+   "summary": "Returns Shopify Functions owned by the querying API client installed on the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "shopifyPaymentsAccount",
+   "type": "query",
+   "category": "Payments and disputes",
+   "summary": "Returns the Shopify Payments account information for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "shopifyqlQuery",
+   "type": "query",
+   "category": "Marketing and analytics",
+   "summary": "Executes a ShopifyQL query to analyze store data and returns results in a tabular format.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "staffMember",
+   "type": "query",
+   "category": "Shop",
+   "summary": "Retrieves a staff member by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "staffMembers",
+   "type": "query",
+   "category": "Shop",
+   "summary": "Returns a paginated list of StaffMember objects for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "standardMetafieldDefinitionTemplates",
+   "type": "query",
+   "category": "Metafields and metaobjects",
+   "summary": "Retrieves preset metafield definition templates for common use cases.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "storeCreditAccount",
+   "type": "query",
+   "category": "Gift cards and store credit",
+   "summary": "Retrieves a StoreCreditAccount by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "storeCreditConfiguration",
+   "type": "query",
+   "category": "Gift cards and store credit",
+   "summary": "Returns the store credit configuration for a shop, including whether store credit is enabled for customers at checkout.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "subscriptionBillingAttempt",
+   "type": "query",
+   "category": "Subscriptions",
+   "summary": "Returns a SubscriptionBillingAttempt resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "subscriptionBillingAttempts",
+   "type": "query",
+   "category": "Subscriptions",
+   "summary": "Returns subscription billing attempts on a store.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "subscriptionBillingCycle",
+   "type": "query",
+   "category": "Subscriptions",
+   "summary": "Returns a subscription billing cycle found either by cycle index or date.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "subscriptionBillingCycleBulkResults",
+   "type": "query",
+   "category": "Subscriptions",
+   "summary": "Retrieves the results of the asynchronous job for the subscription billing cycle bulk action based on the specified job ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "subscriptionBillingCycles",
+   "type": "query",
+   "category": "Subscriptions",
+   "summary": "Returns subscription billing cycles for a contract ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "subscriptionContract",
+   "type": "query",
+   "category": "Subscriptions",
+   "summary": "Retrieves a SubscriptionContract by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "subscriptionContractCalculation",
+   "type": "query",
+   "category": "Subscriptions",
+   "summary": "Returns a subscription contract calculation by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "subscriptionContracts",
+   "type": "query",
+   "category": "Subscriptions",
+   "summary": "Returns a SubscriptionContractConnection containing subscription contracts.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "subscriptionDraft",
+   "type": "query",
+   "category": "Subscriptions",
+   "summary": "Returns a Subscription Draft resource by ID.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "taxonomy",
+   "type": "query",
+   "category": "Products",
+   "summary": "Access to Shopify's standardized product taxonomy for categorizing products.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "tenderTransactions",
+   "type": "query",
+   "category": "Payments and disputes",
+   "summary": "Transactions representing a movement of money between customers and the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "theme",
+   "type": "query",
+   "category": "Online store",
+   "summary": "Returns an OnlineStoreTheme by its ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "themes",
+   "type": "query",
+   "category": "Online store",
+   "summary": "Returns a paginated list of OnlineStoreTheme objects for the online store.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "translatableResource",
+   "type": "query",
+   "category": "Languages and translations",
+   "summary": "Retrieves a resource that has translatable fields.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "translatableResources",
+   "type": "query",
+   "category": "Languages and translations",
+   "summary": "Returns a paginated list of TranslatableResource objects for a specific resource type.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "translatableResourcesByIds",
+   "type": "query",
+   "category": "Languages and translations",
+   "summary": "Returns a paginated list of TranslatableResource objects for the specified resource IDs.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "urlRedirect",
+   "type": "query",
+   "category": "Online store",
+   "summary": "Returns a UrlRedirect resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "urlRedirectImport",
+   "type": "query",
+   "category": "Online store",
+   "summary": "Returns a UrlRedirectImport resource by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "urlRedirectSavedSearches",
+   "type": "query",
+   "category": "Online store",
+   "summary": "A list of the shop's URL redirect saved searches.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "urlRedirects",
+   "type": "query",
+   "category": "Online store",
+   "summary": "A list of redirects for a shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "urlRedirectsCount",
+   "type": "query",
+   "category": "Online store",
+   "summary": "Count of redirects.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "validation",
+   "type": "query",
+   "category": "Checkout and customer accounts",
+   "summary": "Validation available on the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "validations",
+   "type": "query",
+   "category": "Checkout and customer accounts",
+   "summary": "Validations available on the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "webPixel",
+   "type": "query",
+   "category": "Marketing and analytics",
+   "summary": "Returns a web pixel by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "webPresences",
+   "type": "query",
+   "category": "Markets and price lists",
+   "summary": "The web presences for the shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "webhookSubscription",
+   "type": "query",
+   "category": "Webhooks",
+   "summary": "Returns a webhook subscription by ID.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "webhookSubscriptions",
+   "type": "query",
+   "category": "Webhooks",
+   "summary": "Retrieves a paginated list of webhook subscriptions created using the API for the current app and shop.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "webhookSubscriptionsCount",
+   "type": "query",
+   "category": "Webhooks",
+   "summary": "The count of webhook subscriptions.",
+   "phase": "A",
+   "kind": "read"
+  },
+  {
+   "name": "abandonmentEmailStateUpdate",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Updates the email state value for an abandonment.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "abandonmentUpdateActivitiesDeliveryStatuses",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Updates the marketing activities delivery statuses for an abandonment.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "analyticsAnnotationCreate",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Creates an analytics annotation on the shop.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "analyticsAnnotationDelete",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Deletes an analytics annotation.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "analyticsAnnotationUpdate",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Updates an existing analytics annotation.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "analyticsTargetCreate",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Creates an analytics target that defines a merchant's goal for a specific metric over a date range.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "analyticsTargetUpdate",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Updates an existing analytics target.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "analyticsTargetsDelete",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Deletes one or more analytics targets.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "appPurchaseOneTimeCreate",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Creates a one-time charge for app features or services that don't require recurring billing.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "appRevokeAccessScopes",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Revokes previously granted access scopes from an app installation, allowing merchants to reduce an app's permissions without completely uninstalling it.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "appSubscriptionCancel",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Cancels an active app subscription, stopping future billing cycles.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "appSubscriptionCreate",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Creates a recurring or usage-based AppSubscription that charges merchants for app features and services.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "appSubscriptionLineItemUpdate",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Updates the capped amount on usage-based billing for an AppSubscriptionLineItem.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "appSubscriptionTrialExtend",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Extends the trial period for an existing app subscription.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "appUninstall",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Uninstalls an App from a shop.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "appUsageRecordCreate",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Creates a usage charge for an app subscription with usage-based pricing.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "articleCreate",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Creates an Article.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "articleDelete",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Permanently deletes a blog article from a shop's blog.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "articleUpdate",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Updates an existing Article.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "backupRegionUpdate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Update the backup region that is used when we have no better signal of what region a buyer is in.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "blogCreate",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Creates a new blog within a shop, establishing a container for organizing articles.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "blogDelete",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Permanently deletes a blog from a shop.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "blogUpdate",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Updates an existing blog's configuration and settings.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "bulkOperationCancel",
+   "type": "mutation",
+   "category": "Bulk operations",
+   "summary": "Starts the cancelation process of a running bulk operation.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "bulkOperationRunMutation",
+   "type": "mutation",
+   "category": "Bulk operations",
+   "summary": "Creates and runs a bulk operation to import data asynchronously.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "bulkOperationRunQuery",
+   "type": "mutation",
+   "category": "Bulk operations",
+   "summary": "Creates and runs a bulk operation to fetch data asynchronously.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "bulkProductResourceFeedbackCreate",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Creates product feedback for multiple products.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "carrierServiceCreate",
+   "type": "mutation",
+   "category": "Shipping and delivery",
+   "summary": "Creates a carrier service that provides real-time shipping rates to Shopify.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "carrierServiceDelete",
+   "type": "mutation",
+   "category": "Shipping and delivery",
+   "summary": "Removes an existing carrier service.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "carrierServiceUpdate",
+   "type": "mutation",
+   "category": "Shipping and delivery",
+   "summary": "Updates a carrier service.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "cartTransformCreate",
+   "type": "mutation",
+   "category": "Checkout and customer accounts",
+   "summary": "Creates a cart transform function that lets merchants customize how products are bundled and presented during checkout.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "cartTransformDelete",
+   "type": "mutation",
+   "category": "Checkout and customer accounts",
+   "summary": "Removes an existing cart transform function from the merchant's store, disabling any customized bundle or cart modification logic it provided.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "cashDrawerCreate",
+   "type": "mutation",
+   "category": "Point of sale",
+   "summary": "Creates a cash drawer in a provided location.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "cashDrawerFindOrCreate",
+   "type": "mutation",
+   "category": "Point of sale",
+   "summary": "Finds or creates a cash drawer for cash management.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "cashDrawerUpdate",
+   "type": "mutation",
+   "category": "Point of sale",
+   "summary": "Updates a cash drawer.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "cashManagementReasonCodeCreate",
+   "type": "mutation",
+   "category": "Point of sale",
+   "summary": "Create a cash management reason code.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "cashManagementReasonCodeDelete",
+   "type": "mutation",
+   "category": "Point of sale",
+   "summary": "Deletes a cash management reason code.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "catalogContextUpdate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Modifies which contexts, like markets or B2B company locations, can access a Catalog.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "catalogCreate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Creates a Catalog that controls product availability and pricing for specific contexts like markets or B2B company locations.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "catalogDelete",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Delete a catalog.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "catalogUpdate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Updates an existing catalog's configuration.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "channelCreate",
+   "type": "mutation",
+   "category": "Sales channels and publishing",
+   "summary": "Creates a Channel representing a connection between the shop and an external selling platform account.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "channelDelete",
+   "type": "mutation",
+   "category": "Sales channels and publishing",
+   "summary": "Deletes a Channel from the shop.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "channelFullSync",
+   "type": "mutation",
+   "category": "Sales channels and publishing",
+   "summary": "Triggers a full product resync for the specified Channel.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "channelUpdate",
+   "type": "mutation",
+   "category": "Sales channels and publishing",
+   "summary": "Updates the properties of an existing Channel.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "checkoutAndAccountsConfigurationUpdate",
+   "type": "mutation",
+   "category": "Checkout and customer accounts",
+   "summary": "Updates a checkout and accounts configuration.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "checkoutBrandingUpsert",
+   "type": "mutation",
+   "category": "Checkout and customer accounts",
+   "summary": "Updates the visual branding for a CheckoutProfile, customizing how checkout displays to customers.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "collectionAddProducts",
+   "type": "mutation",
+   "category": "Collections",
+   "summary": "Adds multiple products to an existing collection in a single operation.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "collectionAddProductsV2",
+   "type": "mutation",
+   "category": "Collections",
+   "summary": "Adds products to a Collection asynchronously and returns a Job to track the operation's progress.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "collectionConditionsSourceCreate",
+   "type": "mutation",
+   "category": "Collections",
+   "summary": "Creates a shareable collection source that can later be linked to one or more collections.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "collectionConditionsSourceDelete",
+   "type": "mutation",
+   "category": "Collections",
+   "summary": "Deletes a shareable collection source owned by the calling app.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "collectionConditionsSourceUpdate",
+   "type": "mutation",
+   "category": "Collections",
+   "summary": "Updates a shareable collection source owned by the calling app.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "collectionCreate",
+   "type": "mutation",
+   "category": "Collections",
+   "summary": "Creates a collection to group products together in the online store and other sales channels.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "collectionDelete",
+   "type": "mutation",
+   "category": "Collections",
+   "summary": "Deletes a collection and removes it permanently from the store.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "collectionDuplicate",
+   "type": "mutation",
+   "category": "Collections",
+   "summary": "Duplicates a collection.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "collectionPublish",
+   "type": "mutation",
+   "category": "Collections",
+   "summary": "Publishes a collection to a channel.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "collectionRemoveProducts",
+   "type": "mutation",
+   "category": "Collections",
+   "summary": "Removes multiple manually included products from a collection in a single operation.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "collectionReorderProducts",
+   "type": "mutation",
+   "category": "Collections",
+   "summary": "Asynchronously reorders the products of a manually sorted collection.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "collectionUnpublish",
+   "type": "mutation",
+   "category": "Collections",
+   "summary": "Unpublishes a collection.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "collectionUpdate",
+   "type": "mutation",
+   "category": "Collections",
+   "summary": "Updates a collection, modifying its properties, products, or publication settings.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "combinedListingUpdate",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Add, remove and update CombinedListings of a given Product.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "commentApprove",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Approves a pending comment, making it visible to store visitors on the associated blog article.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "commentDelete",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Permanently removes a comment from a blog article.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "commentNotSpam",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Reverses a spam classification on a comment, restoring it to normal moderation status.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "commentSpam",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Marks a comment as spam, removing it from public view.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "companiesDelete",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Deletes a list of companies.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "companyAddressDelete",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Deletes a company address.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "companyAssignCustomerAsContact",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Adds an existing Customer as a contact to a Company.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "companyAssignMainContact",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Assigns the main contact for the company.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "companyContactAssignRole",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Assigns a role to a contact for a location.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "companyContactAssignRoles",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Assigns roles on a company contact.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "companyContactCreate",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Creates a company contact and the associated customer.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "companyContactDelete",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Deletes a company contact.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "companyContactRemoveFromCompany",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Removes a company contact from a Company.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "companyContactRevokeRole",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Revokes a role on a company contact.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "companyContactRevokeRoles",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Revokes roles on a company contact.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "companyContactSendWelcomeEmail",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Sends the company contact a welcome email.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "companyContactUpdate",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Updates a company contact.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "companyContactsDelete",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Deletes one or more company contacts.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "companyCreate",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Creates a Company for B2B commerce.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "companyDelete",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Deletes a company.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "companyLocationAssignAddress",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Updates an address on a company location.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "companyLocationAssignRoles",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Assigns roles on a company location.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "companyLocationAssignStaffMembers",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Creates one or more mappings between a staff member at a shop and a company location.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "companyLocationAssignTaxExemptions",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Assigns tax exemptions to the company location.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "companyLocationCreate",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Creates a new location for a Company.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "companyLocationCreateTaxRegistration",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Creates a tax registration for a company location.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "companyLocationDelete",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Deletes a company location.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "companyLocationRemoveStaffMembers",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Deletes one or more existing mappings between a staff member at a shop and a company location.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "companyLocationRevokeRoles",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Revokes roles on a company location.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "companyLocationRevokeTaxExemptions",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Revokes tax exemptions from the company location.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "companyLocationRevokeTaxRegistration",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Revokes tax registration on a company location.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "companyLocationTaxSettingsUpdate",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Sets the tax settings for a company location.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "companyLocationUpdate",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Updates a company location's information and B2B checkout settings.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "companyLocationsDelete",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Deletes a list of company locations.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "companyRevokeMainContact",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Revokes the main contact from the company.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "companyUpdate",
+   "type": "mutation",
+   "category": "Companies (B2B)",
+   "summary": "Updates a Company with new information.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "consentPolicyUpdate",
+   "type": "mutation",
+   "category": "Checkout and customer accounts",
+   "summary": "Update or create consent policies in bulk.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerAddTaxExemptions",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Add tax exemptions for the customer.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerAddressCreate",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Creates a new MailingAddress for a Customer.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerAddressDelete",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Deletes a customer's address.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "customerAddressUpdate",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Updates a Customer's MailingAddress.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerCancelDataErasure",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Cancels a pending erasure of a customer's data.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerCreate",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Creates a new Customer in the store.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerDelete",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Deletes a Customer from the store.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "customerEmailMarketingConsentUpdate",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Updates a Customer's email marketing consent information.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerGenerateAccountActivationUrl",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Generates a one-time activation URL for a Customer whose legacy customer account isn't yet enabled.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerMerge",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Merges two customers.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "customerPaymentMethodCreateFromDuplicationData",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Creates a vaulted payment method for a customer from duplication data.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerPaymentMethodCreditCardCreate",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Creates a credit card payment method for a customer using a session id.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerPaymentMethodCreditCardUpdate",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Updates an existing vaulted credit card payment method for a customer, including billing address and card details.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerPaymentMethodGetDuplicationData",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Returns encrypted data that can be used to duplicate the payment method in another shop within the same organization.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerPaymentMethodGetUpdateUrl",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Returns a URL that allows the customer to update a specific payment method.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerPaymentMethodPaypalBillingAgreementCreate",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Creates a vaulted PayPal billing agreement for a customer, enabling recurring charges through PayPal.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerPaymentMethodPaypalBillingAgreementUpdate",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Updates the billing address associated with a customer's vaulted PayPal billing agreement.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerPaymentMethodRemoteCreate",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Creates a customer payment method using identifiers from remote payment gateways like Stripe, Authorize.Net, or Braintree.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerPaymentMethodRevoke",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Revokes a customer's vaulted payment method, preventing it from being used for future charges such as subscriptions, draft orders, or other payments.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "customerPaymentMethodSendUpdateEmail",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Sends an email to a customer containing a secure link to update a specific vaulted payment method.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "customerRemoveTaxExemptions",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Remove tax exemptions from a customer.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerReplaceTaxExemptions",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Replace tax exemptions for a customer.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerRequestDataErasure",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Enqueues a request to erase customer's data.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "customerSegmentMembersQueryCreate",
+   "type": "mutation",
+   "category": "Segments",
+   "summary": "Creates a customer segment members query.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerSendAccountInviteEmail",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Sends an email invitation for a customer to create a legacy customer account.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "customerSet",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Creates or updates a customer in a single mutation.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "customerSmsMarketingConsentUpdate",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Updates a customer's SMS marketing consent information.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerUpdate",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Updates a Customer's attributes including personal information and tax exemptions.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerUpdateDefaultAddress",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Updates a customer's default address.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "customerWhatsAppMarketingConsentUpdate",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Updates a customer's WhatsApp marketing consent information.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "dataSaleOptOut",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Opt out a customer from data sale.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "delegateAccessTokenCreate",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Creates a DelegateAccessToken with a subset of the parent token's permissions.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "delegateAccessTokenDestroy",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Destroys a delegate access token.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "deliveryCustomizationActivation",
+   "type": "mutation",
+   "category": "Shipping and delivery",
+   "summary": "Activates and deactivates delivery customizations.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "deliveryCustomizationCreate",
+   "type": "mutation",
+   "category": "Shipping and delivery",
+   "summary": "Creates a delivery customization.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "deliveryCustomizationDelete",
+   "type": "mutation",
+   "category": "Shipping and delivery",
+   "summary": "Creates a delivery customization.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "deliveryCustomizationUpdate",
+   "type": "mutation",
+   "category": "Shipping and delivery",
+   "summary": "Updates a delivery customization.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "deliveryProfileCreate",
+   "type": "mutation",
+   "category": "Shipping and delivery",
+   "summary": "Creates a DeliveryProfile that defines shipping rates for specific products and locations.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "deliveryProfileRemove",
+   "type": "mutation",
+   "category": "Shipping and delivery",
+   "summary": "Enqueue the removal of a delivery profile.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "deliveryProfileUpdate",
+   "type": "mutation",
+   "category": "Shipping and delivery",
+   "summary": "Updates a DeliveryProfile's configuration, including its shipping zones, rates, and associated products.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "deliveryPromiseParticipantsUpdate",
+   "type": "mutation",
+   "category": "Shipping and delivery",
+   "summary": "Updates the delivery promise participants by adding or removing owners based on a branded promise handle.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "deliveryPromiseProviderUpsert",
+   "type": "mutation",
+   "category": "Shipping and delivery",
+   "summary": "Creates or updates a delivery promise provider.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "deliverySettingUpdate",
+   "type": "mutation",
+   "category": "Shipping and delivery",
+   "summary": "Set the delivery settings for a shop.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "deliveryShippingOriginAssign",
+   "type": "mutation",
+   "category": "Shipping and delivery",
+   "summary": "Assigns a location as the shipping origin while using legacy compatibility mode for multi-location delivery profiles.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "discountAutomaticActivate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Activates an automatic discount.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountAutomaticAppCreate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Creates an automatic discount that's managed by an app.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountAutomaticAppUpdate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Updates an existing automatic discount that's managed by an app using Shopify Functions.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountAutomaticBasicCreate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Creates an amount off discount that's automatically applied on a cart and at checkout.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountAutomaticBasicUpdate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Updates an existing amount off discount that's automatically applied on a cart and at checkout.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountAutomaticBulkDelete",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Deletes multiple automatic discounts in a single operation, providing efficient bulk management for stores with extensive discount catalogs.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "discountAutomaticBxgyCreate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Creates a buy X get Y discount (BXGY) that's automatically applied on a cart and at checkout.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountAutomaticBxgyUpdate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Updates an existing buy X get Y discount (BXGY) that's automatically applied on a cart and at checkout.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountAutomaticDeactivate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Deactivates an automatic discount.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "discountAutomaticDelete",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Deletes an existing automatic discount from the store, permanently removing it from all future order calculations.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "discountAutomaticFreeShippingCreate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Creates automatic free shipping discounts that apply to qualifying orders without requiring discount codes.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountAutomaticFreeShippingUpdate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Updates existing automatic free shipping discounts, allowing merchants to modify promotion criteria, shipping destinations, and eligibility requirements without recreating the entire discount structure.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountBulkTagsAdd",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Adds tags to multiple discounts asynchronously using one of the following: - A search query - A saved search ID - A list of discount IDs  For example, you can add tags to price rules that match a search criteria, or add tags to a predefined set of price rules.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountBulkTagsRemove",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Removes tags from multiple discounts asynchronously using one of the following: - A search query - A saved search ID - A list of discount IDs  For example, you can delete tags from price rules that match a search criteria, or delete tags from a predefined set of price rules.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "discountCodeActivate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Activates a previously created code discount, making it available for customers to use during checkout.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountCodeAppCreate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Creates a code discount.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountCodeAppUpdate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Updates a code discount, where the discount type is provided by an app extension that uses Shopify Functions.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountCodeBasicCreate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Creates an amount off discount that's applied on a cart and at checkout when a customer enters a code.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountCodeBasicUpdate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Updates an amount off discount that's applied on a cart and at checkout when a customer enters a code.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountCodeBulkActivate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Activates multiple code discounts asynchronously using one of the following: - A search query - A saved search ID - A list of discount code IDs  For example, you can activate discounts for all codes that match a search criteria, or activate a predefined set of discount codes.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountCodeBulkDeactivate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Deactivates multiple code-based discounts asynchronously using one of the following: - A search query - A saved search ID - A list of discount code IDs  For example, you can deactivate discounts for all codes that match a search criteria, or deactivate a predefined set of discount codes.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "discountCodeBulkDelete",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Deletes multiple code-based discounts asynchronously using one of the following: - A search query - A saved search ID - A list of discount code IDs  For example, you can delete discounts for all codes that match a search criteria, or delete a predefined set of discount codes.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "discountCodeBxgyCreate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Creates a buy X get Y discount (BXGY) that's applied on a cart and at checkout when a customer enters a code.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountCodeBxgyUpdate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Updates a buy X get Y discount (BXGY) that's applied on a cart and at checkout when a customer enters a code.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountCodeDeactivate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Temporarily suspends a code discount without permanently removing it from the store.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "discountCodeDelete",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Removes a code discount from the store, making it permanently unavailable for customer use.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "discountCodeFreeShippingCreate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Creates an free shipping discount that's applied on a cart and at checkout when a customer enters a code.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountCodeFreeShippingUpdate",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Updates a free shipping discount that's applied on a cart and at checkout when a customer enters a code.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "discountCodeRedeemCodeBulkDelete",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Asynchronously delete discount codes in bulk that customers can use to redeem a discount.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "discountRedeemCodeBulkAdd",
+   "type": "mutation",
+   "category": "Discounts",
+   "summary": "Asynchronously add discount codes in bulk that customers can use to redeem a discount.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "disputeEvidenceUpdate",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Updates the evidence package for a Shopify Payments dispute.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "draftOrderBulkAddTags",
+   "type": "mutation",
+   "category": "Draft orders",
+   "summary": "Adds tags to multiple draft orders.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "draftOrderBulkDelete",
+   "type": "mutation",
+   "category": "Draft orders",
+   "summary": "Deletes multiple draft orders.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "draftOrderBulkRemoveTags",
+   "type": "mutation",
+   "category": "Draft orders",
+   "summary": "Removes tags from multiple draft orders.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "draftOrderCalculate",
+   "type": "mutation",
+   "category": "Draft orders",
+   "summary": "Calculates the properties of a DraftOrder without creating it.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "draftOrderComplete",
+   "type": "mutation",
+   "category": "Draft orders",
+   "summary": "Completes a draft order and converts it into a regular order.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "draftOrderCreate",
+   "type": "mutation",
+   "category": "Draft orders",
+   "summary": "Creates a draft order with attributes such as customer information, line items, shipping and billing addresses, and payment terms.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "draftOrderCreateFromOrder",
+   "type": "mutation",
+   "category": "Draft orders",
+   "summary": "Creates a draft order from order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "draftOrderDelete",
+   "type": "mutation",
+   "category": "Draft orders",
+   "summary": "Deletes a draft order.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "draftOrderDuplicate",
+   "type": "mutation",
+   "category": "Draft orders",
+   "summary": "Duplicates a draft order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "draftOrderInvoicePreview",
+   "type": "mutation",
+   "category": "Draft orders",
+   "summary": "Previews a draft order invoice email.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "draftOrderInvoiceSend",
+   "type": "mutation",
+   "category": "Draft orders",
+   "summary": "Sends an invoice email for a DraftOrder.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "draftOrderUpdate",
+   "type": "mutation",
+   "category": "Draft orders",
+   "summary": "Updates a draft order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "eventBridgeServerPixelUpdate",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Updates the server pixel to connect to an EventBridge endpoint.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "eventBridgeWebhookSubscriptionCreate",
+   "type": "mutation",
+   "category": "Webhooks",
+   "summary": "Creates a webhook subscription that notifies your App when specific events occur in a shop.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "eventBridgeWebhookSubscriptionUpdate",
+   "type": "mutation",
+   "category": "Webhooks",
+   "summary": "Updates an Amazon EventBridge webhook subscription.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "fileAcknowledgeUpdateFailed",
+   "type": "mutation",
+   "category": "Files",
+   "summary": "Acknowledges file update failure by resetting FAILED status to READY and clearing any media errors.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fileCreate",
+   "type": "mutation",
+   "category": "Files",
+   "summary": "Creates file assets for a store from external URLs or files that were previously uploaded using the stagedUploadsCreate mutation.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fileDelete",
+   "type": "mutation",
+   "category": "Files",
+   "summary": "Deletes file assets that were previously uploaded to your store.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "fileUpdate",
+   "type": "mutation",
+   "category": "Files",
+   "summary": "Updates properties, content, and metadata associated with an existing file asset that has already been uploaded to Shopify.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "flowGenerateSignature",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Generates a signature for a Flow action payload.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "flowTriggerReceive",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Triggers any workflows that begin with the trigger specified in the request body.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentCancel",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Cancels an existing Fulfillment and reverses its effects on associated FulfillmentOrder objects.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "fulfillmentConstraintRuleCreate",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Creates a fulfillment constraint rule and its metafield.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentConstraintRuleDelete",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Deletes a fulfillment constraint rule and its metafields.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "fulfillmentConstraintRuleUpdate",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Update a fulfillment constraint rule.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentCreate",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Creates a fulfillment for one or more FulfillmentOrder objects.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentCreateV2",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Creates a fulfillment for one or many fulfillment orders.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "fulfillmentEventCreate",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Creates a FulfillmentEvent to track the shipment status and location of items that have shipped.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentOrderAcceptCancellationRequest",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Accept a cancellation request sent to a fulfillment service for a fulfillment order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentOrderAcceptFulfillmentRequest",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Accepts a fulfillment request that the fulfillment service has received for a FulfillmentOrder which signals that the fulfillment service will process and fulfill the order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentOrderCancel",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Cancels a FulfillmentOrder and creates a replacement fulfillment order to represent the work left to be done.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "fulfillmentOrderClose",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Marks an in-progress fulfillment order as incomplete, indicating the fulfillment service is unable to ship any remaining items, and closes the fulfillment request.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentOrderHold",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Applies a fulfillment hold on a fulfillment order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentOrderLineItemsPreparedForPickup",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Marks fulfillment order line items as ready for customer pickup.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentOrderMerge",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Merges a set or multiple sets of fulfillment orders together into one based on line item inputs and quantities.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "fulfillmentOrderMove",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Changes the location which is assigned to fulfill a number of unfulfilled fulfillment order line items.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentOrderOpen",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Marks a scheduled fulfillment order as open.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentOrderRejectCancellationRequest",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Rejects a cancellation request sent to a fulfillment service for a fulfillment order.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "fulfillmentOrderRejectFulfillmentRequest",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Rejects a fulfillment request sent to a fulfillment service for a fulfillment order.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "fulfillmentOrderReleaseHold",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Releases the fulfillment hold on a fulfillment order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentOrderReportProgress",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Reports the progress of an open or in-progress fulfillment order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentOrderReschedule",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Reschedules a scheduled fulfillment order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentOrderSplit",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Splits FulfillmentOrder objects by moving the specified LineItem objects and quantities into a new fulfillment order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentOrderSubmitCancellationRequest",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Sends a cancellation request to the fulfillment service of a fulfillment order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentOrderSubmitFulfillmentRequest",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Sends a fulfillment request to the fulfillment service assigned to a FulfillmentOrder.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentOrdersReroute",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Route the fulfillment orders to an alternative location, according to the shop's order routing settings.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "fulfillmentOrdersSetFulfillmentDeadline",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Sets the latest date and time by which the fulfillment orders need to be fulfilled.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentServiceCreate",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Creates a fulfillment service.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentServiceDelete",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Deletes a fulfillment service.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "fulfillmentServiceUpdate",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Updates the FulfillmentService configuration, including its name, callback URL, and operational settings.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentTrackingInfoUpdate",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Updates tracking information for a fulfillment, including the carrier name, tracking numbers, and tracking URLs.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "fulfillmentTrackingInfoUpdateV2",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Updates tracking information for a fulfillment.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "giftCardCreate",
+   "type": "mutation",
+   "category": "Gift cards and store credit",
+   "summary": "Creates a new GiftCard with a specified initial value.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "giftCardCredit",
+   "type": "mutation",
+   "category": "Gift cards and store credit",
+   "summary": "Adds funds to an existing gift card, increasing its available balance.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "giftCardDeactivate",
+   "type": "mutation",
+   "category": "Gift cards and store credit",
+   "summary": "Deactivate a gift card.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "giftCardDebit",
+   "type": "mutation",
+   "category": "Gift cards and store credit",
+   "summary": "Removes funds from a gift card, decreasing its available balance.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "giftCardProductSet",
+   "type": "mutation",
+   "category": "Gift cards and store credit",
+   "summary": "Creates or updates a gift card product.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "giftCardSendNotificationToCustomer",
+   "type": "mutation",
+   "category": "Gift cards and store credit",
+   "summary": "Sends a gift card notification.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "giftCardSendNotificationToRecipient",
+   "type": "mutation",
+   "category": "Gift cards and store credit",
+   "summary": "Sends a notification to the designated recipient of a gift card, delivering the gift card code and redemption instructions.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "giftCardUpdate",
+   "type": "mutation",
+   "category": "Gift cards and store credit",
+   "summary": "Updates the properties of an existing gift card, such as its expiration date, note, or template suffix.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryActivate",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Activates an inventory item at a Location by creating an InventoryLevel that tracks stock quantities.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryAdjustQuantities",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Adjusts quantities for inventory items by applying incremental changes at specific locations.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryBulkToggleActivation",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Activates or deactivates an inventory item at multiple locations.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryDeactivate",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Removes an inventory item's quantities from a location, and turns off inventory at the location.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "inventoryItemUpdate",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Updates an InventoryItem's properties including whether inventory is tracked, cost, SKU, and whether shipping is required.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryMoveQuantities",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Moves inventory quantities for a single inventory item between different states at a single location.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "inventorySetOnHandQuantities",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Sets an inventory item's on-hand quantities to specific absolute values at designated locations.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "inventorySetQuantities",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Set quantities of specified name using absolute values.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "inventoryShipmentAddItems",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Adds items to an inventory shipment.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryShipmentCreate",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Adds a draft shipment to an inventory transfer.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryShipmentCreateInTransit",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Adds an in-transit shipment to an inventory transfer.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryShipmentDelete",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Deletes an inventory shipment.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "inventoryShipmentMarkInTransit",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Marks a draft inventory shipment as in transit.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryShipmentReceive",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Receive an inventory shipment.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryShipmentRemoveItems",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Remove items from an inventory shipment.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "inventoryShipmentSetBarcode",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Sets the barcode on an inventory shipment.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryShipmentSetTracking",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Edits the tracking info on an inventory shipment.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryShipmentUpdateItemQuantities",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Updates items on an inventory shipment.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryTransferCancel",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Cancels an inventory transfer.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "inventoryTransferCreate",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Creates a draft inventory transfer to move inventory items between Location objects in your store.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryTransferCreateAsReadyToShip",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Creates an inventory transfer in ready to ship.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryTransferDelete",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Deletes an inventory transfer.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "inventoryTransferDuplicate",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "This mutation allows duplicating an existing inventory transfer.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryTransferEdit",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Edits an inventory transfer.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryTransferMarkAsReadyToShip",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "Sets an inventory transfer to ready to ship.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "inventoryTransferRemoveItems",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "This mutation removes InventoryTransferLineItems, or portions of them, from a DRAFT or READY_TO_SHIP Transfer.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "inventoryTransferSetItems",
+   "type": "mutation",
+   "category": "Inventory",
+   "summary": "This mutation sets the quantity for one or more line items on a Transfer.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "locationActivate",
+   "type": "mutation",
+   "category": "Locations",
+   "summary": "Activates a location so that you can stock inventory at the location.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "locationAdd",
+   "type": "mutation",
+   "category": "Locations",
+   "summary": "Adds a new Location where you can stock inventory and fulfill orders.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "locationDeactivate",
+   "type": "mutation",
+   "category": "Locations",
+   "summary": "Deactivates a location and moves inventory, pending orders, and moving transfers \" \"to a destination location.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "locationDelete",
+   "type": "mutation",
+   "category": "Locations",
+   "summary": "Deletes a location.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "locationEdit",
+   "type": "mutation",
+   "category": "Locations",
+   "summary": "Updates the properties of an existing Location.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "locationLocalPickupDisable",
+   "type": "mutation",
+   "category": "Locations",
+   "summary": "Disables local pickup for a location.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "locationLocalPickupEnable",
+   "type": "mutation",
+   "category": "Locations",
+   "summary": "Enables local pickup for a location so customers can collect their orders in person.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "marketCreate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Creates a Market to deliver customized shopping experiences.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "marketCurrencySettingsUpdate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Updates currency settings of a market.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "marketDelete",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Deletes a market definition.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "marketLocalizationsRegister",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Creates or updates market localizations.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "marketLocalizationsRemove",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Deletes market localizations.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "marketRegionDelete",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Deletes a market region.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "marketRegionsCreate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Creates regions that belong to an existing market.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "marketRegionsDelete",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Deletes a list of market regions.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "marketUpdate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Updates the properties of a market.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "marketWebPresenceCreate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Creates a web presence for a market.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "marketWebPresenceDelete",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Deletes a market web presence.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "marketWebPresenceUpdate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Updates a market web presence.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "marketingActivitiesDeleteAllExternal",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Deletes all external marketing activities.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "marketingActivityCreate",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Create new marketing activity.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "marketingActivityCreateExternal",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Creates a new external marketing activity.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "marketingActivityDeleteExternal",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Deletes an external marketing activity.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "marketingActivityUpdate",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Updates a marketing activity with the latest information.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "marketingActivityUpdateExternal",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Update an external marketing activity.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "marketingActivityUpsertExternal",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Creates a new external marketing activity or updates an existing one.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "marketingEngagementCreate",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Creates a new marketing engagement for a marketing activity.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "marketingEngagementsDelete",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Marks engagement data for a channel so it no longer appears in reports.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "menuCreate",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Creates a navigation Menu for the online store.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "menuDelete",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Deletes a menu.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "menuUpdate",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Updates a Menu for display on the storefront.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "metafieldDefinitionCreate",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "Creates a MetafieldDefinition that establishes structure and validation rules for metafields.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "metafieldDefinitionDelete",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "Deletes a MetafieldDefinition.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "metafieldDefinitionPin",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "You can organize your metafields in your Shopify admin by pinning/unpinning metafield definitions.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "metafieldDefinitionUnpin",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "You can organize your metafields in your Shopify admin by pinning/unpinning metafield definitions.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "metafieldDefinitionUpdate",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "Updates a MetafieldDefinition's configuration and settings.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "metafieldsDelete",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "Deletes Metafield objects in bulk by specifying combinations of owner ID, namespace, and key.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "metafieldsSet",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "Sets metafield values.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "metaobjectBulkDelete",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "Asynchronously delete metaobjects and their associated metafields in bulk.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "metaobjectCreate",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "Creates a metaobject entry based on an existing MetaobjectDefinition.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "metaobjectDefinitionCreate",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "Creates a metaobject definition that establishes the structure for custom data objects in your store.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "metaobjectDefinitionDelete",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "Deletes the specified metaobject definition.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "metaobjectDefinitionUpdate",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "Updates a MetaobjectDefinition's configuration and field structure.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "metaobjectDelete",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "Deletes the specified metaobject and its associated metafields.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "metaobjectUpdate",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "Updates a Metaobject with new field values, handle, or capabilities.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "metaobjectUpsert",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "Creates or updates a Metaobject based on its handle.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "mobilePlatformApplicationCreate",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Create a mobile platform application.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "mobilePlatformApplicationDelete",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Delete a mobile platform application.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "mobilePlatformApplicationUpdate",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Update a mobile platform application.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderAttributionDefinitionDelete",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Deletes an order attribution definition for the calling app on the current shop.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "orderAttributionDefinitionUpsert",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Upserts an order attribution definition for the calling app on the current shop.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderCancel",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Cancels an order, with options for refunding, restocking inventory, and customer notification.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "orderCapture",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Captures payment for an authorized transaction on an order.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "orderClose",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Marks an open Order as closed.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderCreate",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Creates an order with attributes such as customer information, line items, and shipping and billing addresses.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderCreateMandatePayment",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Creates a payment for an Order using a stored PaymentMandate.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "orderCreateManualPayment",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Records a manual payment for an Order that isn't fully paid.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "orderCustomerRemove",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Removes customer from an order.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "orderCustomerSet",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Sets a customer on an order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderDelete",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Permanently deletes an Order from the store.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "orderEditAddCustomItem",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Adds a custom line item to an existing Order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderEditAddLineItemDiscount",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Applies a discount to a LineItem during an order edit session.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderEditAddShippingLine",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Adds a custom shipping line to an Order during an edit session.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderEditAddVariant",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Adds a ProductVariant as a line item to an Order that's being edited.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderEditBegin",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Starts an order editing session that enables you to modify an existing Order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderEditCommit",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Applies staged changes from an order editing session to the original order.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "orderEditRemoveDiscount",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Removes a discount on the current order edit.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderEditRemoveLineItemDiscount",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Removes a line item discount that was applied as part of an order edit.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "orderEditRemoveShippingLine",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Removes a shipping line from an existing order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderEditSetQuantity",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Sets the quantity of a line item on an order that's being edited.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderEditUpdateDiscount",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Updates a manual discount on the current order edit.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderEditUpdateShippingLine",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Updates a shipping line on the current order edit.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderInvoiceSend",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Sends an email invoice for an Order.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "orderMarkAsPaid",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Marks an order as paid by recording a payment transaction for the outstanding amount.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "orderOpen",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Opens a closed order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderRiskAssessmentCreate",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Creates a risk assessment for a specific order using the provided risk level and facts.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "orderUpdate",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Updates the attributes of an order, such as the customer's email, the shipping address for the order, tags, and metafields associated with the order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "pageCreate",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Creates a Page for the online store.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "pageDelete",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Permanently deletes a page from the online store.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "pageUpdate",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Updates an existing page's content and settings.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "paymentCustomizationActivation",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Activates or deactivates payment customizations for the shop.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "paymentCustomizationCreate",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Creates a new payment customization for the shop.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "paymentCustomizationDelete",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Permanently deletes a payment customization.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "paymentCustomizationUpdate",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Updates an existing payment customization, modifying its configuration for how payment methods are displayed at checkout.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "paymentInstrumentSendAddEmail",
+   "type": "mutation",
+   "category": "Customers",
+   "summary": "Sends an email to a customer containing a secure link to add a new payment instrument (e.g., credit card) for a specific resource such as a subscription, order, or draft order.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "paymentReminderSend",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Sends an email payment reminder for a payment schedule.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "paymentScheduleCapture",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Captures payment for a due PaymentSchedule using the vaulted payment method associated with the order.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "paymentTermsCreate",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Create payment terms on an order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "paymentTermsDelete",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Delete payment terms for an order.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "paymentTermsUpdate",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Update payment terms on an order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "pointOfSaleDeviceAssignToCashDrawer",
+   "type": "mutation",
+   "category": "Point of sale",
+   "summary": "Assigns a point of sale device to a cash drawer, removing any prior assignment.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "pointOfSaleDevicePaymentSessionAdjust",
+   "type": "mutation",
+   "category": "Point of sale",
+   "summary": "Adds an adjustment to a point of sale device payment session.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "pointOfSaleDevicePaymentSessionClose",
+   "type": "mutation",
+   "category": "Point of sale",
+   "summary": "Closes a point of sale device payment session.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "pointOfSaleDevicePaymentSessionCount",
+   "type": "mutation",
+   "category": "Point of sale",
+   "summary": "Records a mid-session cash count for a point of sale device payment session.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "pointOfSaleDevicePaymentSessionOpen",
+   "type": "mutation",
+   "category": "Point of sale",
+   "summary": "Opens a point of sale device payment session.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "previewInstall",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Installs storefront generation preview for shop.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "priceListCreate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Creates a PriceList.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "priceListDelete",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Deletes a price list.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "priceListFixedPricesAdd",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Creates or updates fixed prices on a PriceList.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "priceListFixedPricesByProductUpdate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Sets or removes fixed prices for all variants of a Product on a PriceList.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "priceListFixedPricesDelete",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Deletes specific fixed prices from a price list using a product variant ID.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "priceListFixedPricesUpdate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Updates fixed prices on a PriceList.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "priceListUpdate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Updates a PriceList's configuration, including its name, currency, Catalog association, and pricing adjustments.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "privacyFeaturesDisable",
+   "type": "mutation",
+   "category": "Checkout and customer accounts",
+   "summary": "Disable a shop's privacy features.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "productBundleCreate",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Creates a product bundle that groups multiple Product objects together as components.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productBundleUpdate",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Updates a product bundle or componentized product.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productChangeStatus",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Changes the status of a product.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "productCreate",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Creates a product with attributes such as title, description, vendor, and media.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productCreateMedia",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Adds media files to a Product, such as images, videos, or 3D models.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "productDelete",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Permanently deletes a product and all its associated data, including variants, media, publications, and inventory items.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "productDeleteMedia",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Deletes media from a Product, such as images, videos, and 3D models.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "productDuplicate",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Duplicates a product.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productFeedCreate",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Creates a product feed for a specific publication.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productFeedDelete",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Deletes a product feed for a specific publication.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "productFullSync",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Runs the full product sync for a given shop.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productJoinSellingPlanGroups",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Adds multiple selling plan groups to a product.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productLeaveSellingPlanGroups",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Removes multiple groups from a product.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productOptionUpdate",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Updates an option on a product, such as size, color, or material.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productOptionsCreate",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Creates one or more options on a product, such as size, color, or material.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productOptionsDelete",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Deletes one or more options from a product.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "productOptionsReorder",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Reorders the options and option values on a product, updating the order in which product variants are presented to customers.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productPublish",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Publishes a Product to specified Publication objects.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "productReorderMedia",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Reorders media attached to a product, changing their sequence in product displays.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productSet",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Performs multiple operations to create or update products in a single request.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "productUnpublish",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Unpublishes a product.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "productUpdate",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Updates one product, including attributes such as its title, description, vendor, status, tags, and media.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productUpdateMedia",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Updates properties of media attached to a Product.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "productVariantAppendMedia",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Appends existing media from a product to specific variants of that product, creating associations between media files and particular product options.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productVariantDetachMedia",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Detaches media from product variants.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productVariantJoinSellingPlanGroups",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Adds multiple selling plan groups to a product variant.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productVariantLeaveSellingPlanGroups",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Remove multiple groups from a product variant.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productVariantRelationshipBulkUpdate",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Creates new bundles, updates component quantities in existing bundles, and removes bundle components for one or multiple ProductVariant objects.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productVariantsBulkCreate",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Creates multiple product variants for a single product in one operation.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productVariantsBulkDelete",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Deletes multiple variants in a single Product.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "productVariantsBulkReorder",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Reorders multiple variants in a single product.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "productVariantsBulkUpdate",
+   "type": "mutation",
+   "category": "Products",
+   "summary": "Updates multiple product variants for a single product in one operation.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "pubSubServerPixelUpdate",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Updates the server pixel to connect to a Google PubSub endpoint.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "pubSubWebhookSubscriptionCreate",
+   "type": "mutation",
+   "category": "Webhooks",
+   "summary": "Creates a webhook subscription that notifies your App when specific events occur in a shop.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "pubSubWebhookSubscriptionUpdate",
+   "type": "mutation",
+   "category": "Webhooks",
+   "summary": "Updates a Google Cloud Pub/Sub webhook subscription.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "publicationCreate",
+   "type": "mutation",
+   "category": "Sales channels and publishing",
+   "summary": "Creates a Publication that controls which Product and Collection customers can access through a Catalog.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "publicationDelete",
+   "type": "mutation",
+   "category": "Sales channels and publishing",
+   "summary": "Deletes a publication.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "publicationUpdate",
+   "type": "mutation",
+   "category": "Sales channels and publishing",
+   "summary": "Updates a Publication.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "publishablePublish",
+   "type": "mutation",
+   "category": "Sales channels and publishing",
+   "summary": "Publishes a resource, such as a Product or Collection, to one or more publications.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "publishablePublishToCurrentChannel",
+   "type": "mutation",
+   "category": "Sales channels and publishing",
+   "summary": "Publishes a resource to the current Channel associated with the requesting app.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "publishableUnpublish",
+   "type": "mutation",
+   "category": "Sales channels and publishing",
+   "summary": "Unpublishes a resource, such as a Product or Collection, from one or more publications.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "publishableUnpublishToCurrentChannel",
+   "type": "mutation",
+   "category": "Sales channels and publishing",
+   "summary": "Unpublishes a resource from the current channel.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "quantityPricingByVariantUpdate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Updates quantity pricing on a PriceList for specific ProductVariant objects.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "quantityRulesAdd",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Creates or updates existing quantity rules on a price list.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "quantityRulesDelete",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Deletes specific quantity rules from a price list using a product variant ID.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "refundCreate",
+   "type": "mutation",
+   "category": "Returns and refunds",
+   "summary": "Creates a refund for an order, allowing you to process returns and issue payments back to customers.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "removeFromReturn",
+   "type": "mutation",
+   "category": "Returns and refunds",
+   "summary": "Removes return and/or exchange lines from a return.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "requestedOrderEditCreate",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Creates a requested order edit on an order on behalf of a buyer.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "requestedOrderEditDecline",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Declines a requested order edit on an order.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "requestedOrderEditResolve",
+   "type": "mutation",
+   "category": "Orders",
+   "summary": "Resolves a requested order edit on an order, marking it as completed.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "returnApproveRequest",
+   "type": "mutation",
+   "category": "Returns and refunds",
+   "summary": "Approves a customer's return request.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "returnCancel",
+   "type": "mutation",
+   "category": "Returns and refunds",
+   "summary": "Cancels a return and restores the items back to being fulfilled.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "returnClose",
+   "type": "mutation",
+   "category": "Returns and refunds",
+   "summary": "Indicates a return is complete, either when a refund has been made and items restocked, or simply when it has been marked as returned in the system.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "returnCreate",
+   "type": "mutation",
+   "category": "Returns and refunds",
+   "summary": "Creates a return from an existing order that has at least one fulfilled line item that hasn't yet been refunded.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "returnDeclineRequest",
+   "type": "mutation",
+   "category": "Returns and refunds",
+   "summary": "Declines a return on an order.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "returnLineItemRemoveFromReturn",
+   "type": "mutation",
+   "category": "Returns and refunds",
+   "summary": "Removes return lines from a return.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "returnProcess",
+   "type": "mutation",
+   "category": "Returns and refunds",
+   "summary": "Processes a return by confirming which items customers return and exchange, handling their disposition, and optionally issuing refunds.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "returnRefund",
+   "type": "mutation",
+   "category": "Returns and refunds",
+   "summary": "Creates a refund for items being returned when the return status is OPEN or CLOSED.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "returnReopen",
+   "type": "mutation",
+   "category": "Returns and refunds",
+   "summary": "Reopens a closed return.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "returnRequest",
+   "type": "mutation",
+   "category": "Returns and refunds",
+   "summary": "Creates a return request that requires merchant approval before processing.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "reverseDeliveryCreateWithShipping",
+   "type": "mutation",
+   "category": "Returns and refunds",
+   "summary": "Creates a new reverse delivery with associated external shipping information.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "reverseDeliveryShippingUpdate",
+   "type": "mutation",
+   "category": "Returns and refunds",
+   "summary": "Updates a reverse delivery with associated external shipping information.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "reverseFulfillmentOrderDispose",
+   "type": "mutation",
+   "category": "Returns and refunds",
+   "summary": "Disposes reverse fulfillment order line items.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "savedSearchCreate",
+   "type": "mutation",
+   "category": "General",
+   "summary": "Creates a saved search.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "savedSearchDelete",
+   "type": "mutation",
+   "category": "General",
+   "summary": "Delete a saved search.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "savedSearchUpdate",
+   "type": "mutation",
+   "category": "General",
+   "summary": "Updates a saved search.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "scriptTagCreate",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "<div class=\"note\"><h4>Theme app extensions</h4>   <p>If your app integrates with a Shopify theme and you plan to submit it to the Shopify App Store, you must use theme app extensions instead of Script tags.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "scriptTagDelete",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "<div class=\"note\"><h4>Theme app extensions</h4>   <p>If your app integrates with a Shopify theme and you plan to submit it to the Shopify App Store, you must use theme app extensions instead of Script tags.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "scriptTagUpdate",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "<div class=\"note\"><h4>Theme app extensions</h4>   <p>If your app integrates with a Shopify theme and you plan to submit it to the Shopify App Store, you must use theme app extensions instead of Script tags.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "segmentCreate",
+   "type": "mutation",
+   "category": "Segments",
+   "summary": "Creates a segment.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "segmentDelete",
+   "type": "mutation",
+   "category": "Segments",
+   "summary": "Deletes a segment.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "segmentUpdate",
+   "type": "mutation",
+   "category": "Segments",
+   "summary": "Updates a segment.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "sellingPlanGroupAddProductVariants",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Adds multiple product variants to a selling plan group.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "sellingPlanGroupAddProducts",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Adds multiple products to a selling plan group.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "sellingPlanGroupCreate",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Creates a selling plan group that defines how products can be sold and purchased.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "sellingPlanGroupDelete",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Delete a Selling Plan Group.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "sellingPlanGroupRemoveProductVariants",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Removes multiple product variants from a selling plan group.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "sellingPlanGroupRemoveProducts",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Removes multiple products from a selling plan group.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "sellingPlanGroupUpdate",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Update a Selling Plan Group.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "serverPixelCreate",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Creates a new unconfigured server pixel.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "serverPixelDelete",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Deletes the Server Pixel associated with the current app & shop.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "shippingLabelPurchase",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Purchases a shipping label for a fulfillment order.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "shippingPackageDelete",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Deletes a shipping package.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "shippingPackageMakeDefault",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Set a shipping package as the default.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "shippingPackageUpdate",
+   "type": "mutation",
+   "category": "Fulfillment",
+   "summary": "Updates a shipping package.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "shopLocaleDisable",
+   "type": "mutation",
+   "category": "Languages and translations",
+   "summary": "Deletes a locale for a shop.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "shopLocaleEnable",
+   "type": "mutation",
+   "category": "Languages and translations",
+   "summary": "Adds a locale for a shop.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "shopLocaleUpdate",
+   "type": "mutation",
+   "category": "Languages and translations",
+   "summary": "Updates a locale for a shop.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "shopPolicyUpdate",
+   "type": "mutation",
+   "category": "Shop",
+   "summary": "Updates a shop policy.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "shopResourceFeedbackCreate",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "The ResourceFeedback object lets your app report the status of shops and their resources.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "shopifyPaymentsPayoutAlternateCurrencyCreate",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Creates an alternate currency payout for a Shopify Payments account.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "stagedUploadTargetGenerate",
+   "type": "mutation",
+   "category": "Files",
+   "summary": "Generates the URL and signed parameters needed to upload an asset to Shopify.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "stagedUploadTargetsGenerate",
+   "type": "mutation",
+   "category": "Files",
+   "summary": "Uploads multiple images.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "stagedUploadsCreate",
+   "type": "mutation",
+   "category": "Files",
+   "summary": "Creates staged upload targets for file uploads such as images, videos, and 3D models.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "standardMetafieldDefinitionEnable",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "Activates the specified standard metafield definition from its template.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "standardMetaobjectDefinitionEnable",
+   "type": "mutation",
+   "category": "Metafields and metaobjects",
+   "summary": "Enables the specified standard metaobject definition from its template.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "storeCreditAccountCredit",
+   "type": "mutation",
+   "category": "Gift cards and store credit",
+   "summary": "Adds funds to a StoreCreditAccount by creating a StoreCreditAccountCreditTransaction.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "storeCreditAccountDebit",
+   "type": "mutation",
+   "category": "Gift cards and store credit",
+   "summary": "Creates a debit transaction that decreases the store credit account balance by the given amount.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "storefrontAccessTokenCreate",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Creates a storefront access token that delegates unauthenticated access scopes to clients using the Storefront API.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "storefrontAccessTokenDelete",
+   "type": "mutation",
+   "category": "Apps and access",
+   "summary": "Deletes a storefront access token.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "subscriptionBillingAttemptCreate",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Creates a billing attempt to charge for a SubscriptionContract.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "subscriptionBillingCycleBulkCharge",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Asynchronously queries and charges all subscription billing cycles whose billingAttemptExpectedDate values fall within a specified date range and meet additional filtering criteria.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "subscriptionBillingCycleBulkSearch",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Asynchronously queries all subscription billing cycles whose billingAttemptExpectedDate values fall within a specified date range and meet additional filtering criteria.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionBillingCycleCharge",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Creates a new subscription billing attempt for a specified billing cycle.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "subscriptionBillingCycleContractDraftCommit",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Commits the updates of a Subscription Billing Cycle Contract draft.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionBillingCycleContractDraftConcatenate",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Concatenates a contract to a Subscription Draft.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionBillingCycleContractEdit",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Edit the contents of a subscription contract for the specified billing cycle.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionBillingCycleContractEditCalculate",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Starts an asynchronous calculation for changes to a single billing cycle of an existing subscription contract.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionBillingCycleEditDelete",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Delete the schedule and contract edits of the selected subscription billing cycle.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "subscriptionBillingCycleEditsDelete",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Delete the current and future schedule and contract edits of a list of subscription billing cycles.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "subscriptionBillingCycleScheduleEdit",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Modify the schedule of a specific billing cycle.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionBillingCycleSkip",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Skips a Subscription Billing Cycle.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionBillingCycleUnskip",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Unskips a Subscription Billing Cycle.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionContractActivate",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Activates a Subscription Contract.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionContractAtomicCreate",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Creates a Subscription Contract.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionContractCalculationCommit",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Commits a succeeded subscription contract calculation.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionContractCancel",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Cancels a Subscription Contract.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "subscriptionContractCreate",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Creates a subscription contract draft, which is an intention to create a new subscription.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "subscriptionContractCreateCalculate",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Starts an asynchronous calculation for a new subscription contract.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionContractExpire",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Expires a Subscription Contract.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "subscriptionContractFail",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Fails a Subscription Contract.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionContractPause",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Pauses a Subscription Contract.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionContractProductChange",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Allows for the easy change of a Product in a Contract or a Product price change.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionContractSetNextBillingDate",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Sets the next billing date of a Subscription Contract.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionContractUpdate",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Creates a draft of an existing SubscriptionContract.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "subscriptionContractUpdateCalculate",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Starts an asynchronous calculation for changes to an existing subscription contract.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "subscriptionDraftCommit",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Commits the updates of a Subscription Contract draft.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "subscriptionDraftDiscountAdd",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Adds a subscription discount to a subscription draft.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "subscriptionDraftDiscountCodeApply",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Applies a code discount on the subscription draft.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "subscriptionDraftDiscountRemove",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Removes a subscription discount from a subscription draft.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "subscriptionDraftDiscountUpdate",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Updates a subscription discount on a subscription draft.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "subscriptionDraftFreeShippingDiscountAdd",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Adds a subscription free shipping discount to a subscription draft.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "subscriptionDraftFreeShippingDiscountUpdate",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Updates a subscription free shipping discount on a subscription draft.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "subscriptionDraftLineAdd",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Adds a subscription line to a subscription draft.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "subscriptionDraftLineRemove",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Removes a subscription line from a subscription draft.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "subscriptionDraftLineUpdate",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Updates a subscription line on a subscription draft.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "subscriptionDraftUpdate",
+   "type": "mutation",
+   "category": "Subscriptions",
+   "summary": "Updates a Subscription Draft.",
+   "phase": null,
+   "excluded": "deprecated"
+  },
+  {
+   "name": "tagsAdd",
+   "type": "mutation",
+   "category": "General",
+   "summary": "Adds tags to a resource.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "tagsRemove",
+   "type": "mutation",
+   "category": "General",
+   "summary": "Removes tags from a resource.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "taxAppConfigure",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Allows tax app configurations for tax partners.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "taxSummaryCreate",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Creates a tax summary for a given order.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "themeCreate",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Creates a theme from an external URL or staged upload.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "themeDelete",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Deletes a theme.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "themeDuplicate",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Duplicates a theme.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "themeFilesCopy",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Copy theme files.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "themeFilesDelete",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Deletes a theme's files.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "themeFilesUpsert",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Creates or updates theme files in an online store theme.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "themePublish",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Publishes a theme.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "themeUpdate",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Updates a theme.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "transactionVoid",
+   "type": "mutation",
+   "category": "Payments and disputes",
+   "summary": "Trigger the voiding of an uncaptured authorization transaction.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "translationsRegister",
+   "type": "mutation",
+   "category": "Languages and translations",
+   "summary": "Creates or updates translations for a resource's translatable content.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "translationsRemove",
+   "type": "mutation",
+   "category": "Languages and translations",
+   "summary": "Deletes translations.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "urlRedirectBulkDeleteAll",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Asynchronously delete URL redirects in bulk.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "urlRedirectBulkDeleteByIds",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Asynchronously delete URLRedirect  objects in bulk by IDs.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "urlRedirectBulkDeleteBySavedSearch",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Asynchronously delete redirects in bulk.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "urlRedirectBulkDeleteBySearch",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Asynchronously delete redirects in bulk.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "urlRedirectCreate",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Creates a UrlRedirect object.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "urlRedirectDelete",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Deletes a UrlRedirect object.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "urlRedirectImportCreate",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Creates a UrlRedirectImport object.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "urlRedirectImportSubmit",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Submits a UrlRedirectImport request to be processed.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "urlRedirectUpdate",
+   "type": "mutation",
+   "category": "Online store",
+   "summary": "Updates a URL redirect.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "validationCreate",
+   "type": "mutation",
+   "category": "Checkout and customer accounts",
+   "summary": "Creates a cart and checkout validation: a server-side rule enforced before a customer can complete checkout.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "validationDelete",
+   "type": "mutation",
+   "category": "Checkout and customer accounts",
+   "summary": "Deletes a cart and checkout validation, removing its rule from the shop's checkout.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "validationUpdate",
+   "type": "mutation",
+   "category": "Checkout and customer accounts",
+   "summary": "Updates a cart and checkout validation.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "webPixelCreate",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Activate a web pixel extension by creating a web pixel record on the store where you installed your app.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "webPixelDelete",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Deletes the web pixel shop settings.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "webPixelUpdate",
+   "type": "mutation",
+   "category": "Marketing and analytics",
+   "summary": "Activate a web pixel extension by updating a web pixel record on the store where you installed your app.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "webPresenceCreate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Creates a web presence.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "webPresenceDelete",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Deletes a web presence.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "webPresenceUpdate",
+   "type": "mutation",
+   "category": "Markets and price lists",
+   "summary": "Updates a web presence.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "webhookSubscriptionCreate",
+   "type": "mutation",
+   "category": "Webhooks",
+   "summary": "Creates a webhook subscription that notifies your App when specific events occur in a shop.",
+   "phase": "B",
+   "kind": "write"
+  },
+  {
+   "name": "webhookSubscriptionDelete",
+   "type": "mutation",
+   "category": "Webhooks",
+   "summary": "Deletes a WebhookSubscription and stops all future webhooks to its endpoint.",
+   "phase": "B",
+   "kind": "destructive"
+  },
+  {
+   "name": "webhookSubscriptionUpdate",
+   "type": "mutation",
+   "category": "Webhooks",
+   "summary": "Updates a webhook subscription's configuration.",
+   "phase": "B",
+   "kind": "write"
+  }
+ ]
+}
