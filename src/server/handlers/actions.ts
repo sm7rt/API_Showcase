@@ -21,6 +21,7 @@ export interface ActionSummary {
   fixedBody?: Record<string, unknown>;
   extraBodyField?: string;
   bodyEncoding?: ActionDef["bodyEncoding"];
+  graphql?: string;
   result?: ActionResultHints;
   availability: Availability;
 }
@@ -44,6 +45,7 @@ export function summarizeAction(action: ActionDef, session: SessionInfo): Action
     ...(action.fixedBody ? { fixedBody: action.fixedBody } : {}),
     ...(action.extraBodyField ? { extraBodyField: action.extraBodyField } : {}),
     ...(action.bodyEncoding ? { bodyEncoding: action.bodyEncoding } : {}),
+    ...(action.graphql ? { graphql: action.graphql } : {}),
     ...(action.result ? { result: action.result } : {}),
     availability: action.availableTo ? action.availableTo(session) : { ok: true },
   };
