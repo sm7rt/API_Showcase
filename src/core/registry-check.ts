@@ -74,6 +74,14 @@ function checkAction(action: ActionDef, byId: Map<string, ActionDef>): string[] 
     }
   }
 
+  // CORE-5.14: a GraphQL body is the document plus the form's values, nothing else.
+  if (action.graphql !== undefined) {
+    if (action.method !== "POST") problems.push("graphql actions must use POST");
+    if (action.fixedBody || action.extraBodyField || action.bodyEncoding) {
+      problems.push("graphql can't be combined with fixedBody, extraBodyField or bodyEncoding");
+    }
+  }
+
   const result = action.result;
   if (result) {
     const listHints = result.listPath !== undefined || result.columns !== undefined || result.pagination !== undefined;
@@ -84,6 +92,12 @@ function checkAction(action: ActionDef, byId: Map<string, ActionDef>): string[] 
       const target = byId.get(link.actionId);
       if (!target) {
         problems.push(`link on "${link.field}" points to unknown action "${link.actionId}"`);
+      } else if (target.graphql !== undefined) {
+        // CORE-6.6: GraphQL has no path values, so the ID fills a variable.
+        const { body } = target.params;
+        if (!(body instanceof z.ZodObject) || !(link.param in body.shape)) {
+          problems.push(`link on "${link.field}": "${link.actionId}" has no variable "${link.param}"`);
+        }
       } else if (!pathPlaceholders(target.path).includes(link.param)) {
         problems.push(`link on "${link.field}": "${link.actionId}" has no path parameter "${link.param}"`);
       }

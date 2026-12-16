@@ -57,7 +57,6 @@ export async function startSession(request: Request, deps: ServerDeps): Promise<
     });
   }
 
-  const secrets = provider.secretsOf(creds.data);
   let failure: NormalizedError | undefined;
   let info: SessionInfo | undefined;
   let warning: string | undefined;
@@ -73,6 +72,8 @@ export async function startSession(request: Request, deps: ServerDeps): Promise<
     failure = errorFromThrown(error);
   }
 
+  // Read after the call: a provider may have fetched a token while verifying (CORE-3.4).
+  const secrets = provider.secretsOf(creds.data);
   if (failure) {
     const safe = redact(failure, secrets);
     deps.logger.info("session.verify_failed", { provider: provider.id, category: safe.category });

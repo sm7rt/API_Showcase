@@ -1,6 +1,6 @@
 # Shopify provider: Design
 
-Status: Draft
+Status: Approved 2026-12-16
 Meets: [requirements.md](requirements.md)
 
 ## 1. Sources

@@ -58,7 +58,7 @@ export interface ResultLink {
   field: string;
   /** Action to open with that ID, e.g. 'merchants.get'. */
   actionId: string;
-  /** Path parameter of that action that receives the ID, e.g. 'merchant_id'. */
+  /** Path parameter of that action that receives the ID, e.g. 'merchant_id', or a variable of a GraphQL action. */
   param: string;
 }
 
@@ -100,6 +100,8 @@ export interface ActionDef {
    * CORE-5.11: "form" sends application/x-www-form-urlencoded.
    */
   bodyEncoding?: "json" | "multipart" | "form";
+  /** CORE-5.14: the GraphQL document to send. The body schema describes its variables. */
+  graphql?: string;
   /** CORE-6.8: the response is a file; the provider returns it in RawResponse.file. */
   download?: true;
   /** Body paths (dot-separated) masked to their last 4 characters in results and history (CORE-3.7). */
@@ -175,10 +177,12 @@ export interface Provider<C extends Credentials = Credentials> {
   verify(creds: C, signal: AbortSignal): Promise<VerifyResult>;
   /** Adds base URL, auth and headers, performs the call. Throws on network failure. */
   send(req: ProviderRequest, creds: C, signal: AbortSignal): Promise<RawResponse>;
+  /** CORE-6.9: true when a 2xx response is really a failure, e.g. {"errors": [...]}. */
+  isFailure?(res: RawResponse): boolean;
   normalizeError(res: RawResponse, session: SessionInfo): NormalizedError;
   /** CORE-6.4. `req` is the request as sent, for APIs that page by offset. */
   nextCursor?(res: RawResponse, req: ProviderRequest): { next?: string; prev?: string };
   applyCursor?(req: ProviderRequest, cursor: Cursor): ProviderRequest;
-  /** Values to redact from anything that leaves the server (CORE-3.4). */
+  /** Values to redact from anything that leaves the server (CORE-3.4). Read after the provider was called. */
   secretsOf(creds: C): string[];
 }

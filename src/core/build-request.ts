@@ -16,7 +16,7 @@ export function pathPlaceholders(template: string): string[] {
 }
 
 /** What buildRequest needs from an action: an ActionDef on the server, or its summary in the browser. */
-export type RequestTemplate = Pick<ActionDef, "method" | "path" | "fixedBody" | "extraBodyField" | "bodyEncoding"> & {
+export type RequestTemplate = Pick<ActionDef, "method" | "path" | "fixedBody" | "extraBodyField" | "bodyEncoding" | "graphql"> & {
   params: { body?: unknown };
 };
 
@@ -30,6 +30,11 @@ export function buildRequest(action: RequestTemplate, input: ActionInput = {}): 
     path: fillPath(action.path, input.path ?? {}),
     query: serializeQuery(input.query ?? {}),
   };
+  if (action.graphql) {
+    // CORE-5.14: the form's values are the document's variables.
+    request.body = { query: action.graphql, variables: input.body ?? {} };
+    return request;
+  }
   const own = action.params.body ? spreadExtra(input.body, action.extraBodyField) : undefined;
   if (action.fixedBody) {
     request.body = { ...(isPlainObject(own) ? own : {}), ...action.fixedBody };
