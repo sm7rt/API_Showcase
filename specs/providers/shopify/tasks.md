@@ -7,13 +7,13 @@ Implements: [requirements.md](requirements.md) · [design.md](design.md)
 
 - [ ] M1.1 Credentials: store name, store type, both credential types, help text. (SHOP-1.1–1.4, 1.6)
 - [ ] M1.2 Token exchange, cache and renewal; client with version, header and no redirects. (SHOP-1.4, 1.5, 5.6)
-- [ ] M1.3 Errors: failures with HTTP 200, codes, user errors. (SHOP-5)
+- [ ] M1.3 Errors: failures with HTTP 200, codes, user errors. (SHOP-5.1–5.4; 5.5 is about writes and comes with M2.3)
 - [ ] M1.4 Verification, with the store type check and the no-scopes warning. (SHOP-2)
-- [ ] M1.5 Generator script and `generated.json` for the queries, each checked against the schema. (SHOP-3.6, 7.2)
+- [x] M1.5 Generator script and `generated.json` for the queries, each checked against the schema. (SHOP-3.6, 7.2)
 - [ ] M1.6 Actions built from `generated.json`; paging; provider registered with its logo; coverage test. (SHOP-3.1, 3.2, 3.5, 3.8, 3.9, 4.2)
 - [ ] M1.7 Overrides: columns, links and names for products, variants, collections, orders, customers, inventory, fulfillment and discounts; default columns for the rest. (SHOP-4.1, 4.3)
 - [ ] M1.8 Run a GraphQL query, with tests that a mutation or subscription is refused. (SHOP-3.7)
-- [ ] M1.9 Opt-in smoke test; `.env.example` and README. With real credentials, settle design §7. (SHOP-7.3)
+- [ ] M1.9 Opt-in smoke test; `.env.example` and README. With real credentials, settle design §7. (SHOP-7.3) The test is written but has not run yet: it needs a store.
 
 ## M2 Phase B, writes (branch `feat/shopify-m2-write`)
 

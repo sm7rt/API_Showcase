@@ -19,7 +19,7 @@ Meets: [requirements.md](requirements.md)
 
 ```
 src/providers/shopify/
-  index.ts  credentials.ts  token.ts  client.ts  verify.ts  errors.ts  paging.ts
+  index.ts  credentials.ts  token.ts  client.ts  response.ts  verify.ts  errors.ts  paging.ts
   generated.json      # one entry per operation: document, inputs, list path
   actions/            # builds ActionDefs from generated.json; overrides.ts; raw.ts
 scripts/shopify-generate.mjs
@@ -94,9 +94,11 @@ For each operation the generator selects:
 - for lists, `nodes` and `pageInfo { hasNextPage endCursor }`;
 - for mutations, the same for each returned record, plus the user errors (`field`, `message`, and `code` where there is one).
 
-A prototype of these rules, without the money amounts, run on 2026-12-16, produced valid documents for 759 of the 760 operations. The one exception (`collectionConditionsSourcesByApp`) returns an object with no plain fields, and needs a fixed selection.
+The script checks every document against the schema and writes nothing if one is invalid. One operation (`collectionConditionsSourcesByApp`) returns an object with no plain fields, so the script holds a fixed selection for it.
 
-`overrides.ts` holds the hand-made parts: table columns, links, plainer names for the most used actions, and fields to leave out because they need another access scope (e.g. `resourcePublicationsCount` on products probably needs `read_publications`). The smoke test finds more of these.
+`overrides.ts` holds the hand-made parts: table columns, links, and plainer names for some actions. The generator holds the list of fields to leave out because they probably need another access scope (e.g. `resourcePublicationsCount` on products). The smoke test finds more of these.
+
+A record sits under `data` and the operation's name, so the JSON tab opens one level deeper for GraphQL actions than for others.
 
 ### Inputs
 
@@ -135,6 +137,6 @@ The other two providers don't change.
 
 1. That `shop` and `currentAppInstallation` need no access scope, so verification works for every app.
 2. Whether `partnerDevelopment` is true for development stores made in the Dev Dashboard. If not, those stores can only connect as Live.
-3. The exact responses for a wrong client secret and an unknown store. The documentation describes the others.
+3. The exact response for a wrong client secret. The documentation describes the others, and calls without valid credentials on 2026-12-16 confirmed that an unknown store answers 404 `{"errors":"Not Found"}`.
 4. Which selected fields need an extra access scope or protected customer data access.
 5. The query cost of the largest lists at 100 records. It must stay under 1,000 points.
